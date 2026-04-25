@@ -1,0 +1,11 @@
+DTCM - 512 KB
+
+AE350_PLL:
+Input: 50 MHz
+Clkout0: 50 MHz (DDR clock)
+Clkout1: 400 MHz (CORE clock)
+Clkout2: 50 MHz (AHB clock)
+Clkout3: 50 MHz (APB clock)
+Clkout4: 10 MHz (RTC clock)
+Clkout5: NA
+Clkout6: NA

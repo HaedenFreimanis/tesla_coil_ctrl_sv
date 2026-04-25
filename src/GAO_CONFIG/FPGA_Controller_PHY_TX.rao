@@ -1,0 +1,16 @@
+<?xml version="1" encoding="UTF-8"?>
+<GAO_CONFIG>
+    <Version>3.0</Version>
+    <Mode>Lite</Mode>
+    <AoCore_Lite index="0" sample_clock="your_instance_name/rgmii_txc" trig_type="0" capture_amount="1024" implemention="0" input_register_enabled="1" capture_init_data_enabled="1" module_name="top">
+        <SignalList>
+            <Bus capture_enable="true" name="your_instance_name/rgmii_txd[3:0]">
+                <Signal>your_instance_name/rgmii_txd[3]</Signal>
+                <Signal>your_instance_name/rgmii_txd[2]</Signal>
+                <Signal>your_instance_name/rgmii_txd[1]</Signal>
+                <Signal>your_instance_name/rgmii_txd[0]</Signal>
+            </Bus>
+        </SignalList>
+    </AoCore_Lite>
+    <GAO_ID>0011110010110000</GAO_ID>
+</GAO_CONFIG>

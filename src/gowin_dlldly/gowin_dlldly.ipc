@@ -1,0 +1,15 @@
+[General]
+ipc_version=4
+file=gowin_dlldly
+module=Gowin_DLLDLY
+target_device=gw5ast138b-011
+type=clock_dlldly
+version=1.1
+
+[Config]
+Adjust_Scale=0
+Delay_Mode=Static
+Delay_Sign=Positive
+Delay_Source=DLLSTEP
+Delay_Step=160
+Language=0

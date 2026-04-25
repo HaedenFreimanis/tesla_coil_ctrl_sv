@@ -1,0 +1,37 @@
+<?xml version="1" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW5AST-138B" pn="GW5AST-LV138PG484AC1/I0">gw5ast138b-011</Device>
+    <FileList>
+        <File path="src/Clock Domain Crossing/cdc_3ff.sv" type="file.verilog" enable="1"/>
+        <File path="src/Reset_Bridge.sv" type="file.verilog" enable="1"/>
+        <File path="src/cdc.v" type="file.verilog" enable="1"/>
+        <File path="src/debounce.v" type="file.verilog" enable="1"/>
+        <File path="src/ethernet_io.sv" type="file.verilog" enable="1"/>
+        <File path="src/ethernet_io_FSM.sv" type="file.verilog" enable="1"/>
+        <File path="src/gowin_dlldly/gowin_dlldly.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_fifo/adc_fifo/adc_fifo.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_fifo/packet_buffer_fifo/fifo_top/packet_buffer_fifo.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_fifo/packet_buffer_length_fifo/fifo_top/packet_buffer_length_fifo.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_memory/ethernet_fram_sdpb/ethernet_frame_sdpb.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll_ae350/gowin_pll_ae350.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll_ae350/gowin_pll_ae350_mod.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll_eth/gowin_pll_eth.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll_eth/gowin_pll_eth_mod.v" type="file.verilog" enable="1"/>
+        <File path="src/pll_init.v" type="file.verilog" enable="1"/>
+        <File path="src/riscv_ae350_soc/riscv_ae350_soc.v" type="file.verilog" enable="1"/>
+        <File path="src/top.v" type="file.verilog" enable="1"/>
+        <File path="src/triple_speed_ethernet_mac/triple_speed_ethernet_mac.v" type="file.verilog" enable="1"/>
+        <File path="src/constraints.cst" type="file.cst" enable="1"/>
+        <File path="src/tang_138k_dock.cst" type="file.cst" enable="0"/>
+        <File path="src/timing.sdc" type="file.sdc" enable="1"/>
+        <File path="src/GAO_CONFIG/FPGA_Controller_PHY_TX.rao" type="file.gao" enable="0"/>
+        <File path="src/GAO_CONFIG/FPGA_Controller_RGMII_IO.rao" type="file.gao" enable="0"/>
+        <File path="src/GAO_CONFIG/FPGA_Controller_lit_rtl.rao" type="file.gao" enable="0"/>
+        <File path="src/GAO_CONFIG/FPGA_Controller_lit_rtl_rx_text.rao" type="file.gao" enable="0"/>
+        <File path="src/GAO_CONFIG/FPGA_Controller_lite_post.gao" type="file.gao" enable="0"/>
+        <File path="src/GAO_CONFIG/MIIM_Monitor.rao" type="file.gao" enable="0"/>
+    </FileList>
+</Project>

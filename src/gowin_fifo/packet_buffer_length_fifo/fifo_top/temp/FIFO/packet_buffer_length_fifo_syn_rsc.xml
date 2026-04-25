@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Module name="packet_buffer_length_fifo" Register="188" Alu="12" Lut="106" T_Register="188(188)" T_Alu="12(12)" T_Lut="106(106)"/>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Module name="RiscV_AE350_SOC_Top" Register="347" Alu="84" Lut="1085" Bsram="256" Ssram="64" T_Register="347(347)" T_Alu="84(84)" T_Lut="1085(1085)" T_Bsram="256(256)" T_Ssram="64(64)"/>

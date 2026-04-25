@@ -1,0 +1,72 @@
+<?xml version="1" encoding="UTF-8"?>
+<GAO_CONFIG>
+    <Version>3.0</Version>
+    <Mode>Lite</Mode>
+    <AoCore_Lite index="0" sample_clock="rx_mac_clk" trig_type="0" capture_amount="1024" implemention="0" input_register_enabled="1" capture_init_data_enabled="1" module_name="top">
+        <SignalList>
+            <Bus capture_enable="true" name="rx_mac_data[7:0]">
+                <Signal>rx_mac_data[7]</Signal>
+                <Signal>rx_mac_data[6]</Signal>
+                <Signal>rx_mac_data[5]</Signal>
+                <Signal>rx_mac_data[4]</Signal>
+                <Signal>rx_mac_data[3]</Signal>
+                <Signal>rx_mac_data[2]</Signal>
+                <Signal>rx_mac_data[1]</Signal>
+                <Signal>rx_mac_data[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="rx_statistics_vector[26:0]">
+                <Signal>rx_statistics_vector[26]</Signal>
+                <Signal>rx_statistics_vector[25]</Signal>
+                <Signal>rx_statistics_vector[24]</Signal>
+                <Signal>rx_statistics_vector[23]</Signal>
+                <Signal>rx_statistics_vector[22]</Signal>
+                <Signal>rx_statistics_vector[21]</Signal>
+                <Signal>rx_statistics_vector[20]</Signal>
+                <Signal>rx_statistics_vector[19]</Signal>
+                <Signal>rx_statistics_vector[18]</Signal>
+                <Signal>rx_statistics_vector[17]</Signal>
+                <Signal>rx_statistics_vector[16]</Signal>
+                <Signal>rx_statistics_vector[15]</Signal>
+                <Signal>rx_statistics_vector[14]</Signal>
+                <Signal>rx_statistics_vector[13]</Signal>
+                <Signal>rx_statistics_vector[12]</Signal>
+                <Signal>rx_statistics_vector[11]</Signal>
+                <Signal>rx_statistics_vector[10]</Signal>
+                <Signal>rx_statistics_vector[9]</Signal>
+                <Signal>rx_statistics_vector[8]</Signal>
+                <Signal>rx_statistics_vector[7]</Signal>
+                <Signal>rx_statistics_vector[6]</Signal>
+                <Signal>rx_statistics_vector[5]</Signal>
+                <Signal>rx_statistics_vector[4]</Signal>
+                <Signal>rx_statistics_vector[3]</Signal>
+                <Signal>rx_statistics_vector[2]</Signal>
+                <Signal>rx_statistics_vector[1]</Signal>
+                <Signal>rx_statistics_vector[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="rx_pause_val[15:0]">
+                <Signal>rx_pause_val[15]</Signal>
+                <Signal>rx_pause_val[14]</Signal>
+                <Signal>rx_pause_val[13]</Signal>
+                <Signal>rx_pause_val[12]</Signal>
+                <Signal>rx_pause_val[11]</Signal>
+                <Signal>rx_pause_val[10]</Signal>
+                <Signal>rx_pause_val[9]</Signal>
+                <Signal>rx_pause_val[8]</Signal>
+                <Signal>rx_pause_val[7]</Signal>
+                <Signal>rx_pause_val[6]</Signal>
+                <Signal>rx_pause_val[5]</Signal>
+                <Signal>rx_pause_val[4]</Signal>
+                <Signal>rx_pause_val[3]</Signal>
+                <Signal>rx_pause_val[2]</Signal>
+                <Signal>rx_pause_val[1]</Signal>
+                <Signal>rx_pause_val[0]</Signal>
+            </Bus>
+            <Signal capture_enable="true">rx_mac_valid</Signal>
+            <Signal capture_enable="true">rx_mac_last</Signal>
+            <Signal capture_enable="true">rx_mac_error</Signal>
+            <Signal capture_enable="true">rx_statistics_valid</Signal>
+            <Signal capture_enable="true">rx_pause_req</Signal>
+        </SignalList>
+    </AoCore_Lite>
+    <GAO_ID>1011110110110110</GAO_ID>
+</GAO_CONFIG>

@@ -1,0 +1,50 @@
+<?xml version="1" encoding="UTF-8"?>
+<GAO_CONFIG>
+    <Version>3.0</Version>
+    <Mode>Lite</Mode>
+    <AoCore_Lite index="0" sample_clock="tx_mac_clk" trig_type="0" capture_amount="8192" implemention="0" input_register_enabled="1" capture_init_data_enabled="1" module_name="top">
+        <SignalList>
+            <Bus capture_enable="true" name="dout[7:0]">
+                <Signal>dout[7]</Signal>
+                <Signal>dout[6]</Signal>
+                <Signal>dout[5]</Signal>
+                <Signal>dout[4]</Signal>
+                <Signal>dout[3]</Signal>
+                <Signal>dout[2]</Signal>
+                <Signal>dout[1]</Signal>
+                <Signal>dout[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="addr_reg[10:0]">
+                <Signal>addr_reg[10]</Signal>
+                <Signal>addr_reg[9]</Signal>
+                <Signal>addr_reg[8]</Signal>
+                <Signal>addr_reg[7]</Signal>
+                <Signal>addr_reg[6]</Signal>
+                <Signal>addr_reg[5]</Signal>
+                <Signal>addr_reg[4]</Signal>
+                <Signal>addr_reg[3]</Signal>
+                <Signal>addr_reg[2]</Signal>
+                <Signal>addr_reg[1]</Signal>
+                <Signal>addr_reg[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="ethernet_fifo_out[7:0]">
+                <Signal>ethernet_fifo_out[7]</Signal>
+                <Signal>ethernet_fifo_out[6]</Signal>
+                <Signal>ethernet_fifo_out[5]</Signal>
+                <Signal>ethernet_fifo_out[4]</Signal>
+                <Signal>ethernet_fifo_out[3]</Signal>
+                <Signal>ethernet_fifo_out[2]</Signal>
+                <Signal>ethernet_fifo_out[1]</Signal>
+                <Signal>ethernet_fifo_out[0]</Signal>
+            </Bus>
+            <Signal capture_enable="true">ethernet_fifo_reset</Signal>
+            <Signal capture_enable="true">WrEn</Signal>
+            <Signal capture_enable="true">tx_mac_valid</Signal>
+            <Bus capture_enable="true" name="state[0:0]">
+                <Signal>state[0]</Signal>
+            </Bus>
+            <Signal capture_enable="true">tx_domain_rstn</Signal>
+        </SignalList>
+    </AoCore_Lite>
+    <GAO_ID>1011100101101100</GAO_ID>
+</GAO_CONFIG>
