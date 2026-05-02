@@ -1,2 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Module name="adc_fifo" Register="121" Alu="25" Lut="99" Bsram="2" T_Register="121(121)" T_Alu="25(25)" T_Lut="99(99)" T_Bsram="2(2)"/>
+<Module name="adc_fifo" Register="121" Alu="26" Lut="97" Bsram="2" T_Register="121(121)" T_Alu="26(26)" T_Lut="97(97)" T_Bsram="2(2)"/>

@@ -2,10 +2,15 @@ module ethernet_io_FSM(
     output  logic           length_buffer_RdEn, tx_mac_valid, tx_mac_last,
     input   logic           packets_none, 
     input   logic [15:0]    packet_length, 
-    input   logic           tx_mac_ready, tx_mac_clk, rstn_tx_mac_clk_domain
+    input   logic           tx_mac_ready, tx_mac_clk, rstn
 );
 
-
+logic rstn_tx_mac_clk_domain;
+Reset_Bridge u_Reset_Bridge_ethTx (
+	.external_rstn(rstn),
+	.clock        (tx_mac_clk),
+	.internal_rstn(rstn_tx_mac_clk_domain)
+);
 
 
 
@@ -89,7 +94,7 @@ always_ff @(posedge tx_mac_clk or negedge rstn_tx_mac_clk_domain) begin
 			end
 			SENDING_PACKET: begin
 				tx_mac_valid <= '1;
-				bytes_to_send <= bytes_to_send - 1;
+				bytes_to_send <= bytes_to_send - 16'd1;
 			end
 			FINALIZE_PACKET: begin
 				tx_mac_valid <= '1;

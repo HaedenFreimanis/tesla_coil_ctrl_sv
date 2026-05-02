@@ -1,0 +1,151 @@
+<?xml version="1" encoding="UTF-8"?>
+<GAO_CONFIG>
+    <Version>3.0</Version>
+    <Mode>Lite</Mode>
+    <AoCore_Lite index="0" sample_clock="u_ethernet_io/clk_50m" trig_type="0" capture_amount="4096" implemention="0" input_register_enabled="1" capture_init_data_enabled="1" module_name="top">
+        <SignalList>
+            <Bus capture_enable="true" name="u_ethernet_io/state[31:0]">
+                <Signal>u_ethernet_io/state[31]</Signal>
+                <Signal>u_ethernet_io/state[30]</Signal>
+                <Signal>u_ethernet_io/state[29]</Signal>
+                <Signal>u_ethernet_io/state[28]</Signal>
+                <Signal>u_ethernet_io/state[27]</Signal>
+                <Signal>u_ethernet_io/state[26]</Signal>
+                <Signal>u_ethernet_io/state[25]</Signal>
+                <Signal>u_ethernet_io/state[24]</Signal>
+                <Signal>u_ethernet_io/state[23]</Signal>
+                <Signal>u_ethernet_io/state[22]</Signal>
+                <Signal>u_ethernet_io/state[21]</Signal>
+                <Signal>u_ethernet_io/state[20]</Signal>
+                <Signal>u_ethernet_io/state[19]</Signal>
+                <Signal>u_ethernet_io/state[18]</Signal>
+                <Signal>u_ethernet_io/state[17]</Signal>
+                <Signal>u_ethernet_io/state[16]</Signal>
+                <Signal>u_ethernet_io/state[15]</Signal>
+                <Signal>u_ethernet_io/state[14]</Signal>
+                <Signal>u_ethernet_io/state[13]</Signal>
+                <Signal>u_ethernet_io/state[12]</Signal>
+                <Signal>u_ethernet_io/state[11]</Signal>
+                <Signal>u_ethernet_io/state[10]</Signal>
+                <Signal>u_ethernet_io/state[9]</Signal>
+                <Signal>u_ethernet_io/state[8]</Signal>
+                <Signal>u_ethernet_io/state[7]</Signal>
+                <Signal>u_ethernet_io/state[6]</Signal>
+                <Signal>u_ethernet_io/state[5]</Signal>
+                <Signal>u_ethernet_io/state[4]</Signal>
+                <Signal>u_ethernet_io/state[3]</Signal>
+                <Signal>u_ethernet_io/state[2]</Signal>
+                <Signal>u_ethernet_io/state[1]</Signal>
+                <Signal>u_ethernet_io/state[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="u_ethernet_io/adc_sample[7:0]">
+                <Signal>u_ethernet_io/adc_sample[7]</Signal>
+                <Signal>u_ethernet_io/adc_sample[6]</Signal>
+                <Signal>u_ethernet_io/adc_sample[5]</Signal>
+                <Signal>u_ethernet_io/adc_sample[4]</Signal>
+                <Signal>u_ethernet_io/adc_sample[3]</Signal>
+                <Signal>u_ethernet_io/adc_sample[2]</Signal>
+                <Signal>u_ethernet_io/adc_sample[1]</Signal>
+                <Signal>u_ethernet_io/adc_sample[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="u_ethernet_io/num_adc_sample[12:0]">
+                <Signal>u_ethernet_io/num_adc_sample[12]</Signal>
+                <Signal>u_ethernet_io/num_adc_sample[11]</Signal>
+                <Signal>u_ethernet_io/num_adc_sample[10]</Signal>
+                <Signal>u_ethernet_io/num_adc_sample[9]</Signal>
+                <Signal>u_ethernet_io/num_adc_sample[8]</Signal>
+                <Signal>u_ethernet_io/num_adc_sample[7]</Signal>
+                <Signal>u_ethernet_io/num_adc_sample[6]</Signal>
+                <Signal>u_ethernet_io/num_adc_sample[5]</Signal>
+                <Signal>u_ethernet_io/num_adc_sample[4]</Signal>
+                <Signal>u_ethernet_io/num_adc_sample[3]</Signal>
+                <Signal>u_ethernet_io/num_adc_sample[2]</Signal>
+                <Signal>u_ethernet_io/num_adc_sample[1]</Signal>
+                <Signal>u_ethernet_io/num_adc_sample[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="u_ethernet_io/hdr_idx[15:0]">
+                <Signal>u_ethernet_io/hdr_idx[15]</Signal>
+                <Signal>u_ethernet_io/hdr_idx[14]</Signal>
+                <Signal>u_ethernet_io/hdr_idx[13]</Signal>
+                <Signal>u_ethernet_io/hdr_idx[12]</Signal>
+                <Signal>u_ethernet_io/hdr_idx[11]</Signal>
+                <Signal>u_ethernet_io/hdr_idx[10]</Signal>
+                <Signal>u_ethernet_io/hdr_idx[9]</Signal>
+                <Signal>u_ethernet_io/hdr_idx[8]</Signal>
+                <Signal>u_ethernet_io/hdr_idx[7]</Signal>
+                <Signal>u_ethernet_io/hdr_idx[6]</Signal>
+                <Signal>u_ethernet_io/hdr_idx[5]</Signal>
+                <Signal>u_ethernet_io/hdr_idx[4]</Signal>
+                <Signal>u_ethernet_io/hdr_idx[3]</Signal>
+                <Signal>u_ethernet_io/hdr_idx[2]</Signal>
+                <Signal>u_ethernet_io/hdr_idx[1]</Signal>
+                <Signal>u_ethernet_io/hdr_idx[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="u_ethernet_io/data_idx[15:0]">
+                <Signal>u_ethernet_io/data_idx[15]</Signal>
+                <Signal>u_ethernet_io/data_idx[14]</Signal>
+                <Signal>u_ethernet_io/data_idx[13]</Signal>
+                <Signal>u_ethernet_io/data_idx[12]</Signal>
+                <Signal>u_ethernet_io/data_idx[11]</Signal>
+                <Signal>u_ethernet_io/data_idx[10]</Signal>
+                <Signal>u_ethernet_io/data_idx[9]</Signal>
+                <Signal>u_ethernet_io/data_idx[8]</Signal>
+                <Signal>u_ethernet_io/data_idx[7]</Signal>
+                <Signal>u_ethernet_io/data_idx[6]</Signal>
+                <Signal>u_ethernet_io/data_idx[5]</Signal>
+                <Signal>u_ethernet_io/data_idx[4]</Signal>
+                <Signal>u_ethernet_io/data_idx[3]</Signal>
+                <Signal>u_ethernet_io/data_idx[2]</Signal>
+                <Signal>u_ethernet_io/data_idx[1]</Signal>
+                <Signal>u_ethernet_io/data_idx[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="u_ethernet_io/adc_pB_data_write[7:0]">
+                <Signal>u_ethernet_io/adc_pB_data_write[7]</Signal>
+                <Signal>u_ethernet_io/adc_pB_data_write[6]</Signal>
+                <Signal>u_ethernet_io/adc_pB_data_write[5]</Signal>
+                <Signal>u_ethernet_io/adc_pB_data_write[4]</Signal>
+                <Signal>u_ethernet_io/adc_pB_data_write[3]</Signal>
+                <Signal>u_ethernet_io/adc_pB_data_write[2]</Signal>
+                <Signal>u_ethernet_io/adc_pB_data_write[1]</Signal>
+                <Signal>u_ethernet_io/adc_pB_data_write[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="u_ethernet_io/adc_pB_occupancy[12:0]">
+                <Signal>u_ethernet_io/adc_pB_occupancy[12]</Signal>
+                <Signal>u_ethernet_io/adc_pB_occupancy[11]</Signal>
+                <Signal>u_ethernet_io/adc_pB_occupancy[10]</Signal>
+                <Signal>u_ethernet_io/adc_pB_occupancy[9]</Signal>
+                <Signal>u_ethernet_io/adc_pB_occupancy[8]</Signal>
+                <Signal>u_ethernet_io/adc_pB_occupancy[7]</Signal>
+                <Signal>u_ethernet_io/adc_pB_occupancy[6]</Signal>
+                <Signal>u_ethernet_io/adc_pB_occupancy[5]</Signal>
+                <Signal>u_ethernet_io/adc_pB_occupancy[4]</Signal>
+                <Signal>u_ethernet_io/adc_pB_occupancy[3]</Signal>
+                <Signal>u_ethernet_io/adc_pB_occupancy[2]</Signal>
+                <Signal>u_ethernet_io/adc_pB_occupancy[1]</Signal>
+                <Signal>u_ethernet_io/adc_pB_occupancy[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="u_ethernet_io/packet_length_write[15:0]">
+                <Signal>u_ethernet_io/packet_length_write[15]</Signal>
+                <Signal>u_ethernet_io/packet_length_write[14]</Signal>
+                <Signal>u_ethernet_io/packet_length_write[13]</Signal>
+                <Signal>u_ethernet_io/packet_length_write[12]</Signal>
+                <Signal>u_ethernet_io/packet_length_write[11]</Signal>
+                <Signal>u_ethernet_io/packet_length_write[10]</Signal>
+                <Signal>u_ethernet_io/packet_length_write[9]</Signal>
+                <Signal>u_ethernet_io/packet_length_write[8]</Signal>
+                <Signal>u_ethernet_io/packet_length_write[7]</Signal>
+                <Signal>u_ethernet_io/packet_length_write[6]</Signal>
+                <Signal>u_ethernet_io/packet_length_write[5]</Signal>
+                <Signal>u_ethernet_io/packet_length_write[4]</Signal>
+                <Signal>u_ethernet_io/packet_length_write[3]</Signal>
+                <Signal>u_ethernet_io/packet_length_write[2]</Signal>
+                <Signal>u_ethernet_io/packet_length_write[1]</Signal>
+                <Signal>u_ethernet_io/packet_length_write[0]</Signal>
+            </Bus>
+            <Signal capture_enable="true">u_ethernet_io/adc_sample_RdEn</Signal>
+            <Signal capture_enable="true">u_ethernet_io/adc_pB_WrEn</Signal>
+            <Signal capture_enable="true">u_ethernet_io/packet_length_WrEn</Signal>
+        </SignalList>
+    </AoCore_Lite>
+    <GAO_ID>0000001101000110</GAO_ID>
+</GAO_CONFIG>
