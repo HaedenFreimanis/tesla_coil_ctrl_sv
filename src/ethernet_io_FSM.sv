@@ -1,8 +1,19 @@
-module ethernet_io_FSM(
-    output  logic           length_buffer_RdEn, tx_mac_valid, tx_mac_last,
-    input   logic           packets_none, 
-    input   logic [15:0]    packet_length, 
-    input   logic           tx_mac_ready, tx_mac_clk, rstn
+module ethernet_io_FSM
+(
+	input logic rstn,
+
+	output	logic [7:0]		tx_mac_data,
+	input 	logic 			tx_mac_clk,
+    input   logic           tx_mac_ready,
+	
+	output 	logic 			tx_mac_valid,
+	output 	logic			tx_mac_last,
+
+	// Doing this instead of a parameterized array because system verilog cannot unroll a for loop with interface_array[i].
+	// Could still keep it an array and manually write out array[0], array[1], ... but I do this so I remember I need to modify this when changing amount of consumer.
+	// To add more consumers, modify the first always_comb block, and the MUX_PACKET case in always_ff block
+	// 0 is highest priority
+	ethernet_packet_if.consumer ethernet_packet_0
 );
 
 logic rstn_tx_mac_clk_domain;
@@ -12,11 +23,46 @@ Reset_Bridge u_Reset_Bridge_ethTx (
 	.internal_rstn(rstn_tx_mac_clk_domain)
 );
 
+logic [15:0] selected_packet;
+
+logic frame_length_Empty;
+logic length_buffer_RdEn;
+logic [15:0] packet_length;
+
+always_comb begin
+	frame_length_Empty = '0;
+
+	if (ethernet_packet_0.frame_length_Empty) begin
+		frame_length_Empty = '1;
+	end
+
+
+	ethernet_packet_0.frame_RdClk 			= tx_mac_clk;
+	ethernet_packet_0.frame_length_RdClk 	= tx_mac_clk;
+
+
+	case(selected_packet)
+		16'd0: begin
+			tx_mac_data 	= ethernet_packet_0.frame_data;
+			packet_length 	= ethernet_packet_0.frame_length;
+			ethernet_packet_0.frame_RdEn 		= tx_mac_ready;
+			ethernet_packet_0.frame_length_RdEn = length_buffer_RdEn;
+		end
+		default: begin
+			tx_mac_data 	= '0;
+			packet_length 	= '0;
+			ethernet_packet_0.frame_RdEn 		= '0;
+			ethernet_packet_0.frame_length_RdEn = '0;
+		end 
+	endcase
+end
+
 
 
 typedef enum  {
 	IDLE,
 	WAIT_FOR_PACKET,
+	MUX_PACKET,
 	PREPARE_TO_SEND,
 	WAIT_FOR_TX_READY,
 	SENDING_PACKET,
@@ -41,9 +87,12 @@ always_comb begin
 										next = WAIT_FOR_PACKET;
 		end
 		WAIT_FOR_PACKET: begin
-			if (!packets_none) 			next = PREPARE_TO_SEND;
+			if (!frame_length_Empty) 	next = MUX_PACKET;
 			else 						next = WAIT_FOR_PACKET;		//@ loopback
 		end
+		MUX_PACKET: begin
+										next = PREPARE_TO_SEND;
+		end	
 		PREPARE_TO_SEND: begin
 										next = WAIT_FOR_TX_READY;
 		end
@@ -65,15 +114,15 @@ always_comb begin
 	endcase
 end
 
-
 always_ff @(posedge tx_mac_clk or negedge rstn_tx_mac_clk_domain) begin
 	if (!rstn_tx_mac_clk_domain) begin
 		// Set outputs to default
+		selected_packet <= '0;
+
 		tx_mac_valid <= '0;
 		tx_mac_last <= '0;
 		bytes_to_send <= '0;
 		length_buffer_RdEn <= '0;
-		
 	end else begin
 		// Set all outputs to default here as well.
 		tx_mac_valid <= '0;
@@ -82,8 +131,16 @@ always_ff @(posedge tx_mac_clk or negedge rstn_tx_mac_clk_domain) begin
 		length_buffer_RdEn <= '0;
 		case(next)
 			IDLE: begin
+				selected_packet <= '0;
 			end
 			WAIT_FOR_PACKET: begin
+			end
+			MUX_PACKET: begin
+				// Highest priority packet is the last if statement.
+				if (ethernet_packet_0.frame_length_Empty) begin
+						selected_packet <= 16'd0;
+				end
+
 			end
 			PREPARE_TO_SEND: begin
 				bytes_to_send <= packet_length;
@@ -102,8 +159,7 @@ always_ff @(posedge tx_mac_clk or negedge rstn_tx_mac_clk_domain) begin
 			end
 			FINISHED_PACKET: begin
 			end
-			default: {tx_mac_valid, tx_mac_last, bytes_to_send, length_buffer_RdEn} <= 'x; // Put {outputs} <= 'x;
-
+			default: {selected_packet, tx_mac_valid, tx_mac_last, bytes_to_send, length_buffer_RdEn} <= 'x; // Put {outputs} <= 'x;
 		endcase
 	end
 end

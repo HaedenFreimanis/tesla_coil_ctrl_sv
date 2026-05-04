@@ -8,15 +8,15 @@ module adc_data_frame_creator
     input logic [7:0] adc_d,
 
 
-    output logic [7:0] frame_data,
-    input logic frame_RdClk,
-    input logic frame_RdEn,
+    // output logic [7:0] frame_data,
+    // input logic frame_RdClk,
+    // input logic frame_RdEn,
 
-	output logic [15:0] frame_length,
-	input logic frame_length_RdClk,
-	input logic frame_length_RdEn,
-	output logic no_frames
-
+	// output logic [15:0] frame_length,
+	// input logic frame_length_RdClk,
+	// input logic frame_length_RdEn,
+	// output logic no_frames
+	ethernet_packet_if.producer ethernet_packet
 );
 
 logic [12:0] num_adc_sample;
@@ -271,10 +271,10 @@ end
 		.WrEn(adc_pB_WrEn), //input WrEn
 
 
-		.Q(frame_data), //output [7:0] Q
+		.Q(ethernet_packet.frame_data), //output [7:0] Q
 		.Rnum(), //output [12:0] Rnum
-		.RdClk(frame_RdClk), //input RdClk
-		.RdEn(frame_RdEn), //input RdEn
+		.RdClk(ethernet_packet.frame_RdClk), //input RdClk
+		.RdEn(ethernet_packet.frame_RdEn), //input RdEn
 
 
 		.Empty(), //output Empty
@@ -294,13 +294,13 @@ end
 		.WrEn(packet_length_WrEn), //input WrEn
 
 
-		.Q(frame_length), //output [15:0] Q
+		.Q(ethernet_packet.frame_length), //output [15:0] Q
 		.Rnum(), //output [3:0] Rnum
-		.RdClk(frame_length_RdClk), //input RdClk
-		.RdEn(frame_length_RdEn), //input RdEn
+		.RdClk(ethernet_packet.frame_length_RdClk), //input RdClk
+		.RdEn(ethernet_packet.frame_length_RdEn), //input RdEn
 
 
-		.Empty(no_frames), //output Empty
+		.Empty(ethernet_packet.frame_length_Empty), //output Empty
 		.Full() //output Full
 	);
 //--------Copy end-------------------

@@ -91,13 +91,13 @@ always_ff @(posedge clk_50m or negedge rstn) begin
             READ_FRAME: begin
                 frame_byte_valid <= {frame_byte_valid[1:0], 1'b1};
 
-                if (byte_counter < frame_length - 1) begin
-                    byte_counter <= byte_counter + 1;
-                    read_ptr <= read_ptr + 1;
+                if (byte_counter < frame_length - 13'd1) begin
+                    byte_counter <= byte_counter + 13'd1;
+                    read_ptr <= read_ptr + 13'd1;
                 end
 
-                if (frame_byte_valid[2] && valid_byte_counter < frame_length - 1) begin
-                    valid_byte_counter <= valid_byte_counter + 1;    
+                if (frame_byte_valid[2] && valid_byte_counter < frame_length - 13'd1) begin
+                    valid_byte_counter <= valid_byte_counter + 13'd1;    
                 end
 
                 if (frame_byte_valid[2]) begin

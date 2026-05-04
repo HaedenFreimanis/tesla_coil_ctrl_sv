@@ -26,11 +26,10 @@ logic length_buffer_RdEn;
 logic no_frames;
 logic [15:0] frame_length;
 
-logic tx_mac_clk;
-logic [7:0] tx_mac_data;
-logic tx_mac_valid;
-logic tx_mac_ready;
-logic tx_mac_last;	
+
+
+
+ethernet_packet_if ethernet_packet_0();
 
 adc_data_frame_creator adc_data_frame_creator (
 	.rstn(rstn),			// input
@@ -39,28 +38,47 @@ adc_data_frame_creator adc_data_frame_creator (
 	.adc_dclk(adc_dclk),	// input
 	.adc_d(adc_d),			// input
 
-	.frame_data(tx_mac_data),				// output [7:0]
-	.frame_RdClk(tx_mac_clk),				// input
-	.frame_RdEn(tx_mac_ready),				// input
+	// .frame_data(tx_mac_data),				// output [7:0]
+	// .frame_RdClk(tx_mac_clk),				// input
+	// .frame_RdEn(tx_mac_ready),				// input
 
-	.frame_length(frame_length),			// output [15:0]
-	.frame_length_RdClk(tx_mac_clk),		// input
-	.frame_length_RdEn(length_buffer_RdEn),	// input
-	.no_frames(no_frames)					// output
+	// .frame_length(frame_length),			// output [15:0]
+	// .frame_length_RdClk(tx_mac_clk),		// input
+	// .frame_length_RdEn(length_buffer_RdEn),	// input
+	// .no_frames(no_frames)					// output
+
+	.ethernet_packet(ethernet_packet_0)
 );
 
 
+logic [7:0] tx_mac_data;
+logic tx_mac_clk;
+logic tx_mac_ready;
+
+logic tx_mac_valid;
+logic tx_mac_last;	
+
+ethernet_io_FSM u_ethernet_io_FSM (
+	.rstn(rstn),
+
+	.tx_mac_data(tx_mac_data),		// output [7:0]
+	.tx_mac_clk(tx_mac_clk),		// input
+	.tx_mac_ready(tx_mac_ready),	// input
+
+	.tx_mac_valid(tx_mac_valid),	// output
+	.tx_mac_last(tx_mac_last),		// output
 
 
-ethernet_io_FSM ethernet_io_FSM (
-	.length_buffer_RdEn    (length_buffer_RdEn),	// output
-	.tx_mac_valid          (tx_mac_valid),			// output
-	.tx_mac_last           (tx_mac_last),			// output
-	.packets_none          (no_frames),				// input
-	.packet_length         (frame_length),			// input [15:0]
-	.tx_mac_ready          (tx_mac_ready),			// input
-	.tx_mac_clk            (tx_mac_clk),			// input
-	.rstn(rstn)
+
+	// .length_buffer_RdEn    (length_buffer_RdEn),	// output
+	// .packets_none          (no_frames),				// input
+	// .packet_length         (frame_length),			// input [15:0]
+	// .tx_mac_ready          (tx_mac_ready),			// input
+	// .tx_mac_clk            (tx_mac_clk),			// input
+
+	.ethernet_packet_0(ethernet_packet_0)
+
+
 );
 
 
