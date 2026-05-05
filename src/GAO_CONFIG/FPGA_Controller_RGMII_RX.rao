@@ -1,0 +1,17 @@
+<?xml version="1" encoding="UTF-8"?>
+<GAO_CONFIG>
+    <Version>3.0</Version>
+    <Mode>Lite</Mode>
+    <AoCore_Lite index="0" sample_clock="RGMII_RXC" trig_type="0" capture_amount="16384" implemention="0" input_register_enabled="1" capture_init_data_enabled="1" module_name="top">
+        <SignalList>
+            <Bus capture_enable="true" name="RGMII_RXD[3:0]">
+                <Signal>RGMII_RXD[3]</Signal>
+                <Signal>RGMII_RXD[2]</Signal>
+                <Signal>RGMII_RXD[1]</Signal>
+                <Signal>RGMII_RXD[0]</Signal>
+            </Bus>
+            <Signal capture_enable="true">RGMII_RX_CTL</Signal>
+        </SignalList>
+    </AoCore_Lite>
+    <GAO_ID>1011000110001001</GAO_ID>
+</GAO_CONFIG>

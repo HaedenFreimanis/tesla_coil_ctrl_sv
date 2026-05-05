@@ -2,20 +2,10 @@ module adc_data_frame_creator
     import ethernet_frame_types_pkg::*;
 	import ethernet_parameters_pkg::*;
 (
-
     input logic rstn, clk_50m,
     input logic adc_dclk,
     input logic [7:0] adc_d,
 
-
-    // output logic [7:0] frame_data,
-    // input logic frame_RdClk,
-    // input logic frame_RdEn,
-
-	// output logic [15:0] frame_length,
-	// input logic frame_length_RdClk,
-	// input logic frame_length_RdEn,
-	// output logic no_frames
 	ethernet_packet_if.producer ethernet_packet
 );
 
@@ -27,14 +17,9 @@ logic adc_sample_RdEn;
 	adc_fifo u_adc_fifo(
 		.Reset(~rstn), //input Reset
 
-		// Disabled since adc not functional.
-		//.Data(adc_d), //input [7:0] Data
-		//.WrClk(adc_dclk), //input WrClk
-		//.WrEn(1'b1), //input WrEn
 		.Data(adc_d), //input [7:0] Data
 		.WrClk(adc_dclk), //input WrClk
 		.WrEn(1'b1), //input WrEn
-
 
 		.Q(adc_sample), //output [7:0] Q
 		.RdClk(clk_50m), //input RdClk
@@ -283,7 +268,7 @@ end
 //--------Copy end-------------------
 
 //--------Copy here to design--------
-	// Depth 8, width 16, no output register, first-word-fall-through
+	// Depth 128, width 16, no output register, first-word-fall-through
 	// Store length of each packet.
 	packet_buffer_length_fifo u_adc_packet_buffer_length_fifo(
 		.Reset(~rstn), //input Reset

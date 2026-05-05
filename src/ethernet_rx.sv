@@ -1,10 +1,13 @@
 module ethernet_rx
     import ethernet_frame_types_pkg::*;
+    import ethernet_parameters_pkg::*;
 (
-    input logic clk_50m, rstn,
+    input logic rstn, clk,
     input logic rx_mac_clk,
     input logic [7:0] rx_mac_data,
-    input logic rx_mac_valid, rx_mac_last, rx_mac_error
+    input logic rx_mac_valid, rx_mac_last, rx_mac_error,
+
+    arp_if.producer arp
 );
 
 
@@ -17,7 +20,7 @@ typedef enum {
 
 state_e state, next;
 
-always_ff @(posedge clk_50m or negedge rstn) begin
+always_ff @(posedge clk or negedge rstn) begin
     if (!rstn)  state <= IDLE;
     else        state <= next;
 end
@@ -37,7 +40,7 @@ logic [31:0] frame_metadata;
 
 logic finished;
 
-// We assume frames are at least 64 bytes.
+// We assume frames are at least 60 bytes.
 always_comb begin
     case(state)
         IDLE: begin
@@ -55,10 +58,11 @@ always_comb begin
     endcase 
 end
 
-logic [511:0] header_reg; // Stores first 64 bytes of ethernet frame
-reg [12:0] i;
+logic [479:0] header_reg; // Stores first 60 bytes of ethernet frame (mac does not ouput FCS)
+ethernet_frame_arp_t header_reg_arp;
+assign header_reg_arp = ethernet_frame_arp_t'(header_reg);
 
-always_ff @(posedge clk_50m or negedge rstn) begin
+always_ff @(posedge clk or negedge rstn) begin
     if (!rstn) begin
         read_ptr <= '0;
         frame_length <= '0;
@@ -71,9 +75,17 @@ always_ff @(posedge clk_50m or negedge rstn) begin
         read_frame_metadata <= '0;
 
         finished <= '0;
+
+        arp.arp_reply_requested <= '0;
+        arp.sender_hardware_address <= '0;
+        arp.sender_protocol_address <= '0;
     end else begin        
         read_frame_metadata <= '0;
         finished <= '0;
+
+        arp.arp_reply_requested <= '0;
+        arp.sender_hardware_address <= '0;
+        arp.sender_protocol_address <= '0;
         case(next)
             IDLE: begin
             end
@@ -102,21 +114,50 @@ always_ff @(posedge clk_50m or negedge rstn) begin
 
                 if (frame_byte_valid[2]) begin
                     
-                    for (i = 0; i < 64; i = i + 1) begin
+                    for (int i = 0; i < 60; i++) begin
                         if (valid_byte_counter == i) begin
-                            header_reg[511-(i*8) -:8] <= frame_byte;
+                            header_reg[479-(i*8) -:8] <= frame_byte;
                         end
                     end
 
-                    if (valid_byte_counter >= 64) begin
-                        // For processing frames larger than 64 bytes.
+                    // Handling ARP Requests
+                    // Entire ARP frame is 42 bytes
+                    if (valid_byte_counter == 13'd43 &&
+                        header_reg_arp.eth_hdr.dest_mac == 48'hFF_FF_FF_FF_FF_FF &&
+                        header_reg_arp.eth_hdr.ethertype == 16'h08_06 &&
+                        header_reg_arp.arp_packet.hardware_type == 16'h00_01 &&
+                        header_reg_arp.arp_packet.protocol_type == 16'h08_00 &&
+                        header_reg_arp.arp_packet.hardware_length == 8'd6 &&
+                        header_reg_arp.arp_packet.protocol_length == 8'd4 &&
+                        header_reg_arp.arp_packet.operation == 16'd1 &&
+                        header_reg_arp.arp_packet.target_protocol_address == IPV4_ADDRESS) begin
+                        arp.arp_reply_requested <= '1;
+                        arp.sender_hardware_address <= header_reg_arp.arp_packet.sender_hardware_address;
+                        arp.sender_protocol_address <= header_reg_arp.arp_packet.sender_protocol_address;
+                    end
+
+                        
+                    if (valid_byte_counter >= 60) begin
+                        // For processing frames larger than 60 bytes.
                         // For now, not needed
                         finished <= '1;
                     end
                 end
 
             end
-            default: {read_ptr, frame_length, byte_counter, valid_byte_counter, frame_byte_valid, read_frame_metadata, finished} <= 'x;
+            default: begin
+                read_ptr <= 'x;
+                frame_length <= 'x;
+                byte_counter <= 'x;
+                valid_byte_counter <= 'x;
+                frame_byte_valid <= 'x;
+                read_frame_metadata <= 'x;
+                finished <= 'x;
+
+                arp.arp_reply_requested <= 'x;
+                arp.sender_hardware_address <= 'x;
+                arp.sender_protocol_address <= 'x;
+            end
         endcase
     end
 end
@@ -187,7 +228,7 @@ ethernet_rx_FSM ethernet_rx_FSM (
         .WrEn(rx_metadata_valid), //input WrEn
 
 		.Q(frame_metadata), //output [31:0] Q
-		.RdClk(clk_50m), //input RdClk
+		.RdClk(clk), //input RdClk
 		.RdEn(read_frame_metadata), //input RdEn
 
 		.Empty(no_frames), //output Empty
@@ -198,12 +239,12 @@ ethernet_rx_FSM ethernet_rx_FSM (
 logic [2:0] dont_care;
 //--------Copy here to design--------
     // Data width = 16, depth = 2, no output register, first word fall through.
-    // To pass read pointer from clk_50m domain to rx_mac_clk domain.
+    // To pass read pointer from clk domain to rx_mac_clk domain.
 	cdc_fifo_16bit u_cdc_fifo_16bit(
         .Reset(rstn), //input Reset
 
 		.Data({3'd0, read_ptr}), //input [15:0] Data
-		.WrClk(clk_50m), //input WrClk
+		.WrClk(clk), //input WrClk
 		.WrEn(1'b1), //input WrEn
 
 		.Q({dont_care, rx_read_pointer}), //output [15:0] Q
@@ -225,7 +266,7 @@ logic [7:0] dont_care_2;
         .ada(rx_write_pointer + rx_byte_counter), //input [12:0] ada
         .din({8'd0, rx_mac_data}), //input [15:0] din
 
-        .clkb(clk_50m), //input clkb
+        .clkb(clk), //input clkb
         .ceb(1'b1), //input ceb
         .adb(read_ptr), //input [12:0] adb
         .dout({dont_care_2, frame_byte}), //output [15:0] dout

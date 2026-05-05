@@ -5,7 +5,7 @@
 //Part Number: GW5AST-LV138PG484AC1/I0
 //Device: GW5AST-138
 //Device Version: B
-//Created Time: Fri Apr 24 16:22:20 2026
+//Created Time: Sun May  3 22:45:40 2026
 
 //Change the instance name and port connections to the signal names
 //--------Copy here to design--------
@@ -17,8 +17,8 @@
 		.RdClk(RdClk), //input RdClk
 		.WrEn(WrEn), //input WrEn
 		.RdEn(RdEn), //input RdEn
-		.Wnum(Wnum), //output [3:0] Wnum
-		.Rnum(Rnum), //output [3:0] Rnum
+		.Wnum(Wnum), //output [7:0] Wnum
+		.Rnum(Rnum), //output [7:0] Rnum
 		.Q(Q), //output [15:0] Q
 		.Empty(Empty), //output Empty
 		.Full(Full) //output Full

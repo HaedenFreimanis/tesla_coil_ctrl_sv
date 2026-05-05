@@ -49,11 +49,11 @@ typedef struct packed {
 
 
 
-
+// 60 bytes. (min size 64, -4 because MAC handles 4 byte FCS)
 typedef struct packed {
 	eth_hdr_t 		eth_hdr;
 	arp_packet_t	arp_packet;
-	logic [175:0]	padding;
+	logic [143:0]	padding;
 } ethernet_frame_arp_t;
 
 typedef struct packed {

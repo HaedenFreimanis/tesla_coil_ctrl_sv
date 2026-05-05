@@ -2,7 +2,7 @@
 //All rights reserved.
 //File Title: Post-PnR Verilog Simulation Model file
 //Tool Version: V1.9.12 (64-bit)
-//Created Time: Fri Apr 24 16:22:20 2026
+//Created Time: Sun May  3 22:45:40 2026
 
 `timescale 100 ps/100 ps
 module packet_buffer_length_fifo(
@@ -24,8 +24,8 @@ input WrClk;
 input RdClk;
 input WrEn;
 input RdEn;
-output [3:0] Wnum;
-output [3:0] Rnum;
+output [7:0] Wnum;
+output [7:0] Rnum;
 output [15:0] Q;
 output Empty;
 output Full;
@@ -37,309 +37,336 @@ wire [15:0] Q;
 wire RdClk;
 wire RdEn;
 wire Reset;
-wire [3:0] Rnum;
+wire [7:0] Rnum;
 wire VCC;
-wire [3:0] Wnum;
+wire [7:0] Wnum;
 wire WrClk;
 wire WrEn;
-wire \fifo_inst/n28_5 ;
-wire \fifo_inst/n116_3 ;
+wire \fifo_inst/Equal.mem_DOL_3_G[2]_9 ;
+wire \fifo_inst/Equal.mem_DOL_3_G[2]_10 ;
+wire \fifo_inst/Equal.mem_DOL_3_G[2]_11 ;
+wire \fifo_inst/Equal.mem_DOL_3_G[2]_12 ;
+wire \fifo_inst/Equal.mem_DOL_10_G[2]_9 ;
+wire \fifo_inst/Equal.mem_DOL_10_G[2]_10 ;
+wire \fifo_inst/Equal.mem_DOL_10_G[2]_11 ;
+wire \fifo_inst/Equal.mem_DOL_10_G[2]_12 ;
+wire \fifo_inst/Equal.mem_DOL_17_G[2]_9 ;
+wire \fifo_inst/Equal.mem_DOL_17_G[2]_10 ;
+wire \fifo_inst/Equal.mem_DOL_17_G[2]_11 ;
+wire \fifo_inst/Equal.mem_DOL_17_G[2]_12 ;
+wire \fifo_inst/Equal.mem_DOL_24_G[2]_9 ;
+wire \fifo_inst/Equal.mem_DOL_24_G[2]_10 ;
+wire \fifo_inst/Equal.mem_DOL_24_G[2]_11 ;
+wire \fifo_inst/Equal.mem_DOL_24_G[2]_12 ;
+wire \fifo_inst/Equal.mem_DOL_31_G[2]_9 ;
+wire \fifo_inst/Equal.mem_DOL_31_G[2]_10 ;
+wire \fifo_inst/Equal.mem_DOL_31_G[2]_11 ;
+wire \fifo_inst/Equal.mem_DOL_31_G[2]_12 ;
+wire \fifo_inst/Equal.mem_DOL_38_G[2]_9 ;
+wire \fifo_inst/Equal.mem_DOL_38_G[2]_10 ;
+wire \fifo_inst/Equal.mem_DOL_38_G[2]_11 ;
+wire \fifo_inst/Equal.mem_DOL_38_G[2]_12 ;
+wire \fifo_inst/Equal.mem_DOL_45_G[2]_9 ;
+wire \fifo_inst/Equal.mem_DOL_45_G[2]_10 ;
+wire \fifo_inst/Equal.mem_DOL_45_G[2]_11 ;
+wire \fifo_inst/Equal.mem_DOL_45_G[2]_12 ;
+wire \fifo_inst/Equal.mem_DOL_52_G[2]_9 ;
+wire \fifo_inst/Equal.mem_DOL_52_G[2]_10 ;
+wire \fifo_inst/Equal.mem_DOL_52_G[2]_11 ;
+wire \fifo_inst/Equal.mem_DOL_52_G[2]_12 ;
+wire \fifo_inst/Equal.mem_DOL_59_G[2]_9 ;
+wire \fifo_inst/Equal.mem_DOL_59_G[2]_10 ;
+wire \fifo_inst/Equal.mem_DOL_59_G[2]_11 ;
+wire \fifo_inst/Equal.mem_DOL_59_G[2]_12 ;
+wire \fifo_inst/Equal.mem_DOL_66_G[2]_9 ;
+wire \fifo_inst/Equal.mem_DOL_66_G[2]_10 ;
+wire \fifo_inst/Equal.mem_DOL_66_G[2]_11 ;
+wire \fifo_inst/Equal.mem_DOL_66_G[2]_12 ;
+wire \fifo_inst/Equal.mem_DOL_73_G[2]_9 ;
+wire \fifo_inst/Equal.mem_DOL_73_G[2]_10 ;
+wire \fifo_inst/Equal.mem_DOL_73_G[2]_11 ;
+wire \fifo_inst/Equal.mem_DOL_73_G[2]_12 ;
+wire \fifo_inst/Equal.mem_DOL_80_G[2]_9 ;
+wire \fifo_inst/Equal.mem_DOL_80_G[2]_10 ;
+wire \fifo_inst/Equal.mem_DOL_80_G[2]_11 ;
+wire \fifo_inst/Equal.mem_DOL_80_G[2]_12 ;
+wire \fifo_inst/Equal.mem_DOL_87_G[2]_9 ;
+wire \fifo_inst/Equal.mem_DOL_87_G[2]_10 ;
+wire \fifo_inst/Equal.mem_DOL_87_G[2]_11 ;
+wire \fifo_inst/Equal.mem_DOL_87_G[2]_12 ;
+wire \fifo_inst/Equal.mem_DOL_94_G[2]_9 ;
+wire \fifo_inst/Equal.mem_DOL_94_G[2]_10 ;
+wire \fifo_inst/Equal.mem_DOL_94_G[2]_11 ;
+wire \fifo_inst/Equal.mem_DOL_94_G[2]_12 ;
+wire \fifo_inst/Equal.mem_DOL_101_G[2]_9 ;
+wire \fifo_inst/Equal.mem_DOL_101_G[2]_10 ;
+wire \fifo_inst/Equal.mem_DOL_101_G[2]_11 ;
+wire \fifo_inst/Equal.mem_DOL_101_G[2]_12 ;
+wire \fifo_inst/Equal.mem_DOL_108_G[2]_9 ;
+wire \fifo_inst/Equal.mem_DOL_108_G[2]_10 ;
+wire \fifo_inst/Equal.mem_DOL_108_G[2]_11 ;
+wire \fifo_inst/Equal.mem_DOL_108_G[2]_12 ;
+wire \fifo_inst/n32_5 ;
+wire \fifo_inst/n140_3 ;
 wire \fifo_inst/wfull_val ;
-wire \fifo_inst/n150_3 ;
-wire \fifo_inst/Equal.mem_203 ;
-wire \fifo_inst/Equal.mem_205 ;
-wire \fifo_inst/Equal.mem_207 ;
-wire \fifo_inst/Equal.mem_209 ;
-wire \fifo_inst/Equal.mem_211 ;
-wire \fifo_inst/Equal.mem_213 ;
-wire \fifo_inst/Equal.mem_215 ;
-wire \fifo_inst/Equal.mem_217 ;
-wire \fifo_inst/Equal.rgraynext_0_4 ;
+wire \fifo_inst/n202_3 ;
+wire \fifo_inst/Equal.mem_291 ;
+wire \fifo_inst/Equal.mem_293 ;
+wire \fifo_inst/Equal.mem_295 ;
+wire \fifo_inst/Equal.mem_297 ;
+wire \fifo_inst/Equal.mem_299 ;
+wire \fifo_inst/Equal.mem_301 ;
+wire \fifo_inst/Equal.mem_303 ;
+wire \fifo_inst/Equal.mem_305 ;
+wire \fifo_inst/Equal.rgraynext_4_4 ;
 wire \fifo_inst/Equal.wgraynext_1_4 ;
 wire \fifo_inst/Equal.wgraynext_2_4 ;
 wire \fifo_inst/wfull_val_4 ;
 wire \fifo_inst/wfull_val_5 ;
-wire \fifo_inst/Equal.rgraynext_2_6 ;
-wire \fifo_inst/rbin_num_next_0_10 ;
-wire \fifo_inst/Equal.mem_220 ;
+wire \fifo_inst/wfull_val_6 ;
+wire \fifo_inst/wfull_val_7 ;
+wire \fifo_inst/Equal.mem_306 ;
+wire \fifo_inst/rbin_num_next_2_9 ;
+wire \fifo_inst/Equal.wbinnext_4_8 ;
+wire \fifo_inst/wfull_val_8 ;
+wire \fifo_inst/wfull_val_9 ;
+wire \fifo_inst/wfull_val_10 ;
+wire \fifo_inst/wfull_val_11 ;
+wire \fifo_inst/wfull_val_12 ;
+wire \fifo_inst/wfull_val_13 ;
+wire \fifo_inst/wfull_val_14 ;
+wire \fifo_inst/wfull_val_15 ;
+wire \fifo_inst/Equal.wbinnext_5_10 ;
 wire \fifo_inst/Equal.wbinnext_0_10 ;
-wire \fifo_inst/Equal.mem_RAMOUT_3_G[2]_18 ;
-wire \fifo_inst/Equal.mem_RAMOUT_3_G[2]_20 ;
-wire \fifo_inst/Equal.mem_RAMOUT_3_G[2]_22 ;
-wire \fifo_inst/Equal.mem_RAMOUT_3_G[2]_24 ;
-wire \fifo_inst/Equal.mem_RAMOUT_10_G[2]_18 ;
-wire \fifo_inst/Equal.mem_RAMOUT_10_G[2]_20 ;
-wire \fifo_inst/Equal.mem_RAMOUT_10_G[2]_22 ;
-wire \fifo_inst/Equal.mem_RAMOUT_10_G[2]_24 ;
-wire \fifo_inst/Equal.mem_RAMOUT_17_G[2]_18 ;
-wire \fifo_inst/Equal.mem_RAMOUT_17_G[2]_20 ;
-wire \fifo_inst/Equal.mem_RAMOUT_17_G[2]_22 ;
-wire \fifo_inst/Equal.mem_RAMOUT_17_G[2]_24 ;
-wire \fifo_inst/Equal.mem_RAMOUT_24_G[2]_18 ;
-wire \fifo_inst/Equal.mem_RAMOUT_24_G[2]_20 ;
-wire \fifo_inst/Equal.mem_RAMOUT_24_G[2]_22 ;
-wire \fifo_inst/Equal.mem_RAMOUT_24_G[2]_24 ;
-wire \fifo_inst/Equal.mem_RAMOUT_31_G[2]_18 ;
-wire \fifo_inst/Equal.mem_RAMOUT_31_G[2]_20 ;
-wire \fifo_inst/Equal.mem_RAMOUT_31_G[2]_22 ;
-wire \fifo_inst/Equal.mem_RAMOUT_31_G[2]_24 ;
-wire \fifo_inst/Equal.mem_RAMOUT_38_G[2]_18 ;
-wire \fifo_inst/Equal.mem_RAMOUT_38_G[2]_20 ;
-wire \fifo_inst/Equal.mem_RAMOUT_38_G[2]_22 ;
-wire \fifo_inst/Equal.mem_RAMOUT_38_G[2]_24 ;
-wire \fifo_inst/Equal.mem_RAMOUT_45_G[2]_18 ;
-wire \fifo_inst/Equal.mem_RAMOUT_45_G[2]_20 ;
-wire \fifo_inst/Equal.mem_RAMOUT_45_G[2]_22 ;
-wire \fifo_inst/Equal.mem_RAMOUT_45_G[2]_24 ;
-wire \fifo_inst/Equal.mem_RAMOUT_52_G[2]_18 ;
-wire \fifo_inst/Equal.mem_RAMOUT_52_G[2]_20 ;
-wire \fifo_inst/Equal.mem_RAMOUT_52_G[2]_22 ;
-wire \fifo_inst/Equal.mem_RAMOUT_52_G[2]_24 ;
-wire \fifo_inst/Equal.mem_RAMOUT_59_G[2]_18 ;
-wire \fifo_inst/Equal.mem_RAMOUT_59_G[2]_20 ;
-wire \fifo_inst/Equal.mem_RAMOUT_59_G[2]_22 ;
-wire \fifo_inst/Equal.mem_RAMOUT_59_G[2]_24 ;
-wire \fifo_inst/Equal.mem_RAMOUT_66_G[2]_18 ;
-wire \fifo_inst/Equal.mem_RAMOUT_66_G[2]_20 ;
-wire \fifo_inst/Equal.mem_RAMOUT_66_G[2]_22 ;
-wire \fifo_inst/Equal.mem_RAMOUT_66_G[2]_24 ;
-wire \fifo_inst/Equal.mem_RAMOUT_73_G[2]_18 ;
-wire \fifo_inst/Equal.mem_RAMOUT_73_G[2]_20 ;
-wire \fifo_inst/Equal.mem_RAMOUT_73_G[2]_22 ;
-wire \fifo_inst/Equal.mem_RAMOUT_73_G[2]_24 ;
-wire \fifo_inst/Equal.mem_RAMOUT_80_G[2]_18 ;
-wire \fifo_inst/Equal.mem_RAMOUT_80_G[2]_20 ;
-wire \fifo_inst/Equal.mem_RAMOUT_80_G[2]_22 ;
-wire \fifo_inst/Equal.mem_RAMOUT_80_G[2]_24 ;
-wire \fifo_inst/Equal.mem_RAMOUT_87_G[2]_18 ;
-wire \fifo_inst/Equal.mem_RAMOUT_87_G[2]_20 ;
-wire \fifo_inst/Equal.mem_RAMOUT_87_G[2]_22 ;
-wire \fifo_inst/Equal.mem_RAMOUT_87_G[2]_24 ;
-wire \fifo_inst/Equal.mem_RAMOUT_94_G[2]_18 ;
-wire \fifo_inst/Equal.mem_RAMOUT_94_G[2]_20 ;
-wire \fifo_inst/Equal.mem_RAMOUT_94_G[2]_22 ;
-wire \fifo_inst/Equal.mem_RAMOUT_94_G[2]_24 ;
-wire \fifo_inst/Equal.mem_RAMOUT_101_G[2]_18 ;
-wire \fifo_inst/Equal.mem_RAMOUT_101_G[2]_20 ;
-wire \fifo_inst/Equal.mem_RAMOUT_101_G[2]_22 ;
-wire \fifo_inst/Equal.mem_RAMOUT_101_G[2]_24 ;
-wire \fifo_inst/Equal.mem_RAMOUT_108_G[2]_18 ;
-wire \fifo_inst/Equal.mem_RAMOUT_108_G[2]_20 ;
-wire \fifo_inst/Equal.mem_RAMOUT_108_G[2]_22 ;
-wire \fifo_inst/Equal.mem_RAMOUT_108_G[2]_24 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[0]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[1]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[2]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[3]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[4]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[5]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[6]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[7]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[8]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[9]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[10]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[11]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[12]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[13]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[14]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[15]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[0]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[1]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[2]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[3]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[4]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[5]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[6]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[7]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[8]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[9]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[10]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[11]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[12]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[13]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[14]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[15]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[0]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[1]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[2]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[3]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[4]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[5]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[6]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[7]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[8]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[9]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[10]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[11]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[12]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[13]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[14]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[15]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[0]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[1]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[2]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[3]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[4]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[5]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[6]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[7]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[8]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[9]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[10]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[11]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[12]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[13]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[14]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[15]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[0]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[1]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[2]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[3]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[4]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[5]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[6]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[7]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[8]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[9]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[10]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[11]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[12]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[13]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[14]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[15]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[0]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[1]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[2]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[3]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[4]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[5]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[6]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[7]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[8]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[9]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[10]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[11]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[12]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[13]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[14]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[15]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[0]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[1]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[2]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[3]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[4]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[5]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[6]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[7]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[8]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[9]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[10]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[11]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[12]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[13]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[14]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[15]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[0]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[1]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[2]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[3]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[4]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[5]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[6]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[7]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[8]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[9]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[10]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[11]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[12]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[13]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[14]_4 ;
-wire \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[15]_4 ;
+wire \fifo_inst/Equal.mem_165 ;
+wire \fifo_inst/Equal.mem_164 ;
+wire \fifo_inst/Equal.mem_163 ;
+wire \fifo_inst/Equal.mem_162 ;
+wire \fifo_inst/Equal.mem_169 ;
+wire \fifo_inst/Equal.mem_168 ;
+wire \fifo_inst/Equal.mem_167 ;
+wire \fifo_inst/Equal.mem_166 ;
+wire \fifo_inst/Equal.mem_173 ;
+wire \fifo_inst/Equal.mem_172 ;
+wire \fifo_inst/Equal.mem_171 ;
+wire \fifo_inst/Equal.mem_170 ;
+wire \fifo_inst/Equal.mem_177 ;
+wire \fifo_inst/Equal.mem_176 ;
+wire \fifo_inst/Equal.mem_175 ;
+wire \fifo_inst/Equal.mem_174 ;
+wire \fifo_inst/Equal.mem_181 ;
+wire \fifo_inst/Equal.mem_180 ;
+wire \fifo_inst/Equal.mem_179 ;
+wire \fifo_inst/Equal.mem_178 ;
+wire \fifo_inst/Equal.mem_185 ;
+wire \fifo_inst/Equal.mem_184 ;
+wire \fifo_inst/Equal.mem_183 ;
+wire \fifo_inst/Equal.mem_182 ;
+wire \fifo_inst/Equal.mem_189 ;
+wire \fifo_inst/Equal.mem_188 ;
+wire \fifo_inst/Equal.mem_187 ;
+wire \fifo_inst/Equal.mem_186 ;
+wire \fifo_inst/Equal.mem_193 ;
+wire \fifo_inst/Equal.mem_192 ;
+wire \fifo_inst/Equal.mem_191 ;
+wire \fifo_inst/Equal.mem_190 ;
+wire \fifo_inst/Equal.mem_197 ;
+wire \fifo_inst/Equal.mem_196 ;
+wire \fifo_inst/Equal.mem_195 ;
+wire \fifo_inst/Equal.mem_194 ;
+wire \fifo_inst/Equal.mem_201 ;
+wire \fifo_inst/Equal.mem_200 ;
+wire \fifo_inst/Equal.mem_199 ;
+wire \fifo_inst/Equal.mem_198 ;
+wire \fifo_inst/Equal.mem_205 ;
+wire \fifo_inst/Equal.mem_204 ;
+wire \fifo_inst/Equal.mem_203 ;
+wire \fifo_inst/Equal.mem_202 ;
+wire \fifo_inst/Equal.mem_209 ;
+wire \fifo_inst/Equal.mem_208 ;
+wire \fifo_inst/Equal.mem_207 ;
+wire \fifo_inst/Equal.mem_206 ;
+wire \fifo_inst/Equal.mem_213 ;
+wire \fifo_inst/Equal.mem_212 ;
+wire \fifo_inst/Equal.mem_211 ;
+wire \fifo_inst/Equal.mem_210 ;
+wire \fifo_inst/Equal.mem_217 ;
+wire \fifo_inst/Equal.mem_216 ;
+wire \fifo_inst/Equal.mem_215 ;
+wire \fifo_inst/Equal.mem_214 ;
+wire \fifo_inst/Equal.mem_221 ;
+wire \fifo_inst/Equal.mem_220 ;
+wire \fifo_inst/Equal.mem_219 ;
+wire \fifo_inst/Equal.mem_218 ;
+wire \fifo_inst/Equal.mem_225 ;
+wire \fifo_inst/Equal.mem_224 ;
+wire \fifo_inst/Equal.mem_223 ;
+wire \fifo_inst/Equal.mem_222 ;
+wire \fifo_inst/Equal.mem_229 ;
+wire \fifo_inst/Equal.mem_228 ;
+wire \fifo_inst/Equal.mem_227 ;
+wire \fifo_inst/Equal.mem_226 ;
+wire \fifo_inst/Equal.mem_233 ;
+wire \fifo_inst/Equal.mem_232 ;
+wire \fifo_inst/Equal.mem_231 ;
+wire \fifo_inst/Equal.mem_230 ;
+wire \fifo_inst/Equal.mem_237 ;
+wire \fifo_inst/Equal.mem_236 ;
+wire \fifo_inst/Equal.mem_235 ;
+wire \fifo_inst/Equal.mem_234 ;
+wire \fifo_inst/Equal.mem_241 ;
+wire \fifo_inst/Equal.mem_240 ;
+wire \fifo_inst/Equal.mem_239 ;
+wire \fifo_inst/Equal.mem_238 ;
+wire \fifo_inst/Equal.mem_245 ;
+wire \fifo_inst/Equal.mem_244 ;
+wire \fifo_inst/Equal.mem_243 ;
+wire \fifo_inst/Equal.mem_242 ;
+wire \fifo_inst/Equal.mem_249 ;
+wire \fifo_inst/Equal.mem_248 ;
+wire \fifo_inst/Equal.mem_247 ;
+wire \fifo_inst/Equal.mem_246 ;
+wire \fifo_inst/Equal.mem_253 ;
+wire \fifo_inst/Equal.mem_252 ;
+wire \fifo_inst/Equal.mem_251 ;
+wire \fifo_inst/Equal.mem_250 ;
+wire \fifo_inst/Equal.mem_257 ;
+wire \fifo_inst/Equal.mem_256 ;
+wire \fifo_inst/Equal.mem_255 ;
+wire \fifo_inst/Equal.mem_254 ;
+wire \fifo_inst/Equal.mem_261 ;
+wire \fifo_inst/Equal.mem_260 ;
+wire \fifo_inst/Equal.mem_259 ;
+wire \fifo_inst/Equal.mem_258 ;
+wire \fifo_inst/Equal.mem_265 ;
+wire \fifo_inst/Equal.mem_264 ;
+wire \fifo_inst/Equal.mem_263 ;
+wire \fifo_inst/Equal.mem_262 ;
+wire \fifo_inst/Equal.mem_269 ;
+wire \fifo_inst/Equal.mem_268 ;
+wire \fifo_inst/Equal.mem_267 ;
+wire \fifo_inst/Equal.mem_266 ;
+wire \fifo_inst/Equal.mem_273 ;
+wire \fifo_inst/Equal.mem_272 ;
+wire \fifo_inst/Equal.mem_271 ;
+wire \fifo_inst/Equal.mem_270 ;
+wire \fifo_inst/Equal.mem_277 ;
+wire \fifo_inst/Equal.mem_276 ;
+wire \fifo_inst/Equal.mem_275 ;
+wire \fifo_inst/Equal.mem_274 ;
+wire \fifo_inst/Equal.mem_281 ;
+wire \fifo_inst/Equal.mem_280 ;
+wire \fifo_inst/Equal.mem_279 ;
+wire \fifo_inst/Equal.mem_278 ;
+wire \fifo_inst/Equal.mem_285 ;
+wire \fifo_inst/Equal.mem_284 ;
+wire \fifo_inst/Equal.mem_283 ;
+wire \fifo_inst/Equal.mem_282 ;
+wire \fifo_inst/Equal.mem_289 ;
+wire \fifo_inst/Equal.mem_288 ;
+wire \fifo_inst/Equal.mem_287 ;
+wire \fifo_inst/Equal.mem_286 ;
 wire \fifo_inst/rcnt_sub_0_3 ;
 wire \fifo_inst/rcnt_sub_1_3 ;
 wire \fifo_inst/rcnt_sub_2_3 ;
-wire \fifo_inst/rcnt_sub_3_0_COUT ;
+wire \fifo_inst/rcnt_sub_3_3 ;
+wire \fifo_inst/rcnt_sub_4_3 ;
+wire \fifo_inst/rcnt_sub_5_3 ;
+wire \fifo_inst/rcnt_sub_6_3 ;
+wire \fifo_inst/rcnt_sub_7_0_COUT ;
 wire \fifo_inst/wcnt_sub_0_3 ;
 wire \fifo_inst/wcnt_sub_1_3 ;
 wire \fifo_inst/wcnt_sub_2_3 ;
-wire \fifo_inst/wcnt_sub_3_0_COUT ;
-wire \fifo_inst/n107_1_SUM ;
-wire \fifo_inst/n107_3 ;
-wire \fifo_inst/n108_1_SUM ;
-wire \fifo_inst/n108_3 ;
-wire \fifo_inst/n109_1_SUM ;
-wire \fifo_inst/n109_3 ;
-wire \fifo_inst/n110_1_SUM ;
-wire \fifo_inst/n110_3 ;
-wire \fifo_inst/Equal.mem_RAMOUT_3_G[2]_14 ;
-wire \fifo_inst/Equal.mem_RAMOUT_3_G[2]_16 ;
-wire \fifo_inst/Equal.mem_RAMOUT_10_G[2]_14 ;
-wire \fifo_inst/Equal.mem_RAMOUT_10_G[2]_16 ;
-wire \fifo_inst/Equal.mem_RAMOUT_17_G[2]_14 ;
-wire \fifo_inst/Equal.mem_RAMOUT_17_G[2]_16 ;
-wire \fifo_inst/Equal.mem_RAMOUT_24_G[2]_14 ;
-wire \fifo_inst/Equal.mem_RAMOUT_24_G[2]_16 ;
-wire \fifo_inst/Equal.mem_RAMOUT_31_G[2]_14 ;
-wire \fifo_inst/Equal.mem_RAMOUT_31_G[2]_16 ;
-wire \fifo_inst/Equal.mem_RAMOUT_38_G[2]_14 ;
-wire \fifo_inst/Equal.mem_RAMOUT_38_G[2]_16 ;
-wire \fifo_inst/Equal.mem_RAMOUT_45_G[2]_14 ;
-wire \fifo_inst/Equal.mem_RAMOUT_45_G[2]_16 ;
-wire \fifo_inst/Equal.mem_RAMOUT_52_G[2]_14 ;
-wire \fifo_inst/Equal.mem_RAMOUT_52_G[2]_16 ;
-wire \fifo_inst/Equal.mem_RAMOUT_59_G[2]_14 ;
-wire \fifo_inst/Equal.mem_RAMOUT_59_G[2]_16 ;
-wire \fifo_inst/Equal.mem_RAMOUT_66_G[2]_14 ;
-wire \fifo_inst/Equal.mem_RAMOUT_66_G[2]_16 ;
-wire \fifo_inst/Equal.mem_RAMOUT_73_G[2]_14 ;
-wire \fifo_inst/Equal.mem_RAMOUT_73_G[2]_16 ;
-wire \fifo_inst/Equal.mem_RAMOUT_80_G[2]_14 ;
-wire \fifo_inst/Equal.mem_RAMOUT_80_G[2]_16 ;
-wire \fifo_inst/Equal.mem_RAMOUT_87_G[2]_14 ;
-wire \fifo_inst/Equal.mem_RAMOUT_87_G[2]_16 ;
-wire \fifo_inst/Equal.mem_RAMOUT_94_G[2]_14 ;
-wire \fifo_inst/Equal.mem_RAMOUT_94_G[2]_16 ;
-wire \fifo_inst/Equal.mem_RAMOUT_101_G[2]_14 ;
-wire \fifo_inst/Equal.mem_RAMOUT_101_G[2]_16 ;
-wire \fifo_inst/Equal.mem_RAMOUT_108_G[2]_14 ;
-wire \fifo_inst/Equal.mem_RAMOUT_108_G[2]_16 ;
-wire \fifo_inst/Equal.mem_RAMOUT_0_G[0]_4 ;
-wire \fifo_inst/Equal.mem_RAMOUT_7_G[0]_4 ;
-wire \fifo_inst/Equal.mem_RAMOUT_14_G[0]_4 ;
-wire \fifo_inst/Equal.mem_RAMOUT_21_G[0]_4 ;
-wire \fifo_inst/Equal.mem_RAMOUT_28_G[0]_4 ;
-wire \fifo_inst/Equal.mem_RAMOUT_35_G[0]_4 ;
-wire \fifo_inst/Equal.mem_RAMOUT_42_G[0]_4 ;
-wire \fifo_inst/Equal.mem_RAMOUT_49_G[0]_4 ;
-wire \fifo_inst/Equal.mem_RAMOUT_56_G[0]_4 ;
-wire \fifo_inst/Equal.mem_RAMOUT_63_G[0]_4 ;
-wire \fifo_inst/Equal.mem_RAMOUT_70_G[0]_4 ;
-wire \fifo_inst/Equal.mem_RAMOUT_77_G[0]_4 ;
-wire \fifo_inst/Equal.mem_RAMOUT_84_G[0]_4 ;
-wire \fifo_inst/Equal.mem_RAMOUT_91_G[0]_4 ;
-wire \fifo_inst/Equal.mem_RAMOUT_98_G[0]_4 ;
-wire \fifo_inst/Equal.mem_RAMOUT_105_G[0]_4 ;
+wire \fifo_inst/wcnt_sub_3_3 ;
+wire \fifo_inst/wcnt_sub_4_3 ;
+wire \fifo_inst/wcnt_sub_5_3 ;
+wire \fifo_inst/wcnt_sub_6_3 ;
+wire \fifo_inst/wcnt_sub_7_0_COUT ;
+wire \fifo_inst/n123_1_SUM ;
+wire \fifo_inst/n123_3 ;
+wire \fifo_inst/n124_1_SUM ;
+wire \fifo_inst/n124_3 ;
+wire \fifo_inst/n125_1_SUM ;
+wire \fifo_inst/n125_3 ;
+wire \fifo_inst/n126_1_SUM ;
+wire \fifo_inst/n126_3 ;
+wire \fifo_inst/n127_1_SUM ;
+wire \fifo_inst/n127_3 ;
+wire \fifo_inst/n128_1_SUM ;
+wire \fifo_inst/n128_3 ;
+wire \fifo_inst/n129_1_SUM ;
+wire \fifo_inst/n129_3 ;
+wire \fifo_inst/n130_1_SUM ;
+wire \fifo_inst/n130_3 ;
+wire \fifo_inst/Equal.mem_DOL_3_G[2]_14 ;
+wire \fifo_inst/Equal.mem_DOL_3_G[2]_16 ;
+wire \fifo_inst/Equal.mem_DOL_10_G[2]_14 ;
+wire \fifo_inst/Equal.mem_DOL_10_G[2]_16 ;
+wire \fifo_inst/Equal.mem_DOL_17_G[2]_14 ;
+wire \fifo_inst/Equal.mem_DOL_17_G[2]_16 ;
+wire \fifo_inst/Equal.mem_DOL_24_G[2]_14 ;
+wire \fifo_inst/Equal.mem_DOL_24_G[2]_16 ;
+wire \fifo_inst/Equal.mem_DOL_31_G[2]_14 ;
+wire \fifo_inst/Equal.mem_DOL_31_G[2]_16 ;
+wire \fifo_inst/Equal.mem_DOL_38_G[2]_14 ;
+wire \fifo_inst/Equal.mem_DOL_38_G[2]_16 ;
+wire \fifo_inst/Equal.mem_DOL_45_G[2]_14 ;
+wire \fifo_inst/Equal.mem_DOL_45_G[2]_16 ;
+wire \fifo_inst/Equal.mem_DOL_52_G[2]_14 ;
+wire \fifo_inst/Equal.mem_DOL_52_G[2]_16 ;
+wire \fifo_inst/Equal.mem_DOL_59_G[2]_14 ;
+wire \fifo_inst/Equal.mem_DOL_59_G[2]_16 ;
+wire \fifo_inst/Equal.mem_DOL_66_G[2]_14 ;
+wire \fifo_inst/Equal.mem_DOL_66_G[2]_16 ;
+wire \fifo_inst/Equal.mem_DOL_73_G[2]_14 ;
+wire \fifo_inst/Equal.mem_DOL_73_G[2]_16 ;
+wire \fifo_inst/Equal.mem_DOL_80_G[2]_14 ;
+wire \fifo_inst/Equal.mem_DOL_80_G[2]_16 ;
+wire \fifo_inst/Equal.mem_DOL_87_G[2]_14 ;
+wire \fifo_inst/Equal.mem_DOL_87_G[2]_16 ;
+wire \fifo_inst/Equal.mem_DOL_94_G[2]_14 ;
+wire \fifo_inst/Equal.mem_DOL_94_G[2]_16 ;
+wire \fifo_inst/Equal.mem_DOL_101_G[2]_14 ;
+wire \fifo_inst/Equal.mem_DOL_101_G[2]_16 ;
+wire \fifo_inst/Equal.mem_DOL_108_G[2]_14 ;
+wire \fifo_inst/Equal.mem_DOL_108_G[2]_16 ;
+wire \fifo_inst/Equal.mem_DOL_0_G[0]_4 ;
+wire \fifo_inst/Equal.mem_DOL_7_G[0]_4 ;
+wire \fifo_inst/Equal.mem_DOL_14_G[0]_4 ;
+wire \fifo_inst/Equal.mem_DOL_21_G[0]_4 ;
+wire \fifo_inst/Equal.mem_DOL_28_G[0]_4 ;
+wire \fifo_inst/Equal.mem_DOL_35_G[0]_4 ;
+wire \fifo_inst/Equal.mem_DOL_42_G[0]_4 ;
+wire \fifo_inst/Equal.mem_DOL_49_G[0]_4 ;
+wire \fifo_inst/Equal.mem_DOL_56_G[0]_4 ;
+wire \fifo_inst/Equal.mem_DOL_63_G[0]_4 ;
+wire \fifo_inst/Equal.mem_DOL_70_G[0]_4 ;
+wire \fifo_inst/Equal.mem_DOL_77_G[0]_4 ;
+wire \fifo_inst/Equal.mem_DOL_84_G[0]_4 ;
+wire \fifo_inst/Equal.mem_DOL_91_G[0]_4 ;
+wire \fifo_inst/Equal.mem_DOL_98_G[0]_4 ;
+wire \fifo_inst/Equal.mem_DOL_105_G[0]_4 ;
 wire \fifo_inst/n4_6 ;
 wire \fifo_inst/n9_6 ;
 wire \fifo_inst/rempty_val_5 ;
-wire [2:0] \fifo_inst/Equal.rgraynext ;
-wire [2:0] \fifo_inst/Equal.wcount_r ;
-wire [2:0] \fifo_inst/Equal.wgraynext ;
-wire [2:0] \fifo_inst/Equal.rcount_w ;
-wire [3:1] \fifo_inst/rbin_num_next ;
-wire [3:1] \fifo_inst/Equal.wbinnext ;
+wire [6:0] \fifo_inst/Equal.rgraynext ;
+wire [6:0] \fifo_inst/Equal.wcount_r ;
+wire [6:0] \fifo_inst/Equal.wgraynext ;
+wire [6:0] \fifo_inst/Equal.rcount_w ;
+wire [7:0] \fifo_inst/rbin_num_next ;
+wire [7:1] \fifo_inst/Equal.wbinnext ;
 wire [1:0] \fifo_inst/reset_r ;
 wire [1:0] \fifo_inst/reset_w ;
-wire [3:0] \fifo_inst/rbin_num ;
-wire [3:0] \fifo_inst/Equal.wq1_rptr ;
-wire [3:0] \fifo_inst/Equal.wq2_rptr ;
-wire [3:0] \fifo_inst/Equal.rq1_wptr ;
-wire [3:0] \fifo_inst/Equal.rq2_wptr ;
-wire [2:0] \fifo_inst/Equal.rptr ;
-wire [3:0] \fifo_inst/Equal.wptr ;
-wire [2:0] \fifo_inst/Equal.wbin ;
-wire [3:0] \fifo_inst/rcnt_sub ;
-wire [3:0] \fifo_inst/wcnt_sub ;
+wire [7:0] \fifo_inst/rbin_num ;
+wire [7:0] \fifo_inst/Equal.wq1_rptr ;
+wire [7:0] \fifo_inst/Equal.wq2_rptr ;
+wire [7:0] \fifo_inst/Equal.rq1_wptr ;
+wire [7:0] \fifo_inst/Equal.rq2_wptr ;
+wire [6:0] \fifo_inst/Equal.rptr ;
+wire [7:0] \fifo_inst/Equal.wptr ;
+wire [6:0] \fifo_inst/Equal.wbin ;
+wire [7:0] \fifo_inst/rcnt_sub ;
+wire [7:0] \fifo_inst/wcnt_sub ;
 VCC VCC_cZ (
   .V(VCC)
 );
@@ -349,40 +376,515 @@ GND GND_cZ (
 GSR GSR (
 	.GSRI(VCC)
 );
-LUT3 \fifo_inst/n28_s1  (
+LUT3 \fifo_inst/Equal.mem_DOL_0_G[0]_s3  (
+	.I0(\fifo_inst/Equal.mem_162 ),
+	.I1(\fifo_inst/Equal.mem_226 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_3_G[2]_9 )
+);
+defparam \fifo_inst/Equal.mem_DOL_0_G[0]_s3 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_0_G[0]_s4  (
+	.I0(\fifo_inst/Equal.mem_194 ),
+	.I1(\fifo_inst/Equal.mem_258 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_3_G[2]_10 )
+);
+defparam \fifo_inst/Equal.mem_DOL_0_G[0]_s4 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_0_G[0]_s5  (
+	.I0(\fifo_inst/Equal.mem_178 ),
+	.I1(\fifo_inst/Equal.mem_242 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_3_G[2]_11 )
+);
+defparam \fifo_inst/Equal.mem_DOL_0_G[0]_s5 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_0_G[0]_s6  (
+	.I0(\fifo_inst/Equal.mem_210 ),
+	.I1(\fifo_inst/Equal.mem_274 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_3_G[2]_12 )
+);
+defparam \fifo_inst/Equal.mem_DOL_0_G[0]_s6 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_7_G[0]_s3  (
+	.I0(\fifo_inst/Equal.mem_163 ),
+	.I1(\fifo_inst/Equal.mem_227 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_10_G[2]_9 )
+);
+defparam \fifo_inst/Equal.mem_DOL_7_G[0]_s3 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_7_G[0]_s4  (
+	.I0(\fifo_inst/Equal.mem_195 ),
+	.I1(\fifo_inst/Equal.mem_259 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_10_G[2]_10 )
+);
+defparam \fifo_inst/Equal.mem_DOL_7_G[0]_s4 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_7_G[0]_s5  (
+	.I0(\fifo_inst/Equal.mem_179 ),
+	.I1(\fifo_inst/Equal.mem_243 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_10_G[2]_11 )
+);
+defparam \fifo_inst/Equal.mem_DOL_7_G[0]_s5 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_7_G[0]_s6  (
+	.I0(\fifo_inst/Equal.mem_211 ),
+	.I1(\fifo_inst/Equal.mem_275 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_10_G[2]_12 )
+);
+defparam \fifo_inst/Equal.mem_DOL_7_G[0]_s6 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_14_G[0]_s3  (
+	.I0(\fifo_inst/Equal.mem_164 ),
+	.I1(\fifo_inst/Equal.mem_228 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_17_G[2]_9 )
+);
+defparam \fifo_inst/Equal.mem_DOL_14_G[0]_s3 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_14_G[0]_s4  (
+	.I0(\fifo_inst/Equal.mem_196 ),
+	.I1(\fifo_inst/Equal.mem_260 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_17_G[2]_10 )
+);
+defparam \fifo_inst/Equal.mem_DOL_14_G[0]_s4 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_14_G[0]_s5  (
+	.I0(\fifo_inst/Equal.mem_180 ),
+	.I1(\fifo_inst/Equal.mem_244 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_17_G[2]_11 )
+);
+defparam \fifo_inst/Equal.mem_DOL_14_G[0]_s5 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_14_G[0]_s6  (
+	.I0(\fifo_inst/Equal.mem_212 ),
+	.I1(\fifo_inst/Equal.mem_276 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_17_G[2]_12 )
+);
+defparam \fifo_inst/Equal.mem_DOL_14_G[0]_s6 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_21_G[0]_s3  (
+	.I0(\fifo_inst/Equal.mem_165 ),
+	.I1(\fifo_inst/Equal.mem_229 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_24_G[2]_9 )
+);
+defparam \fifo_inst/Equal.mem_DOL_21_G[0]_s3 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_21_G[0]_s4  (
+	.I0(\fifo_inst/Equal.mem_197 ),
+	.I1(\fifo_inst/Equal.mem_261 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_24_G[2]_10 )
+);
+defparam \fifo_inst/Equal.mem_DOL_21_G[0]_s4 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_21_G[0]_s5  (
+	.I0(\fifo_inst/Equal.mem_181 ),
+	.I1(\fifo_inst/Equal.mem_245 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_24_G[2]_11 )
+);
+defparam \fifo_inst/Equal.mem_DOL_21_G[0]_s5 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_21_G[0]_s6  (
+	.I0(\fifo_inst/Equal.mem_213 ),
+	.I1(\fifo_inst/Equal.mem_277 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_24_G[2]_12 )
+);
+defparam \fifo_inst/Equal.mem_DOL_21_G[0]_s6 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_28_G[0]_s3  (
+	.I0(\fifo_inst/Equal.mem_166 ),
+	.I1(\fifo_inst/Equal.mem_230 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_31_G[2]_9 )
+);
+defparam \fifo_inst/Equal.mem_DOL_28_G[0]_s3 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_28_G[0]_s4  (
+	.I0(\fifo_inst/Equal.mem_198 ),
+	.I1(\fifo_inst/Equal.mem_262 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_31_G[2]_10 )
+);
+defparam \fifo_inst/Equal.mem_DOL_28_G[0]_s4 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_28_G[0]_s5  (
+	.I0(\fifo_inst/Equal.mem_182 ),
+	.I1(\fifo_inst/Equal.mem_246 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_31_G[2]_11 )
+);
+defparam \fifo_inst/Equal.mem_DOL_28_G[0]_s5 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_28_G[0]_s6  (
+	.I0(\fifo_inst/Equal.mem_214 ),
+	.I1(\fifo_inst/Equal.mem_278 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_31_G[2]_12 )
+);
+defparam \fifo_inst/Equal.mem_DOL_28_G[0]_s6 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_35_G[0]_s3  (
+	.I0(\fifo_inst/Equal.mem_167 ),
+	.I1(\fifo_inst/Equal.mem_231 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_38_G[2]_9 )
+);
+defparam \fifo_inst/Equal.mem_DOL_35_G[0]_s3 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_35_G[0]_s4  (
+	.I0(\fifo_inst/Equal.mem_199 ),
+	.I1(\fifo_inst/Equal.mem_263 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_38_G[2]_10 )
+);
+defparam \fifo_inst/Equal.mem_DOL_35_G[0]_s4 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_35_G[0]_s5  (
+	.I0(\fifo_inst/Equal.mem_183 ),
+	.I1(\fifo_inst/Equal.mem_247 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_38_G[2]_11 )
+);
+defparam \fifo_inst/Equal.mem_DOL_35_G[0]_s5 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_35_G[0]_s6  (
+	.I0(\fifo_inst/Equal.mem_215 ),
+	.I1(\fifo_inst/Equal.mem_279 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_38_G[2]_12 )
+);
+defparam \fifo_inst/Equal.mem_DOL_35_G[0]_s6 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_42_G[0]_s3  (
+	.I0(\fifo_inst/Equal.mem_168 ),
+	.I1(\fifo_inst/Equal.mem_232 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_45_G[2]_9 )
+);
+defparam \fifo_inst/Equal.mem_DOL_42_G[0]_s3 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_42_G[0]_s4  (
+	.I0(\fifo_inst/Equal.mem_200 ),
+	.I1(\fifo_inst/Equal.mem_264 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_45_G[2]_10 )
+);
+defparam \fifo_inst/Equal.mem_DOL_42_G[0]_s4 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_42_G[0]_s5  (
+	.I0(\fifo_inst/Equal.mem_184 ),
+	.I1(\fifo_inst/Equal.mem_248 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_45_G[2]_11 )
+);
+defparam \fifo_inst/Equal.mem_DOL_42_G[0]_s5 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_42_G[0]_s6  (
+	.I0(\fifo_inst/Equal.mem_216 ),
+	.I1(\fifo_inst/Equal.mem_280 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_45_G[2]_12 )
+);
+defparam \fifo_inst/Equal.mem_DOL_42_G[0]_s6 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_49_G[0]_s3  (
+	.I0(\fifo_inst/Equal.mem_169 ),
+	.I1(\fifo_inst/Equal.mem_233 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_52_G[2]_9 )
+);
+defparam \fifo_inst/Equal.mem_DOL_49_G[0]_s3 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_49_G[0]_s4  (
+	.I0(\fifo_inst/Equal.mem_201 ),
+	.I1(\fifo_inst/Equal.mem_265 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_52_G[2]_10 )
+);
+defparam \fifo_inst/Equal.mem_DOL_49_G[0]_s4 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_49_G[0]_s5  (
+	.I0(\fifo_inst/Equal.mem_185 ),
+	.I1(\fifo_inst/Equal.mem_249 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_52_G[2]_11 )
+);
+defparam \fifo_inst/Equal.mem_DOL_49_G[0]_s5 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_49_G[0]_s6  (
+	.I0(\fifo_inst/Equal.mem_217 ),
+	.I1(\fifo_inst/Equal.mem_281 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_52_G[2]_12 )
+);
+defparam \fifo_inst/Equal.mem_DOL_49_G[0]_s6 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_56_G[0]_s3  (
+	.I0(\fifo_inst/Equal.mem_170 ),
+	.I1(\fifo_inst/Equal.mem_234 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_59_G[2]_9 )
+);
+defparam \fifo_inst/Equal.mem_DOL_56_G[0]_s3 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_56_G[0]_s4  (
+	.I0(\fifo_inst/Equal.mem_202 ),
+	.I1(\fifo_inst/Equal.mem_266 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_59_G[2]_10 )
+);
+defparam \fifo_inst/Equal.mem_DOL_56_G[0]_s4 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_56_G[0]_s5  (
+	.I0(\fifo_inst/Equal.mem_186 ),
+	.I1(\fifo_inst/Equal.mem_250 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_59_G[2]_11 )
+);
+defparam \fifo_inst/Equal.mem_DOL_56_G[0]_s5 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_56_G[0]_s6  (
+	.I0(\fifo_inst/Equal.mem_218 ),
+	.I1(\fifo_inst/Equal.mem_282 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_59_G[2]_12 )
+);
+defparam \fifo_inst/Equal.mem_DOL_56_G[0]_s6 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_63_G[0]_s3  (
+	.I0(\fifo_inst/Equal.mem_171 ),
+	.I1(\fifo_inst/Equal.mem_235 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_66_G[2]_9 )
+);
+defparam \fifo_inst/Equal.mem_DOL_63_G[0]_s3 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_63_G[0]_s4  (
+	.I0(\fifo_inst/Equal.mem_203 ),
+	.I1(\fifo_inst/Equal.mem_267 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_66_G[2]_10 )
+);
+defparam \fifo_inst/Equal.mem_DOL_63_G[0]_s4 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_63_G[0]_s5  (
+	.I0(\fifo_inst/Equal.mem_187 ),
+	.I1(\fifo_inst/Equal.mem_251 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_66_G[2]_11 )
+);
+defparam \fifo_inst/Equal.mem_DOL_63_G[0]_s5 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_63_G[0]_s6  (
+	.I0(\fifo_inst/Equal.mem_219 ),
+	.I1(\fifo_inst/Equal.mem_283 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_66_G[2]_12 )
+);
+defparam \fifo_inst/Equal.mem_DOL_63_G[0]_s6 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_70_G[0]_s3  (
+	.I0(\fifo_inst/Equal.mem_172 ),
+	.I1(\fifo_inst/Equal.mem_236 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_73_G[2]_9 )
+);
+defparam \fifo_inst/Equal.mem_DOL_70_G[0]_s3 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_70_G[0]_s4  (
+	.I0(\fifo_inst/Equal.mem_204 ),
+	.I1(\fifo_inst/Equal.mem_268 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_73_G[2]_10 )
+);
+defparam \fifo_inst/Equal.mem_DOL_70_G[0]_s4 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_70_G[0]_s5  (
+	.I0(\fifo_inst/Equal.mem_188 ),
+	.I1(\fifo_inst/Equal.mem_252 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_73_G[2]_11 )
+);
+defparam \fifo_inst/Equal.mem_DOL_70_G[0]_s5 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_70_G[0]_s6  (
+	.I0(\fifo_inst/Equal.mem_220 ),
+	.I1(\fifo_inst/Equal.mem_284 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_73_G[2]_12 )
+);
+defparam \fifo_inst/Equal.mem_DOL_70_G[0]_s6 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_77_G[0]_s3  (
+	.I0(\fifo_inst/Equal.mem_173 ),
+	.I1(\fifo_inst/Equal.mem_237 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_80_G[2]_9 )
+);
+defparam \fifo_inst/Equal.mem_DOL_77_G[0]_s3 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_77_G[0]_s4  (
+	.I0(\fifo_inst/Equal.mem_205 ),
+	.I1(\fifo_inst/Equal.mem_269 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_80_G[2]_10 )
+);
+defparam \fifo_inst/Equal.mem_DOL_77_G[0]_s4 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_77_G[0]_s5  (
+	.I0(\fifo_inst/Equal.mem_189 ),
+	.I1(\fifo_inst/Equal.mem_253 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_80_G[2]_11 )
+);
+defparam \fifo_inst/Equal.mem_DOL_77_G[0]_s5 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_77_G[0]_s6  (
+	.I0(\fifo_inst/Equal.mem_221 ),
+	.I1(\fifo_inst/Equal.mem_285 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_80_G[2]_12 )
+);
+defparam \fifo_inst/Equal.mem_DOL_77_G[0]_s6 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_84_G[0]_s3  (
+	.I0(\fifo_inst/Equal.mem_174 ),
+	.I1(\fifo_inst/Equal.mem_238 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_87_G[2]_9 )
+);
+defparam \fifo_inst/Equal.mem_DOL_84_G[0]_s3 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_84_G[0]_s4  (
+	.I0(\fifo_inst/Equal.mem_206 ),
+	.I1(\fifo_inst/Equal.mem_270 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_87_G[2]_10 )
+);
+defparam \fifo_inst/Equal.mem_DOL_84_G[0]_s4 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_84_G[0]_s5  (
+	.I0(\fifo_inst/Equal.mem_190 ),
+	.I1(\fifo_inst/Equal.mem_254 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_87_G[2]_11 )
+);
+defparam \fifo_inst/Equal.mem_DOL_84_G[0]_s5 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_84_G[0]_s6  (
+	.I0(\fifo_inst/Equal.mem_222 ),
+	.I1(\fifo_inst/Equal.mem_286 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_87_G[2]_12 )
+);
+defparam \fifo_inst/Equal.mem_DOL_84_G[0]_s6 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_91_G[0]_s3  (
+	.I0(\fifo_inst/Equal.mem_175 ),
+	.I1(\fifo_inst/Equal.mem_239 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_94_G[2]_9 )
+);
+defparam \fifo_inst/Equal.mem_DOL_91_G[0]_s3 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_91_G[0]_s4  (
+	.I0(\fifo_inst/Equal.mem_207 ),
+	.I1(\fifo_inst/Equal.mem_271 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_94_G[2]_10 )
+);
+defparam \fifo_inst/Equal.mem_DOL_91_G[0]_s4 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_91_G[0]_s5  (
+	.I0(\fifo_inst/Equal.mem_191 ),
+	.I1(\fifo_inst/Equal.mem_255 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_94_G[2]_11 )
+);
+defparam \fifo_inst/Equal.mem_DOL_91_G[0]_s5 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_91_G[0]_s6  (
+	.I0(\fifo_inst/Equal.mem_223 ),
+	.I1(\fifo_inst/Equal.mem_287 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_94_G[2]_12 )
+);
+defparam \fifo_inst/Equal.mem_DOL_91_G[0]_s6 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_98_G[0]_s3  (
+	.I0(\fifo_inst/Equal.mem_176 ),
+	.I1(\fifo_inst/Equal.mem_240 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_101_G[2]_9 )
+);
+defparam \fifo_inst/Equal.mem_DOL_98_G[0]_s3 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_98_G[0]_s4  (
+	.I0(\fifo_inst/Equal.mem_208 ),
+	.I1(\fifo_inst/Equal.mem_272 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_101_G[2]_10 )
+);
+defparam \fifo_inst/Equal.mem_DOL_98_G[0]_s4 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_98_G[0]_s5  (
+	.I0(\fifo_inst/Equal.mem_192 ),
+	.I1(\fifo_inst/Equal.mem_256 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_101_G[2]_11 )
+);
+defparam \fifo_inst/Equal.mem_DOL_98_G[0]_s5 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_98_G[0]_s6  (
+	.I0(\fifo_inst/Equal.mem_224 ),
+	.I1(\fifo_inst/Equal.mem_288 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_101_G[2]_12 )
+);
+defparam \fifo_inst/Equal.mem_DOL_98_G[0]_s6 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_105_G[0]_s3  (
+	.I0(\fifo_inst/Equal.mem_177 ),
+	.I1(\fifo_inst/Equal.mem_241 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_108_G[2]_9 )
+);
+defparam \fifo_inst/Equal.mem_DOL_105_G[0]_s3 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_105_G[0]_s4  (
+	.I0(\fifo_inst/Equal.mem_209 ),
+	.I1(\fifo_inst/Equal.mem_273 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_108_G[2]_10 )
+);
+defparam \fifo_inst/Equal.mem_DOL_105_G[0]_s4 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_105_G[0]_s5  (
+	.I0(\fifo_inst/Equal.mem_193 ),
+	.I1(\fifo_inst/Equal.mem_257 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_108_G[2]_11 )
+);
+defparam \fifo_inst/Equal.mem_DOL_105_G[0]_s5 .INIT=8'hCA;
+LUT3 \fifo_inst/Equal.mem_DOL_105_G[0]_s6  (
+	.I0(\fifo_inst/Equal.mem_225 ),
+	.I1(\fifo_inst/Equal.mem_289 ),
+	.I2(\fifo_inst/rbin_num_next [6]),
+	.F(\fifo_inst/Equal.mem_DOL_108_G[2]_12 )
+);
+defparam \fifo_inst/Equal.mem_DOL_105_G[0]_s6 .INIT=8'hCA;
+LUT3 \fifo_inst/n32_s1  (
 	.I0(RdEn),
 	.I1(Empty),
-	.I2(\fifo_inst/n110_3 ),
-	.F(\fifo_inst/n28_5 )
+	.I2(\fifo_inst/n130_3 ),
+	.F(\fifo_inst/n32_5 )
 );
-defparam \fifo_inst/n28_s1 .INIT=8'hE0;
-LUT4 \fifo_inst/Equal.rgraynext_1_s0  (
-	.I0(\fifo_inst/rbin_num [0]),
-	.I1(\fifo_inst/Equal.rgraynext_0_4 ),
-	.I2(\fifo_inst/rbin_num [1]),
-	.I3(\fifo_inst/rbin_num [2]),
-	.F(\fifo_inst/Equal.rgraynext [1])
+defparam \fifo_inst/n32_s1 .INIT=8'hE0;
+LUT3 \fifo_inst/Equal.rgraynext_4_s0  (
+	.I0(\fifo_inst/Equal.rgraynext_4_4 ),
+	.I1(\fifo_inst/rbin_num_next [4]),
+	.I2(\fifo_inst/rbin_num [5]),
+	.F(\fifo_inst/Equal.rgraynext [4])
 );
-defparam \fifo_inst/Equal.rgraynext_1_s0 .INIT=16'h07F8;
-LUT3 \fifo_inst/Equal.rgraynext_2_s0  (
-	.I0(\fifo_inst/rbin_num [2]),
-	.I1(\fifo_inst/Equal.rgraynext_2_6 ),
-	.I2(\fifo_inst/rbin_num [3]),
-	.F(\fifo_inst/Equal.rgraynext [2])
+defparam \fifo_inst/Equal.rgraynext_4_s0 .INIT=8'h96;
+LUT3 \fifo_inst/Equal.rgraynext_5_s0  (
+	.I0(\fifo_inst/Equal.rgraynext_4_4 ),
+	.I1(\fifo_inst/rbin_num [5]),
+	.I2(\fifo_inst/rbin_num [6]),
+	.F(\fifo_inst/Equal.rgraynext [5])
 );
-defparam \fifo_inst/Equal.rgraynext_2_s0 .INIT=8'h1E;
-LUT2 \fifo_inst/Equal.wcount_r_2_s0  (
-	.I0(\fifo_inst/Equal.rq2_wptr [3]),
-	.I1(\fifo_inst/Equal.rq2_wptr [2]),
-	.F(\fifo_inst/Equal.wcount_r [2])
+defparam \fifo_inst/Equal.rgraynext_5_s0 .INIT=8'h1E;
+LUT4 \fifo_inst/Equal.rgraynext_6_s0  (
+	.I0(\fifo_inst/Equal.rgraynext_4_4 ),
+	.I1(\fifo_inst/rbin_num [5]),
+	.I2(\fifo_inst/rbin_num [6]),
+	.I3(\fifo_inst/rbin_num [7]),
+	.F(\fifo_inst/Equal.rgraynext [6])
 );
-defparam \fifo_inst/Equal.wcount_r_2_s0 .INIT=4'h6;
-LUT2 \fifo_inst/n116_s0  (
-	.I0(\fifo_inst/Equal.rq2_wptr [3]),
-	.I1(\fifo_inst/rbin_num [3]),
-	.F(\fifo_inst/n116_3 )
+defparam \fifo_inst/Equal.rgraynext_6_s0 .INIT=16'h07F8;
+LUT2 \fifo_inst/Equal.wcount_r_6_s0  (
+	.I0(\fifo_inst/Equal.rq2_wptr [7]),
+	.I1(\fifo_inst/Equal.rq2_wptr [6]),
+	.F(\fifo_inst/Equal.wcount_r [6])
 );
-defparam \fifo_inst/n116_s0 .INIT=4'h6;
+defparam \fifo_inst/Equal.wcount_r_6_s0 .INIT=4'h6;
+LUT2 \fifo_inst/Equal.wcount_r_3_s0  (
+	.I0(\fifo_inst/Equal.wcount_r [4]),
+	.I1(\fifo_inst/Equal.rq2_wptr [3]),
+	.F(\fifo_inst/Equal.wcount_r [3])
+);
+defparam \fifo_inst/Equal.wcount_r_3_s0 .INIT=4'h6;
+LUT4 \fifo_inst/Equal.wcount_r_1_s0  (
+	.I0(\fifo_inst/Equal.wcount_r [4]),
+	.I1(\fifo_inst/Equal.rq2_wptr [3]),
+	.I2(\fifo_inst/Equal.rq2_wptr [2]),
+	.I3(\fifo_inst/Equal.rq2_wptr [1]),
+	.F(\fifo_inst/Equal.wcount_r [1])
+);
+defparam \fifo_inst/Equal.wcount_r_1_s0 .INIT=16'h6996;
+LUT2 \fifo_inst/Equal.wcount_r_0_s0  (
+	.I0(\fifo_inst/Equal.wcount_r [1]),
+	.I1(\fifo_inst/Equal.rq2_wptr [0]),
+	.F(\fifo_inst/Equal.wcount_r [0])
+);
+defparam \fifo_inst/Equal.wcount_r_0_s0 .INIT=4'h6;
+LUT2 \fifo_inst/n140_s0  (
+	.I0(\fifo_inst/Equal.rq2_wptr [7]),
+	.I1(\fifo_inst/rbin_num [7]),
+	.F(\fifo_inst/n140_3 )
+);
+defparam \fifo_inst/n140_s0 .INIT=4'h6;
 LUT4 \fifo_inst/Equal.wgraynext_0_s0  (
 	.I0(WrEn),
 	.I1(Full),
@@ -391,752 +893,481 @@ LUT4 \fifo_inst/Equal.wgraynext_0_s0  (
 	.F(\fifo_inst/Equal.wgraynext [0])
 );
 defparam \fifo_inst/Equal.wgraynext_0_s0 .INIT=16'h0DF2;
-LUT4 \fifo_inst/Equal.wgraynext_1_s0  (
-	.I0(\fifo_inst/Equal.wbin [0]),
-	.I1(\fifo_inst/Equal.wgraynext_1_4 ),
-	.I2(\fifo_inst/Equal.wbin [1]),
-	.I3(\fifo_inst/Equal.wbin [2]),
+LUT2 \fifo_inst/Equal.wgraynext_1_s0  (
+	.I0(\fifo_inst/Equal.wgraynext_1_4 ),
+	.I1(\fifo_inst/Equal.wbin [2]),
 	.F(\fifo_inst/Equal.wgraynext [1])
 );
-defparam \fifo_inst/Equal.wgraynext_1_s0 .INIT=16'h07F8;
+defparam \fifo_inst/Equal.wgraynext_1_s0 .INIT=4'h9;
 LUT3 \fifo_inst/Equal.wgraynext_2_s0  (
-	.I0(\fifo_inst/Equal.wbin [2]),
-	.I1(\fifo_inst/Equal.wgraynext_2_4 ),
-	.I2(\fifo_inst/Equal.wptr [3]),
+	.I0(\fifo_inst/Equal.wgraynext_2_4 ),
+	.I1(\fifo_inst/Equal.wbin [2]),
+	.I2(\fifo_inst/Equal.wbin [3]),
 	.F(\fifo_inst/Equal.wgraynext [2])
 );
 defparam \fifo_inst/Equal.wgraynext_2_s0 .INIT=8'h1E;
 LUT4 \fifo_inst/wfull_val_s0  (
-	.I0(\fifo_inst/Equal.wq2_rptr [1]),
-	.I1(\fifo_inst/Equal.wgraynext [1]),
-	.I2(\fifo_inst/wfull_val_4 ),
-	.I3(\fifo_inst/wfull_val_5 ),
+	.I0(\fifo_inst/wfull_val_4 ),
+	.I1(\fifo_inst/wfull_val_5 ),
+	.I2(\fifo_inst/wfull_val_6 ),
+	.I3(\fifo_inst/wfull_val_7 ),
 	.F(\fifo_inst/wfull_val )
 );
-defparam \fifo_inst/wfull_val_s0 .INIT=16'h0009;
-LUT2 \fifo_inst/Equal.rcount_w_2_s0  (
-	.I0(\fifo_inst/Equal.wq2_rptr [3]),
-	.I1(\fifo_inst/Equal.wq2_rptr [2]),
-	.F(\fifo_inst/Equal.rcount_w [2])
+defparam \fifo_inst/wfull_val_s0 .INIT=16'h8000;
+LUT2 \fifo_inst/Equal.rcount_w_6_s0  (
+	.I0(\fifo_inst/Equal.wq2_rptr [7]),
+	.I1(\fifo_inst/Equal.wq2_rptr [6]),
+	.F(\fifo_inst/Equal.rcount_w [6])
 );
-defparam \fifo_inst/Equal.rcount_w_2_s0 .INIT=4'h6;
-LUT2 \fifo_inst/n150_s0  (
-	.I0(\fifo_inst/Equal.wq2_rptr [3]),
-	.I1(\fifo_inst/Equal.wptr [3]),
-	.F(\fifo_inst/n150_3 )
+defparam \fifo_inst/Equal.rcount_w_6_s0 .INIT=4'h6;
+LUT2 \fifo_inst/Equal.rcount_w_3_s0  (
+	.I0(\fifo_inst/Equal.rcount_w [4]),
+	.I1(\fifo_inst/Equal.wq2_rptr [3]),
+	.F(\fifo_inst/Equal.rcount_w [3])
 );
-defparam \fifo_inst/n150_s0 .INIT=4'h6;
-LUT3 \fifo_inst/Equal.mem_s201  (
-	.I0(\fifo_inst/Equal.wbin [0]),
-	.I1(\fifo_inst/Equal.wbin [2]),
-	.I2(\fifo_inst/Equal.mem_220 ),
-	.F(\fifo_inst/Equal.mem_203 )
+defparam \fifo_inst/Equal.rcount_w_3_s0 .INIT=4'h6;
+LUT4 \fifo_inst/Equal.rcount_w_1_s0  (
+	.I0(\fifo_inst/Equal.rcount_w [4]),
+	.I1(\fifo_inst/Equal.wq2_rptr [1]),
+	.I2(\fifo_inst/Equal.wq2_rptr [2]),
+	.I3(\fifo_inst/Equal.wq2_rptr [3]),
+	.F(\fifo_inst/Equal.rcount_w [1])
 );
-defparam \fifo_inst/Equal.mem_s201 .INIT=8'h10;
-LUT3 \fifo_inst/Equal.mem_s202  (
-	.I0(\fifo_inst/Equal.wbin [2]),
-	.I1(\fifo_inst/Equal.wbin [0]),
-	.I2(\fifo_inst/Equal.mem_220 ),
-	.F(\fifo_inst/Equal.mem_205 )
+defparam \fifo_inst/Equal.rcount_w_1_s0 .INIT=16'h6996;
+LUT2 \fifo_inst/Equal.rcount_w_0_s0  (
+	.I0(\fifo_inst/Equal.rcount_w [1]),
+	.I1(\fifo_inst/Equal.wq2_rptr [0]),
+	.F(\fifo_inst/Equal.rcount_w [0])
 );
-defparam \fifo_inst/Equal.mem_s202 .INIT=8'h40;
-LUT4 \fifo_inst/Equal.mem_s203  (
-	.I0(\fifo_inst/Equal.wbin [0]),
-	.I1(\fifo_inst/Equal.wbin [2]),
-	.I2(\fifo_inst/Equal.wbin [1]),
-	.I3(\fifo_inst/Equal.wgraynext_1_4 ),
-	.F(\fifo_inst/Equal.mem_207 )
+defparam \fifo_inst/Equal.rcount_w_0_s0 .INIT=4'h6;
+LUT2 \fifo_inst/n202_s0  (
+	.I0(\fifo_inst/Equal.wq2_rptr [7]),
+	.I1(\fifo_inst/Equal.wptr [7]),
+	.F(\fifo_inst/n202_3 )
 );
-defparam \fifo_inst/Equal.mem_s203 .INIT=16'h1000;
-LUT2 \fifo_inst/Equal.mem_s204  (
-	.I0(\fifo_inst/Equal.wbin [2]),
-	.I1(\fifo_inst/Equal.wgraynext_2_4 ),
-	.F(\fifo_inst/Equal.mem_209 )
+defparam \fifo_inst/n202_s0 .INIT=4'h6;
+LUT4 \fifo_inst/Equal.mem_s161  (
+	.I0(\fifo_inst/Equal.wbin [5]),
+	.I1(\fifo_inst/Equal.wbin [4]),
+	.I2(\fifo_inst/Equal.wbin [6]),
+	.I3(\fifo_inst/Equal.mem_306 ),
+	.F(\fifo_inst/Equal.mem_291 )
 );
-defparam \fifo_inst/Equal.mem_s204 .INIT=4'h4;
-LUT3 \fifo_inst/Equal.mem_s205  (
-	.I0(\fifo_inst/Equal.wbin [0]),
-	.I1(\fifo_inst/Equal.wbin [2]),
-	.I2(\fifo_inst/Equal.mem_220 ),
-	.F(\fifo_inst/Equal.mem_211 )
+defparam \fifo_inst/Equal.mem_s161 .INIT=16'h0100;
+LUT4 \fifo_inst/Equal.mem_s162  (
+	.I0(\fifo_inst/Equal.wbin [5]),
+	.I1(\fifo_inst/Equal.wbin [6]),
+	.I2(\fifo_inst/Equal.wbin [4]),
+	.I3(\fifo_inst/Equal.mem_306 ),
+	.F(\fifo_inst/Equal.mem_293 )
 );
-defparam \fifo_inst/Equal.mem_s205 .INIT=8'h40;
-LUT3 \fifo_inst/Equal.mem_s206  (
-	.I0(\fifo_inst/Equal.wbin [0]),
-	.I1(\fifo_inst/Equal.wbin [2]),
-	.I2(\fifo_inst/Equal.mem_220 ),
-	.F(\fifo_inst/Equal.mem_213 )
+defparam \fifo_inst/Equal.mem_s162 .INIT=16'h1000;
+LUT4 \fifo_inst/Equal.mem_s163  (
+	.I0(\fifo_inst/Equal.wbin [4]),
+	.I1(\fifo_inst/Equal.wbin [6]),
+	.I2(\fifo_inst/Equal.mem_306 ),
+	.I3(\fifo_inst/Equal.wbin [5]),
+	.F(\fifo_inst/Equal.mem_295 )
 );
-defparam \fifo_inst/Equal.mem_s206 .INIT=8'h80;
-LUT4 \fifo_inst/Equal.mem_s207  (
-	.I0(\fifo_inst/Equal.wbin [0]),
-	.I1(\fifo_inst/Equal.wbin [1]),
-	.I2(\fifo_inst/Equal.wbin [2]),
-	.I3(\fifo_inst/Equal.wgraynext_1_4 ),
-	.F(\fifo_inst/Equal.mem_215 )
+defparam \fifo_inst/Equal.mem_s163 .INIT=16'h1000;
+LUT4 \fifo_inst/Equal.mem_s164  (
+	.I0(\fifo_inst/Equal.wbin [6]),
+	.I1(\fifo_inst/Equal.wbin [5]),
+	.I2(\fifo_inst/Equal.wbin [4]),
+	.I3(\fifo_inst/Equal.mem_306 ),
+	.F(\fifo_inst/Equal.mem_297 )
 );
-defparam \fifo_inst/Equal.mem_s207 .INIT=16'h4000;
-LUT2 \fifo_inst/Equal.mem_s208  (
-	.I0(\fifo_inst/Equal.wbin [2]),
-	.I1(\fifo_inst/Equal.wgraynext_2_4 ),
-	.F(\fifo_inst/Equal.mem_217 )
+defparam \fifo_inst/Equal.mem_s164 .INIT=16'h4000;
+LUT4 \fifo_inst/Equal.mem_s165  (
+	.I0(\fifo_inst/Equal.wbin [5]),
+	.I1(\fifo_inst/Equal.wbin [4]),
+	.I2(\fifo_inst/Equal.mem_306 ),
+	.I3(\fifo_inst/Equal.wbin [6]),
+	.F(\fifo_inst/Equal.mem_299 )
 );
-defparam \fifo_inst/Equal.mem_s208 .INIT=4'h8;
-LUT2 \fifo_inst/rbin_num_next_2_s3  (
-	.I0(\fifo_inst/rbin_num [2]),
-	.I1(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/rbin_num_next [2])
+defparam \fifo_inst/Equal.mem_s165 .INIT=16'h1000;
+LUT4 \fifo_inst/Equal.mem_s166  (
+	.I0(\fifo_inst/Equal.wbin [5]),
+	.I1(\fifo_inst/Equal.mem_306 ),
+	.I2(\fifo_inst/Equal.wbin [4]),
+	.I3(\fifo_inst/Equal.wbin [6]),
+	.F(\fifo_inst/Equal.mem_301 )
 );
-defparam \fifo_inst/rbin_num_next_2_s3 .INIT=4'h6;
-LUT3 \fifo_inst/rbin_num_next_3_s2  (
-	.I0(\fifo_inst/rbin_num [2]),
-	.I1(\fifo_inst/Equal.rgraynext_2_6 ),
+defparam \fifo_inst/Equal.mem_s166 .INIT=16'h4000;
+LUT4 \fifo_inst/Equal.mem_s167  (
+	.I0(\fifo_inst/Equal.wbin [4]),
+	.I1(\fifo_inst/Equal.wbin [5]),
+	.I2(\fifo_inst/Equal.mem_306 ),
+	.I3(\fifo_inst/Equal.wbin [6]),
+	.F(\fifo_inst/Equal.mem_303 )
+);
+defparam \fifo_inst/Equal.mem_s167 .INIT=16'h4000;
+LUT4 \fifo_inst/Equal.mem_s168  (
+	.I0(\fifo_inst/Equal.mem_306 ),
+	.I1(\fifo_inst/Equal.wbin [5]),
+	.I2(\fifo_inst/Equal.wbin [4]),
+	.I3(\fifo_inst/Equal.wbin [6]),
+	.F(\fifo_inst/Equal.mem_305 )
+);
+defparam \fifo_inst/Equal.mem_s168 .INIT=16'h8000;
+LUT3 \fifo_inst/rbin_num_next_0_s68  (
+	.I0(Empty),
+	.I1(RdEn),
+	.I2(\fifo_inst/rbin_num [0]),
+	.F(\fifo_inst/rbin_num_next [0])
+);
+defparam \fifo_inst/rbin_num_next_0_s68 .INIT=8'hB4;
+LUT3 \fifo_inst/rbin_num_next_1_s4  (
+	.I0(\fifo_inst/rbin_num_next [0]),
+	.I1(\fifo_inst/rbin_num [0]),
+	.I2(\fifo_inst/rbin_num [1]),
+	.F(\fifo_inst/rbin_num_next [1])
+);
+defparam \fifo_inst/rbin_num_next_1_s4 .INIT=8'hB4;
+LUT3 \fifo_inst/rbin_num_next_3_s4  (
+	.I0(\fifo_inst/rbin_num_next_2_9 ),
+	.I1(\fifo_inst/rbin_num [2]),
 	.I2(\fifo_inst/rbin_num [3]),
 	.F(\fifo_inst/rbin_num_next [3])
 );
-defparam \fifo_inst/rbin_num_next_3_s2 .INIT=8'h78;
-LUT2 \fifo_inst/Equal.wbinnext_2_s3  (
-	.I0(\fifo_inst/Equal.wbin [2]),
+defparam \fifo_inst/rbin_num_next_3_s4 .INIT=8'h78;
+LUT4 \fifo_inst/rbin_num_next_4_s4  (
+	.I0(\fifo_inst/rbin_num_next_2_9 ),
+	.I1(\fifo_inst/rbin_num [2]),
+	.I2(\fifo_inst/rbin_num [3]),
+	.I3(\fifo_inst/rbin_num [4]),
+	.F(\fifo_inst/rbin_num_next [4])
+);
+defparam \fifo_inst/rbin_num_next_4_s4 .INIT=16'h7F80;
+LUT2 \fifo_inst/rbin_num_next_5_s4  (
+	.I0(\fifo_inst/Equal.rgraynext_4_4 ),
+	.I1(\fifo_inst/rbin_num [5]),
+	.F(\fifo_inst/rbin_num_next [5])
+);
+defparam \fifo_inst/rbin_num_next_5_s4 .INIT=4'h6;
+LUT3 \fifo_inst/rbin_num_next_6_s4  (
+	.I0(\fifo_inst/Equal.rgraynext_4_4 ),
+	.I1(\fifo_inst/rbin_num [5]),
+	.I2(\fifo_inst/rbin_num [6]),
+	.F(\fifo_inst/rbin_num_next [6])
+);
+defparam \fifo_inst/rbin_num_next_6_s4 .INIT=8'h78;
+LUT4 \fifo_inst/rbin_num_next_7_s2  (
+	.I0(\fifo_inst/Equal.rgraynext_4_4 ),
+	.I1(\fifo_inst/rbin_num [5]),
+	.I2(\fifo_inst/rbin_num [6]),
+	.I3(\fifo_inst/rbin_num [7]),
+	.F(\fifo_inst/rbin_num_next [7])
+);
+defparam \fifo_inst/rbin_num_next_7_s2 .INIT=16'h7F80;
+LUT2 \fifo_inst/Equal.wbinnext_1_s3  (
+	.I0(\fifo_inst/Equal.wgraynext_1_4 ),
 	.I1(\fifo_inst/Equal.wgraynext_2_4 ),
+	.F(\fifo_inst/Equal.wbinnext [1])
+);
+defparam \fifo_inst/Equal.wbinnext_1_s3 .INIT=4'h1;
+LUT2 \fifo_inst/Equal.wbinnext_2_s3  (
+	.I0(\fifo_inst/Equal.wgraynext_2_4 ),
+	.I1(\fifo_inst/Equal.wbin [2]),
 	.F(\fifo_inst/Equal.wbinnext [2])
 );
 defparam \fifo_inst/Equal.wbinnext_2_s3 .INIT=4'h6;
-LUT2 \fifo_inst/Equal.rgraynext_0_s1  (
-	.I0(Empty),
-	.I1(RdEn),
-	.F(\fifo_inst/Equal.rgraynext_0_4 )
+LUT3 \fifo_inst/Equal.wbinnext_3_s3  (
+	.I0(\fifo_inst/Equal.wgraynext_2_4 ),
+	.I1(\fifo_inst/Equal.wbin [2]),
+	.I2(\fifo_inst/Equal.wbin [3]),
+	.F(\fifo_inst/Equal.wbinnext [3])
 );
-defparam \fifo_inst/Equal.rgraynext_0_s1 .INIT=4'h4;
-LUT2 \fifo_inst/Equal.wgraynext_1_s1  (
+defparam \fifo_inst/Equal.wbinnext_3_s3 .INIT=8'h78;
+LUT2 \fifo_inst/Equal.wbinnext_5_s3  (
+	.I0(\fifo_inst/Equal.wbinnext_5_10 ),
+	.I1(\fifo_inst/Equal.wbin [5]),
+	.F(\fifo_inst/Equal.wbinnext [5])
+);
+defparam \fifo_inst/Equal.wbinnext_5_s3 .INIT=4'h6;
+LUT3 \fifo_inst/Equal.wbinnext_6_s3  (
+	.I0(\fifo_inst/Equal.wbinnext_5_10 ),
+	.I1(\fifo_inst/Equal.wbin [5]),
+	.I2(\fifo_inst/Equal.wbin [6]),
+	.F(\fifo_inst/Equal.wbinnext [6])
+);
+defparam \fifo_inst/Equal.wbinnext_6_s3 .INIT=8'h78;
+LUT4 \fifo_inst/Equal.wbinnext_7_s2  (
+	.I0(\fifo_inst/Equal.wbinnext_5_10 ),
+	.I1(\fifo_inst/Equal.wbin [5]),
+	.I2(\fifo_inst/Equal.wbin [6]),
+	.I3(\fifo_inst/Equal.wptr [7]),
+	.F(\fifo_inst/Equal.wbinnext [7])
+);
+defparam \fifo_inst/Equal.wbinnext_7_s2 .INIT=16'h7F80;
+LUT4 \fifo_inst/Equal.rgraynext_4_s1  (
+	.I0(\fifo_inst/rbin_num_next_2_9 ),
+	.I1(\fifo_inst/rbin_num [2]),
+	.I2(\fifo_inst/rbin_num [3]),
+	.I3(\fifo_inst/rbin_num [4]),
+	.F(\fifo_inst/Equal.rgraynext_4_4 )
+);
+defparam \fifo_inst/Equal.rgraynext_4_s1 .INIT=16'h8000;
+LUT4 \fifo_inst/Equal.wgraynext_1_s1  (
 	.I0(Full),
-	.I1(WrEn),
+	.I1(\fifo_inst/Equal.wbin [0]),
+	.I2(WrEn),
+	.I3(\fifo_inst/Equal.wbin [1]),
 	.F(\fifo_inst/Equal.wgraynext_1_4 )
 );
-defparam \fifo_inst/Equal.wgraynext_1_s1 .INIT=4'h4;
+defparam \fifo_inst/Equal.wgraynext_1_s1 .INIT=16'h00BF;
 LUT4 \fifo_inst/Equal.wgraynext_2_s1  (
 	.I0(Full),
 	.I1(WrEn),
-	.I2(\fifo_inst/Equal.wbin [1]),
-	.I3(\fifo_inst/Equal.wbin [0]),
+	.I2(\fifo_inst/Equal.wbin [0]),
+	.I3(\fifo_inst/Equal.wbin [1]),
 	.F(\fifo_inst/Equal.wgraynext_2_4 )
 );
 defparam \fifo_inst/Equal.wgraynext_2_s1 .INIT=16'h4000;
-LUT2 \fifo_inst/wfull_val_s1  (
-	.I0(\fifo_inst/Equal.wq2_rptr [0]),
-	.I1(\fifo_inst/Equal.wgraynext [0]),
+LUT4 \fifo_inst/wfull_val_s1  (
+	.I0(\fifo_inst/Equal.wbinnext_5_10 ),
+	.I1(\fifo_inst/Equal.wbin [5]),
+	.I2(\fifo_inst/Equal.wbin [6]),
+	.I3(\fifo_inst/wfull_val_8 ),
 	.F(\fifo_inst/wfull_val_4 )
 );
-defparam \fifo_inst/wfull_val_s1 .INIT=4'h6;
+defparam \fifo_inst/wfull_val_s1 .INIT=16'h07F8;
 LUT4 \fifo_inst/wfull_val_s2  (
-	.I0(\fifo_inst/Equal.wbin [2]),
-	.I1(\fifo_inst/Equal.wgraynext_2_4 ),
-	.I2(\fifo_inst/Equal.rcount_w [2]),
-	.I3(\fifo_inst/n150_3 ),
+	.I0(\fifo_inst/Equal.wbinnext_5_10 ),
+	.I1(\fifo_inst/Equal.wbin [5]),
+	.I2(\fifo_inst/Equal.wq2_rptr [5]),
+	.I3(\fifo_inst/Equal.wbin [6]),
 	.F(\fifo_inst/wfull_val_5 )
 );
-defparam \fifo_inst/wfull_val_s2 .INIT=16'h9EF7;
-LUT3 \fifo_inst/Equal.wcount_r_1_s1  (
-	.I0(\fifo_inst/Equal.rq2_wptr [1]),
-	.I1(\fifo_inst/Equal.rq2_wptr [3]),
-	.I2(\fifo_inst/Equal.rq2_wptr [2]),
-	.F(\fifo_inst/Equal.wcount_r [1])
+defparam \fifo_inst/wfull_val_s2 .INIT=16'h1EE1;
+LUT4 \fifo_inst/wfull_val_s3  (
+	.I0(\fifo_inst/Equal.wbinnext_5_10 ),
+	.I1(\fifo_inst/Equal.wbin [5]),
+	.I2(\fifo_inst/Equal.wbin [6]),
+	.I3(\fifo_inst/n202_3 ),
+	.F(\fifo_inst/wfull_val_6 )
 );
-defparam \fifo_inst/Equal.wcount_r_1_s1 .INIT=8'h96;
-LUT3 \fifo_inst/Equal.rcount_w_1_s1  (
-	.I0(\fifo_inst/Equal.wq2_rptr [1]),
-	.I1(\fifo_inst/Equal.wq2_rptr [3]),
+defparam \fifo_inst/wfull_val_s3 .INIT=16'h7F80;
+LUT4 \fifo_inst/wfull_val_s4  (
+	.I0(\fifo_inst/wfull_val_9 ),
+	.I1(\fifo_inst/wfull_val_10 ),
+	.I2(\fifo_inst/wfull_val_11 ),
+	.I3(\fifo_inst/wfull_val_12 ),
+	.F(\fifo_inst/wfull_val_7 )
+);
+defparam \fifo_inst/wfull_val_s4 .INIT=16'h0080;
+LUT2 \fifo_inst/Equal.mem_s169  (
+	.I0(Full),
+	.I1(WrEn),
+	.F(\fifo_inst/Equal.mem_306 )
+);
+defparam \fifo_inst/Equal.mem_s169 .INIT=4'h4;
+LUT3 \fifo_inst/rbin_num_next_2_s5  (
+	.I0(\fifo_inst/rbin_num_next [0]),
+	.I1(\fifo_inst/rbin_num [0]),
+	.I2(\fifo_inst/rbin_num [1]),
+	.F(\fifo_inst/rbin_num_next_2_9 )
+);
+defparam \fifo_inst/rbin_num_next_2_s5 .INIT=8'h40;
+LUT2 \fifo_inst/Equal.wbinnext_4_s4  (
+	.I0(\fifo_inst/Equal.wbin [2]),
+	.I1(\fifo_inst/Equal.wbin [3]),
+	.F(\fifo_inst/Equal.wbinnext_4_8 )
+);
+defparam \fifo_inst/Equal.wbinnext_4_s4 .INIT=4'h8;
+LUT2 \fifo_inst/wfull_val_s5  (
+	.I0(\fifo_inst/Equal.wq2_rptr [6]),
+	.I1(\fifo_inst/Equal.wptr [7]),
+	.F(\fifo_inst/wfull_val_8 )
+);
+defparam \fifo_inst/wfull_val_s5 .INIT=4'h6;
+LUT4 \fifo_inst/wfull_val_s6  (
+	.I0(\fifo_inst/Equal.wgraynext_2_4 ),
+	.I1(\fifo_inst/Equal.wbinnext_4_8 ),
+	.I2(\fifo_inst/Equal.wbin [4]),
+	.I3(\fifo_inst/wfull_val_13 ),
+	.F(\fifo_inst/wfull_val_9 )
+);
+defparam \fifo_inst/wfull_val_s6 .INIT=16'h07F8;
+LUT4 \fifo_inst/wfull_val_s7  (
+	.I0(\fifo_inst/Equal.wgraynext_2_4 ),
+	.I1(\fifo_inst/Equal.wbin [2]),
 	.I2(\fifo_inst/Equal.wq2_rptr [2]),
-	.F(\fifo_inst/Equal.rcount_w [1])
+	.I3(\fifo_inst/Equal.wbin [3]),
+	.F(\fifo_inst/wfull_val_10 )
 );
-defparam \fifo_inst/Equal.rcount_w_1_s1 .INIT=8'h96;
-LUT4 \fifo_inst/Equal.rgraynext_2_s2  (
-	.I0(\fifo_inst/rbin_num [0]),
-	.I1(\fifo_inst/rbin_num [1]),
-	.I2(Empty),
-	.I3(RdEn),
-	.F(\fifo_inst/Equal.rgraynext_2_6 )
+defparam \fifo_inst/wfull_val_s7 .INIT=16'h1EE1;
+LUT4 \fifo_inst/wfull_val_s8  (
+	.I0(\fifo_inst/Equal.wgraynext [0]),
+	.I1(\fifo_inst/Equal.wq2_rptr [0]),
+	.I2(\fifo_inst/wfull_val_14 ),
+	.I3(\fifo_inst/Equal.wgraynext_1_4 ),
+	.F(\fifo_inst/wfull_val_11 )
 );
-defparam \fifo_inst/Equal.rgraynext_2_s2 .INIT=16'h0800;
-LUT4 \fifo_inst/rbin_num_next_1_s4  (
-	.I0(\fifo_inst/rbin_num [0]),
-	.I1(Empty),
-	.I2(RdEn),
+defparam \fifo_inst/wfull_val_s8 .INIT=16'h0990;
+LUT4 \fifo_inst/wfull_val_s9  (
+	.I0(\fifo_inst/Equal.wgraynext_2_4 ),
+	.I1(\fifo_inst/Equal.wbin [2]),
+	.I2(\fifo_inst/Equal.wbin [3]),
+	.I3(\fifo_inst/wfull_val_15 ),
+	.F(\fifo_inst/wfull_val_12 )
+);
+defparam \fifo_inst/wfull_val_s9 .INIT=16'h07F8;
+LUT2 \fifo_inst/wfull_val_s10  (
+	.I0(\fifo_inst/Equal.wq2_rptr [4]),
+	.I1(\fifo_inst/Equal.wbin [5]),
+	.F(\fifo_inst/wfull_val_13 )
+);
+defparam \fifo_inst/wfull_val_s10 .INIT=4'h9;
+LUT2 \fifo_inst/wfull_val_s11  (
+	.I0(\fifo_inst/Equal.wq2_rptr [1]),
+	.I1(\fifo_inst/Equal.wbin [2]),
+	.F(\fifo_inst/wfull_val_14 )
+);
+defparam \fifo_inst/wfull_val_s11 .INIT=4'h6;
+LUT2 \fifo_inst/wfull_val_s12  (
+	.I0(\fifo_inst/Equal.wq2_rptr [3]),
+	.I1(\fifo_inst/Equal.wbin [4]),
+	.F(\fifo_inst/wfull_val_15 )
+);
+defparam \fifo_inst/wfull_val_s12 .INIT=4'h6;
+LUT4 \fifo_inst/Equal.wgraynext_3_s1  (
+	.I0(\fifo_inst/Equal.wgraynext_2_4 ),
+	.I1(\fifo_inst/Equal.wbin [2]),
+	.I2(\fifo_inst/Equal.wbin [3]),
+	.I3(\fifo_inst/Equal.wbinnext [4]),
+	.F(\fifo_inst/Equal.wgraynext [3])
+);
+defparam \fifo_inst/Equal.wgraynext_3_s1 .INIT=16'h8778;
+LUT4 \fifo_inst/Equal.rcount_w_4_s1  (
+	.I0(\fifo_inst/Equal.wq2_rptr [7]),
+	.I1(\fifo_inst/Equal.wq2_rptr [6]),
+	.I2(\fifo_inst/Equal.wq2_rptr [4]),
+	.I3(\fifo_inst/Equal.wq2_rptr [5]),
+	.F(\fifo_inst/Equal.rcount_w [4])
+);
+defparam \fifo_inst/Equal.rcount_w_4_s1 .INIT=16'h6996;
+LUT3 \fifo_inst/Equal.rcount_w_5_s1  (
+	.I0(\fifo_inst/Equal.wq2_rptr [7]),
+	.I1(\fifo_inst/Equal.wq2_rptr [6]),
+	.I2(\fifo_inst/Equal.wq2_rptr [5]),
+	.F(\fifo_inst/Equal.rcount_w [5])
+);
+defparam \fifo_inst/Equal.rcount_w_5_s1 .INIT=8'h96;
+LUT4 \fifo_inst/Equal.wbinnext_5_s5  (
+	.I0(\fifo_inst/Equal.wgraynext_2_4 ),
+	.I1(\fifo_inst/Equal.wbin [2]),
+	.I2(\fifo_inst/Equal.wbin [3]),
+	.I3(\fifo_inst/Equal.wbin [4]),
+	.F(\fifo_inst/Equal.wbinnext_5_10 )
+);
+defparam \fifo_inst/Equal.wbinnext_5_s5 .INIT=16'h8000;
+LUT4 \fifo_inst/Equal.wbinnext_4_s5  (
+	.I0(\fifo_inst/Equal.wgraynext_2_4 ),
+	.I1(\fifo_inst/Equal.wbin [2]),
+	.I2(\fifo_inst/Equal.wbin [3]),
+	.I3(\fifo_inst/Equal.wbin [4]),
+	.F(\fifo_inst/Equal.wbinnext [4])
+);
+defparam \fifo_inst/Equal.wbinnext_4_s5 .INIT=16'h7F80;
+LUT3 \fifo_inst/Equal.wgraynext_5_s1  (
+	.I0(\fifo_inst/Equal.wbinnext_5_10 ),
+	.I1(\fifo_inst/Equal.wbin [5]),
+	.I2(\fifo_inst/Equal.wbinnext [6]),
+	.F(\fifo_inst/Equal.wgraynext [5])
+);
+defparam \fifo_inst/Equal.wgraynext_5_s1 .INIT=8'h96;
+LUT3 \fifo_inst/Equal.wgraynext_4_s1  (
+	.I0(\fifo_inst/Equal.wbinnext_5_10 ),
+	.I1(\fifo_inst/Equal.wbin [5]),
+	.I2(\fifo_inst/Equal.wbinnext [4]),
+	.F(\fifo_inst/Equal.wgraynext [4])
+);
+defparam \fifo_inst/Equal.wgraynext_4_s1 .INIT=8'h96;
+LUT4 \fifo_inst/Equal.wgraynext_6_s1  (
+	.I0(\fifo_inst/Equal.wbinnext_5_10 ),
+	.I1(\fifo_inst/Equal.wbin [5]),
+	.I2(\fifo_inst/Equal.wbin [6]),
+	.I3(\fifo_inst/Equal.wbinnext [7]),
+	.F(\fifo_inst/Equal.wgraynext [6])
+);
+defparam \fifo_inst/Equal.wgraynext_6_s1 .INIT=16'h8778;
+LUT4 \fifo_inst/Equal.wcount_r_4_s1  (
+	.I0(\fifo_inst/Equal.rq2_wptr [7]),
+	.I1(\fifo_inst/Equal.rq2_wptr [6]),
+	.I2(\fifo_inst/Equal.rq2_wptr [5]),
+	.I3(\fifo_inst/Equal.rq2_wptr [4]),
+	.F(\fifo_inst/Equal.wcount_r [4])
+);
+defparam \fifo_inst/Equal.wcount_r_4_s1 .INIT=16'h6996;
+LUT3 \fifo_inst/Equal.wcount_r_5_s1  (
+	.I0(\fifo_inst/Equal.rq2_wptr [7]),
+	.I1(\fifo_inst/Equal.rq2_wptr [6]),
+	.I2(\fifo_inst/Equal.rq2_wptr [5]),
+	.F(\fifo_inst/Equal.wcount_r [5])
+);
+defparam \fifo_inst/Equal.wcount_r_5_s1 .INIT=8'h96;
+LUT4 \fifo_inst/Equal.rgraynext_1_s1  (
+	.I0(\fifo_inst/rbin_num_next [2]),
+	.I1(\fifo_inst/rbin_num_next [0]),
+	.I2(\fifo_inst/rbin_num [0]),
 	.I3(\fifo_inst/rbin_num [1]),
-	.F(\fifo_inst/rbin_num_next [1])
+	.F(\fifo_inst/Equal.rgraynext [1])
 );
-defparam \fifo_inst/rbin_num_next_1_s4 .INIT=16'hDF20;
-LUT3 \fifo_inst/rbin_num_next_0_s4  (
-	.I0(\fifo_inst/rbin_num [0]),
-	.I1(Empty),
-	.I2(RdEn),
-	.F(\fifo_inst/rbin_num_next_0_10 )
-);
-defparam \fifo_inst/rbin_num_next_0_s4 .INIT=8'h9A;
-LUT4 \fifo_inst/Equal.rgraynext_0_s2  (
-	.I0(\fifo_inst/rbin_num [0]),
-	.I1(Empty),
-	.I2(RdEn),
-	.I3(\fifo_inst/rbin_num [1]),
+defparam \fifo_inst/Equal.rgraynext_1_s1 .INIT=16'h659A;
+LUT4 \fifo_inst/Equal.rgraynext_0_s1  (
+	.I0(\fifo_inst/rbin_num_next [0]),
+	.I1(\fifo_inst/rbin_num [0]),
+	.I2(\fifo_inst/rbin_num [1]),
+	.I3(\fifo_inst/rbin_num_next [0]),
 	.F(\fifo_inst/Equal.rgraynext [0])
 );
-defparam \fifo_inst/Equal.rgraynext_0_s2 .INIT=16'h45BA;
-LUT3 \fifo_inst/Equal.mem_s210  (
-	.I0(\fifo_inst/Equal.wbin [1]),
-	.I1(Full),
-	.I2(WrEn),
-	.F(\fifo_inst/Equal.mem_220 )
+defparam \fifo_inst/Equal.rgraynext_0_s1 .INIT=16'h4BB4;
+LUT4 \fifo_inst/rbin_num_next_2_s6  (
+	.I0(\fifo_inst/rbin_num_next [0]),
+	.I1(\fifo_inst/rbin_num [0]),
+	.I2(\fifo_inst/rbin_num [1]),
+	.I3(\fifo_inst/rbin_num [2]),
+	.F(\fifo_inst/rbin_num_next [2])
 );
-defparam \fifo_inst/Equal.mem_s210 .INIT=8'h10;
-LUT4 \fifo_inst/Equal.wbinnext_1_s4  (
-	.I0(\fifo_inst/Equal.wbin [0]),
-	.I1(Full),
-	.I2(WrEn),
-	.I3(\fifo_inst/Equal.wbin [1]),
-	.F(\fifo_inst/Equal.wbinnext [1])
+defparam \fifo_inst/rbin_num_next_2_s6 .INIT=16'hBF40;
+LUT4 \fifo_inst/Equal.rgraynext_3_s1  (
+	.I0(\fifo_inst/rbin_num_next_2_9 ),
+	.I1(\fifo_inst/rbin_num [2]),
+	.I2(\fifo_inst/rbin_num [3]),
+	.I3(\fifo_inst/rbin_num_next [4]),
+	.F(\fifo_inst/Equal.rgraynext [3])
 );
-defparam \fifo_inst/Equal.wbinnext_1_s4 .INIT=16'hDF20;
+defparam \fifo_inst/Equal.rgraynext_3_s1 .INIT=16'h8778;
+LUT4 \fifo_inst/Equal.rgraynext_2_s1  (
+	.I0(\fifo_inst/rbin_num_next [2]),
+	.I1(\fifo_inst/rbin_num_next_2_9 ),
+	.I2(\fifo_inst/rbin_num [2]),
+	.I3(\fifo_inst/rbin_num [3]),
+	.F(\fifo_inst/Equal.rgraynext [2])
+);
+defparam \fifo_inst/Equal.rgraynext_2_s1 .INIT=16'h956A;
 LUT3 \fifo_inst/Equal.wbinnext_0_s4  (
-	.I0(\fifo_inst/Equal.wbin [0]),
-	.I1(Full),
-	.I2(WrEn),
+	.I0(Full),
+	.I1(WrEn),
+	.I2(\fifo_inst/Equal.wbin [0]),
 	.F(\fifo_inst/Equal.wbinnext_0_10 )
 );
-defparam \fifo_inst/Equal.wbinnext_0_s4 .INIT=8'h9A;
-LUT3 \fifo_inst/Equal.wbinnext_3_s3  (
-	.I0(\fifo_inst/Equal.wptr [3]),
-	.I1(\fifo_inst/Equal.wbin [2]),
-	.I2(\fifo_inst/Equal.wgraynext_2_4 ),
-	.F(\fifo_inst/Equal.wbinnext [3])
-);
-defparam \fifo_inst/Equal.wbinnext_3_s3 .INIT=8'h6A;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_0_G[0]_s3  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[0]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[0]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_3_G[2]_18 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_0_G[0]_s3 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_0_G[0]_s4  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[0]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[0]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_3_G[2]_20 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_0_G[0]_s4 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_0_G[0]_s5  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[0]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[0]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_3_G[2]_22 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_0_G[0]_s5 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_0_G[0]_s6  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[0]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[0]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_3_G[2]_24 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_0_G[0]_s6 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_7_G[0]_s3  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[1]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[1]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_10_G[2]_18 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_7_G[0]_s3 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_7_G[0]_s4  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[1]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[1]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_10_G[2]_20 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_7_G[0]_s4 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_7_G[0]_s5  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[1]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[1]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_10_G[2]_22 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_7_G[0]_s5 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_7_G[0]_s6  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[1]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[1]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_10_G[2]_24 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_7_G[0]_s6 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_14_G[0]_s3  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[2]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[2]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_17_G[2]_18 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_14_G[0]_s3 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_14_G[0]_s4  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[2]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[2]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_17_G[2]_20 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_14_G[0]_s4 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_14_G[0]_s5  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[2]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[2]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_17_G[2]_22 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_14_G[0]_s5 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_14_G[0]_s6  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[2]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[2]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_17_G[2]_24 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_14_G[0]_s6 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_21_G[0]_s3  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[3]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[3]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_24_G[2]_18 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_21_G[0]_s3 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_21_G[0]_s4  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[3]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[3]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_24_G[2]_20 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_21_G[0]_s4 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_21_G[0]_s5  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[3]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[3]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_24_G[2]_22 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_21_G[0]_s5 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_21_G[0]_s6  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[3]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[3]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_24_G[2]_24 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_21_G[0]_s6 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_28_G[0]_s3  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[4]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[4]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_31_G[2]_18 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_28_G[0]_s3 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_28_G[0]_s4  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[4]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[4]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_31_G[2]_20 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_28_G[0]_s4 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_28_G[0]_s5  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[4]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[4]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_31_G[2]_22 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_28_G[0]_s5 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_28_G[0]_s6  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[4]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[4]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_31_G[2]_24 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_28_G[0]_s6 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_35_G[0]_s3  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[5]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[5]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_38_G[2]_18 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_35_G[0]_s3 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_35_G[0]_s4  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[5]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[5]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_38_G[2]_20 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_35_G[0]_s4 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_35_G[0]_s5  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[5]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[5]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_38_G[2]_22 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_35_G[0]_s5 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_35_G[0]_s6  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[5]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[5]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_38_G[2]_24 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_35_G[0]_s6 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_42_G[0]_s3  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[6]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[6]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_45_G[2]_18 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_42_G[0]_s3 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_42_G[0]_s4  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[6]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[6]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_45_G[2]_20 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_42_G[0]_s4 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_42_G[0]_s5  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[6]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[6]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_45_G[2]_22 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_42_G[0]_s5 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_42_G[0]_s6  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[6]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[6]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_45_G[2]_24 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_42_G[0]_s6 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_49_G[0]_s3  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[7]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[7]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_52_G[2]_18 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_49_G[0]_s3 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_49_G[0]_s4  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[7]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[7]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_52_G[2]_20 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_49_G[0]_s4 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_49_G[0]_s5  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[7]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[7]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_52_G[2]_22 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_49_G[0]_s5 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_49_G[0]_s6  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[7]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[7]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_52_G[2]_24 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_49_G[0]_s6 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_56_G[0]_s3  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[8]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[8]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_59_G[2]_18 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_56_G[0]_s3 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_56_G[0]_s4  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[8]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[8]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_59_G[2]_20 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_56_G[0]_s4 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_56_G[0]_s5  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[8]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[8]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_59_G[2]_22 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_56_G[0]_s5 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_56_G[0]_s6  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[8]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[8]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_59_G[2]_24 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_56_G[0]_s6 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_63_G[0]_s3  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[9]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[9]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_66_G[2]_18 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_63_G[0]_s3 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_63_G[0]_s4  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[9]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[9]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_66_G[2]_20 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_63_G[0]_s4 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_63_G[0]_s5  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[9]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[9]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_66_G[2]_22 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_63_G[0]_s5 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_63_G[0]_s6  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[9]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[9]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_66_G[2]_24 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_63_G[0]_s6 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_70_G[0]_s3  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[10]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[10]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_73_G[2]_18 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_70_G[0]_s3 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_70_G[0]_s4  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[10]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[10]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_73_G[2]_20 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_70_G[0]_s4 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_70_G[0]_s5  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[10]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[10]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_73_G[2]_22 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_70_G[0]_s5 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_70_G[0]_s6  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[10]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[10]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_73_G[2]_24 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_70_G[0]_s6 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_77_G[0]_s3  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[11]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[11]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_80_G[2]_18 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_77_G[0]_s3 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_77_G[0]_s4  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[11]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[11]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_80_G[2]_20 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_77_G[0]_s4 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_77_G[0]_s5  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[11]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[11]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_80_G[2]_22 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_77_G[0]_s5 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_77_G[0]_s6  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[11]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[11]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_80_G[2]_24 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_77_G[0]_s6 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_84_G[0]_s3  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[12]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[12]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_87_G[2]_18 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_84_G[0]_s3 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_84_G[0]_s4  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[12]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[12]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_87_G[2]_20 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_84_G[0]_s4 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_84_G[0]_s5  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[12]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[12]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_87_G[2]_22 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_84_G[0]_s5 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_84_G[0]_s6  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[12]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[12]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_87_G[2]_24 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_84_G[0]_s6 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_91_G[0]_s3  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[13]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[13]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_94_G[2]_18 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_91_G[0]_s3 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_91_G[0]_s4  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[13]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[13]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_94_G[2]_20 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_91_G[0]_s4 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_91_G[0]_s5  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[13]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[13]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_94_G[2]_22 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_91_G[0]_s5 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_91_G[0]_s6  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[13]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[13]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_94_G[2]_24 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_91_G[0]_s6 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_98_G[0]_s3  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[14]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[14]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_101_G[2]_18 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_98_G[0]_s3 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_98_G[0]_s4  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[14]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[14]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_101_G[2]_20 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_98_G[0]_s4 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_98_G[0]_s5  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[14]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[14]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_101_G[2]_22 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_98_G[0]_s5 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_98_G[0]_s6  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[14]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[14]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_101_G[2]_24 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_98_G[0]_s6 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_105_G[0]_s3  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[15]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[15]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_108_G[2]_18 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_105_G[0]_s3 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_105_G[0]_s4  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[15]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[15]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_108_G[2]_20 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_105_G[0]_s4 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_105_G[0]_s5  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[15]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[15]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_108_G[2]_22 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_105_G[0]_s5 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.mem_RAMOUT_105_G[0]_s6  (
-	.I0(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[15]_4 ),
-	.I1(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[15]_4 ),
-	.I2(\fifo_inst/rbin_num [2]),
-	.I3(\fifo_inst/Equal.rgraynext_2_6 ),
-	.F(\fifo_inst/Equal.mem_RAMOUT_108_G[2]_24 )
-);
-defparam \fifo_inst/Equal.mem_RAMOUT_105_G[0]_s6 .INIT=16'hACCA;
-LUT4 \fifo_inst/Equal.rcount_w_0_s1  (
-	.I0(\fifo_inst/Equal.wq2_rptr [0]),
-	.I1(\fifo_inst/Equal.wq2_rptr [1]),
-	.I2(\fifo_inst/Equal.wq2_rptr [3]),
-	.I3(\fifo_inst/Equal.wq2_rptr [2]),
-	.F(\fifo_inst/Equal.rcount_w [0])
-);
-defparam \fifo_inst/Equal.rcount_w_0_s1 .INIT=16'h6996;
-LUT4 \fifo_inst/Equal.wcount_r_0_s1  (
-	.I0(\fifo_inst/Equal.rq2_wptr [0]),
-	.I1(\fifo_inst/Equal.rq2_wptr [1]),
-	.I2(\fifo_inst/Equal.rq2_wptr [3]),
-	.I3(\fifo_inst/Equal.rq2_wptr [2]),
-	.F(\fifo_inst/Equal.wcount_r [0])
-);
-defparam \fifo_inst/Equal.wcount_r_0_s1 .INIT=16'h6996;
+defparam \fifo_inst/Equal.wbinnext_0_s4 .INIT=8'hB4;
+LUT3 \fifo_inst/Equal.rcount_w_2_s1  (
+	.I0(\fifo_inst/Equal.rcount_w [4]),
+	.I1(\fifo_inst/Equal.wq2_rptr [3]),
+	.I2(\fifo_inst/Equal.wq2_rptr [2]),
+	.F(\fifo_inst/Equal.rcount_w [2])
+);
+defparam \fifo_inst/Equal.rcount_w_2_s1 .INIT=8'h96;
+LUT3 \fifo_inst/Equal.wcount_r_2_s1  (
+	.I0(\fifo_inst/Equal.wcount_r [4]),
+	.I1(\fifo_inst/Equal.rq2_wptr [3]),
+	.I2(\fifo_inst/Equal.rq2_wptr [2]),
+	.F(\fifo_inst/Equal.wcount_r [2])
+);
+defparam \fifo_inst/Equal.wcount_r_2_s1 .INIT=8'h96;
 DFFPE \fifo_inst/reset_r_0_s0  (
 	.D(GND),
 	.CLK(\fifo_inst/n4_6 ),
@@ -1161,6 +1392,38 @@ DFFPE \fifo_inst/reset_w_0_s0  (
 	.Q(\fifo_inst/reset_w [0])
 );
 defparam \fifo_inst/reset_w_0_s0 .INIT=1'b1;
+DFFCE \fifo_inst/rbin_num_7_s0  (
+	.D(\fifo_inst/rbin_num_next [7]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(\fifo_inst/rbin_num [7])
+);
+defparam \fifo_inst/rbin_num_7_s0 .INIT=1'b0;
+DFFCE \fifo_inst/rbin_num_6_s0  (
+	.D(\fifo_inst/rbin_num_next [6]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(\fifo_inst/rbin_num [6])
+);
+defparam \fifo_inst/rbin_num_6_s0 .INIT=1'b0;
+DFFCE \fifo_inst/rbin_num_5_s0  (
+	.D(\fifo_inst/rbin_num_next [5]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(\fifo_inst/rbin_num [5])
+);
+defparam \fifo_inst/rbin_num_5_s0 .INIT=1'b0;
+DFFCE \fifo_inst/rbin_num_4_s0  (
+	.D(\fifo_inst/rbin_num_next [4]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(\fifo_inst/rbin_num [4])
+);
+defparam \fifo_inst/rbin_num_4_s0 .INIT=1'b0;
 DFFCE \fifo_inst/rbin_num_3_s0  (
 	.D(\fifo_inst/rbin_num_next [3]),
 	.CLK(RdClk),
@@ -1186,7 +1449,7 @@ DFFCE \fifo_inst/rbin_num_1_s0  (
 );
 defparam \fifo_inst/rbin_num_1_s0 .INIT=1'b0;
 DFFCE \fifo_inst/rbin_num_0_s0  (
-	.D(\fifo_inst/rbin_num_next_0_10 ),
+	.D(\fifo_inst/rbin_num_next [0]),
 	.CLK(RdClk),
 	.CE(VCC),
 	.CLEAR(\fifo_inst/reset_r [1]),
@@ -1194,135 +1457,167 @@ DFFCE \fifo_inst/rbin_num_0_s0  (
 );
 defparam \fifo_inst/rbin_num_0_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wdata_q_15_s0  (
-	.D(\fifo_inst/Equal.mem_RAMOUT_105_G[0]_4 ),
+	.D(\fifo_inst/Equal.mem_DOL_105_G[0]_4 ),
 	.CLK(RdClk),
-	.CE(\fifo_inst/n28_5 ),
+	.CE(\fifo_inst/n32_5 ),
 	.CLEAR(\fifo_inst/reset_r [1]),
 	.Q(Q[15])
 );
 defparam \fifo_inst/Equal.wdata_q_15_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wdata_q_14_s0  (
-	.D(\fifo_inst/Equal.mem_RAMOUT_98_G[0]_4 ),
+	.D(\fifo_inst/Equal.mem_DOL_98_G[0]_4 ),
 	.CLK(RdClk),
-	.CE(\fifo_inst/n28_5 ),
+	.CE(\fifo_inst/n32_5 ),
 	.CLEAR(\fifo_inst/reset_r [1]),
 	.Q(Q[14])
 );
 defparam \fifo_inst/Equal.wdata_q_14_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wdata_q_13_s0  (
-	.D(\fifo_inst/Equal.mem_RAMOUT_91_G[0]_4 ),
+	.D(\fifo_inst/Equal.mem_DOL_91_G[0]_4 ),
 	.CLK(RdClk),
-	.CE(\fifo_inst/n28_5 ),
+	.CE(\fifo_inst/n32_5 ),
 	.CLEAR(\fifo_inst/reset_r [1]),
 	.Q(Q[13])
 );
 defparam \fifo_inst/Equal.wdata_q_13_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wdata_q_12_s0  (
-	.D(\fifo_inst/Equal.mem_RAMOUT_84_G[0]_4 ),
+	.D(\fifo_inst/Equal.mem_DOL_84_G[0]_4 ),
 	.CLK(RdClk),
-	.CE(\fifo_inst/n28_5 ),
+	.CE(\fifo_inst/n32_5 ),
 	.CLEAR(\fifo_inst/reset_r [1]),
 	.Q(Q[12])
 );
 defparam \fifo_inst/Equal.wdata_q_12_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wdata_q_11_s0  (
-	.D(\fifo_inst/Equal.mem_RAMOUT_77_G[0]_4 ),
+	.D(\fifo_inst/Equal.mem_DOL_77_G[0]_4 ),
 	.CLK(RdClk),
-	.CE(\fifo_inst/n28_5 ),
+	.CE(\fifo_inst/n32_5 ),
 	.CLEAR(\fifo_inst/reset_r [1]),
 	.Q(Q[11])
 );
 defparam \fifo_inst/Equal.wdata_q_11_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wdata_q_10_s0  (
-	.D(\fifo_inst/Equal.mem_RAMOUT_70_G[0]_4 ),
+	.D(\fifo_inst/Equal.mem_DOL_70_G[0]_4 ),
 	.CLK(RdClk),
-	.CE(\fifo_inst/n28_5 ),
+	.CE(\fifo_inst/n32_5 ),
 	.CLEAR(\fifo_inst/reset_r [1]),
 	.Q(Q[10])
 );
 defparam \fifo_inst/Equal.wdata_q_10_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wdata_q_9_s0  (
-	.D(\fifo_inst/Equal.mem_RAMOUT_63_G[0]_4 ),
+	.D(\fifo_inst/Equal.mem_DOL_63_G[0]_4 ),
 	.CLK(RdClk),
-	.CE(\fifo_inst/n28_5 ),
+	.CE(\fifo_inst/n32_5 ),
 	.CLEAR(\fifo_inst/reset_r [1]),
 	.Q(Q[9])
 );
 defparam \fifo_inst/Equal.wdata_q_9_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wdata_q_8_s0  (
-	.D(\fifo_inst/Equal.mem_RAMOUT_56_G[0]_4 ),
+	.D(\fifo_inst/Equal.mem_DOL_56_G[0]_4 ),
 	.CLK(RdClk),
-	.CE(\fifo_inst/n28_5 ),
+	.CE(\fifo_inst/n32_5 ),
 	.CLEAR(\fifo_inst/reset_r [1]),
 	.Q(Q[8])
 );
 defparam \fifo_inst/Equal.wdata_q_8_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wdata_q_7_s0  (
-	.D(\fifo_inst/Equal.mem_RAMOUT_49_G[0]_4 ),
+	.D(\fifo_inst/Equal.mem_DOL_49_G[0]_4 ),
 	.CLK(RdClk),
-	.CE(\fifo_inst/n28_5 ),
+	.CE(\fifo_inst/n32_5 ),
 	.CLEAR(\fifo_inst/reset_r [1]),
 	.Q(Q[7])
 );
 defparam \fifo_inst/Equal.wdata_q_7_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wdata_q_6_s0  (
-	.D(\fifo_inst/Equal.mem_RAMOUT_42_G[0]_4 ),
+	.D(\fifo_inst/Equal.mem_DOL_42_G[0]_4 ),
 	.CLK(RdClk),
-	.CE(\fifo_inst/n28_5 ),
+	.CE(\fifo_inst/n32_5 ),
 	.CLEAR(\fifo_inst/reset_r [1]),
 	.Q(Q[6])
 );
 defparam \fifo_inst/Equal.wdata_q_6_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wdata_q_5_s0  (
-	.D(\fifo_inst/Equal.mem_RAMOUT_35_G[0]_4 ),
+	.D(\fifo_inst/Equal.mem_DOL_35_G[0]_4 ),
 	.CLK(RdClk),
-	.CE(\fifo_inst/n28_5 ),
+	.CE(\fifo_inst/n32_5 ),
 	.CLEAR(\fifo_inst/reset_r [1]),
 	.Q(Q[5])
 );
 defparam \fifo_inst/Equal.wdata_q_5_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wdata_q_4_s0  (
-	.D(\fifo_inst/Equal.mem_RAMOUT_28_G[0]_4 ),
+	.D(\fifo_inst/Equal.mem_DOL_28_G[0]_4 ),
 	.CLK(RdClk),
-	.CE(\fifo_inst/n28_5 ),
+	.CE(\fifo_inst/n32_5 ),
 	.CLEAR(\fifo_inst/reset_r [1]),
 	.Q(Q[4])
 );
 defparam \fifo_inst/Equal.wdata_q_4_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wdata_q_3_s0  (
-	.D(\fifo_inst/Equal.mem_RAMOUT_21_G[0]_4 ),
+	.D(\fifo_inst/Equal.mem_DOL_21_G[0]_4 ),
 	.CLK(RdClk),
-	.CE(\fifo_inst/n28_5 ),
+	.CE(\fifo_inst/n32_5 ),
 	.CLEAR(\fifo_inst/reset_r [1]),
 	.Q(Q[3])
 );
 defparam \fifo_inst/Equal.wdata_q_3_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wdata_q_2_s0  (
-	.D(\fifo_inst/Equal.mem_RAMOUT_14_G[0]_4 ),
+	.D(\fifo_inst/Equal.mem_DOL_14_G[0]_4 ),
 	.CLK(RdClk),
-	.CE(\fifo_inst/n28_5 ),
+	.CE(\fifo_inst/n32_5 ),
 	.CLEAR(\fifo_inst/reset_r [1]),
 	.Q(Q[2])
 );
 defparam \fifo_inst/Equal.wdata_q_2_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wdata_q_1_s0  (
-	.D(\fifo_inst/Equal.mem_RAMOUT_7_G[0]_4 ),
+	.D(\fifo_inst/Equal.mem_DOL_7_G[0]_4 ),
 	.CLK(RdClk),
-	.CE(\fifo_inst/n28_5 ),
+	.CE(\fifo_inst/n32_5 ),
 	.CLEAR(\fifo_inst/reset_r [1]),
 	.Q(Q[1])
 );
 defparam \fifo_inst/Equal.wdata_q_1_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wdata_q_0_s0  (
-	.D(\fifo_inst/Equal.mem_RAMOUT_0_G[0]_4 ),
+	.D(\fifo_inst/Equal.mem_DOL_0_G[0]_4 ),
 	.CLK(RdClk),
-	.CE(\fifo_inst/n28_5 ),
+	.CE(\fifo_inst/n32_5 ),
 	.CLEAR(\fifo_inst/reset_r [1]),
 	.Q(Q[0])
 );
 defparam \fifo_inst/Equal.wdata_q_0_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.wq1_rptr_7_s0  (
+	.D(\fifo_inst/rbin_num [7]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(\fifo_inst/Equal.wq1_rptr [7])
+);
+defparam \fifo_inst/Equal.wq1_rptr_7_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.wq1_rptr_6_s0  (
+	.D(\fifo_inst/Equal.rptr [6]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(\fifo_inst/Equal.wq1_rptr [6])
+);
+defparam \fifo_inst/Equal.wq1_rptr_6_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.wq1_rptr_5_s0  (
+	.D(\fifo_inst/Equal.rptr [5]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(\fifo_inst/Equal.wq1_rptr [5])
+);
+defparam \fifo_inst/Equal.wq1_rptr_5_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.wq1_rptr_4_s0  (
+	.D(\fifo_inst/Equal.rptr [4]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(\fifo_inst/Equal.wq1_rptr [4])
+);
+defparam \fifo_inst/Equal.wq1_rptr_4_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wq1_rptr_3_s0  (
-	.D(\fifo_inst/rbin_num [3]),
+	.D(\fifo_inst/Equal.rptr [3]),
 	.CLK(WrClk),
 	.CE(VCC),
 	.CLEAR(\fifo_inst/reset_w [1]),
@@ -1353,6 +1648,38 @@ DFFCE \fifo_inst/Equal.wq1_rptr_0_s0  (
 	.Q(\fifo_inst/Equal.wq1_rptr [0])
 );
 defparam \fifo_inst/Equal.wq1_rptr_0_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.wq2_rptr_7_s0  (
+	.D(\fifo_inst/Equal.wq1_rptr [7]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(\fifo_inst/Equal.wq2_rptr [7])
+);
+defparam \fifo_inst/Equal.wq2_rptr_7_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.wq2_rptr_6_s0  (
+	.D(\fifo_inst/Equal.wq1_rptr [6]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(\fifo_inst/Equal.wq2_rptr [6])
+);
+defparam \fifo_inst/Equal.wq2_rptr_6_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.wq2_rptr_5_s0  (
+	.D(\fifo_inst/Equal.wq1_rptr [5]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(\fifo_inst/Equal.wq2_rptr [5])
+);
+defparam \fifo_inst/Equal.wq2_rptr_5_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.wq2_rptr_4_s0  (
+	.D(\fifo_inst/Equal.wq1_rptr [4]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(\fifo_inst/Equal.wq2_rptr [4])
+);
+defparam \fifo_inst/Equal.wq2_rptr_4_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wq2_rptr_3_s0  (
 	.D(\fifo_inst/Equal.wq1_rptr [3]),
 	.CLK(WrClk),
@@ -1385,6 +1712,38 @@ DFFCE \fifo_inst/Equal.wq2_rptr_0_s0  (
 	.Q(\fifo_inst/Equal.wq2_rptr [0])
 );
 defparam \fifo_inst/Equal.wq2_rptr_0_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.rq1_wptr_7_s0  (
+	.D(\fifo_inst/Equal.wptr [7]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(\fifo_inst/Equal.rq1_wptr [7])
+);
+defparam \fifo_inst/Equal.rq1_wptr_7_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.rq1_wptr_6_s0  (
+	.D(\fifo_inst/Equal.wptr [6]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(\fifo_inst/Equal.rq1_wptr [6])
+);
+defparam \fifo_inst/Equal.rq1_wptr_6_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.rq1_wptr_5_s0  (
+	.D(\fifo_inst/Equal.wptr [5]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(\fifo_inst/Equal.rq1_wptr [5])
+);
+defparam \fifo_inst/Equal.rq1_wptr_5_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.rq1_wptr_4_s0  (
+	.D(\fifo_inst/Equal.wptr [4]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(\fifo_inst/Equal.rq1_wptr [4])
+);
+defparam \fifo_inst/Equal.rq1_wptr_4_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.rq1_wptr_3_s0  (
 	.D(\fifo_inst/Equal.wptr [3]),
 	.CLK(RdClk),
@@ -1417,6 +1776,38 @@ DFFCE \fifo_inst/Equal.rq1_wptr_0_s0  (
 	.Q(\fifo_inst/Equal.rq1_wptr [0])
 );
 defparam \fifo_inst/Equal.rq1_wptr_0_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.rq2_wptr_7_s0  (
+	.D(\fifo_inst/Equal.rq1_wptr [7]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(\fifo_inst/Equal.rq2_wptr [7])
+);
+defparam \fifo_inst/Equal.rq2_wptr_7_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.rq2_wptr_6_s0  (
+	.D(\fifo_inst/Equal.rq1_wptr [6]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(\fifo_inst/Equal.rq2_wptr [6])
+);
+defparam \fifo_inst/Equal.rq2_wptr_6_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.rq2_wptr_5_s0  (
+	.D(\fifo_inst/Equal.rq1_wptr [5]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(\fifo_inst/Equal.rq2_wptr [5])
+);
+defparam \fifo_inst/Equal.rq2_wptr_5_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.rq2_wptr_4_s0  (
+	.D(\fifo_inst/Equal.rq1_wptr [4]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(\fifo_inst/Equal.rq2_wptr [4])
+);
+defparam \fifo_inst/Equal.rq2_wptr_4_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.rq2_wptr_3_s0  (
 	.D(\fifo_inst/Equal.rq1_wptr [3]),
 	.CLK(RdClk),
@@ -1449,6 +1840,38 @@ DFFCE \fifo_inst/Equal.rq2_wptr_0_s0  (
 	.Q(\fifo_inst/Equal.rq2_wptr [0])
 );
 defparam \fifo_inst/Equal.rq2_wptr_0_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.rptr_6_s0  (
+	.D(\fifo_inst/Equal.rgraynext [6]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(\fifo_inst/Equal.rptr [6])
+);
+defparam \fifo_inst/Equal.rptr_6_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.rptr_5_s0  (
+	.D(\fifo_inst/Equal.rgraynext [5]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(\fifo_inst/Equal.rptr [5])
+);
+defparam \fifo_inst/Equal.rptr_5_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.rptr_4_s0  (
+	.D(\fifo_inst/Equal.rgraynext [4]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(\fifo_inst/Equal.rptr [4])
+);
+defparam \fifo_inst/Equal.rptr_4_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.rptr_3_s0  (
+	.D(\fifo_inst/Equal.rgraynext [3]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(\fifo_inst/Equal.rptr [3])
+);
+defparam \fifo_inst/Equal.rptr_3_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.rptr_2_s0  (
 	.D(\fifo_inst/Equal.rgraynext [2]),
 	.CLK(RdClk),
@@ -1473,8 +1896,40 @@ DFFCE \fifo_inst/Equal.rptr_0_s0  (
 	.Q(\fifo_inst/Equal.rptr [0])
 );
 defparam \fifo_inst/Equal.rptr_0_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.wptr_7_s0  (
+	.D(\fifo_inst/Equal.wbinnext [7]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(\fifo_inst/Equal.wptr [7])
+);
+defparam \fifo_inst/Equal.wptr_7_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.wptr_6_s0  (
+	.D(\fifo_inst/Equal.wgraynext [6]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(\fifo_inst/Equal.wptr [6])
+);
+defparam \fifo_inst/Equal.wptr_6_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.wptr_5_s0  (
+	.D(\fifo_inst/Equal.wgraynext [5]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(\fifo_inst/Equal.wptr [5])
+);
+defparam \fifo_inst/Equal.wptr_5_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.wptr_4_s0  (
+	.D(\fifo_inst/Equal.wgraynext [4]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(\fifo_inst/Equal.wptr [4])
+);
+defparam \fifo_inst/Equal.wptr_4_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wptr_3_s0  (
-	.D(\fifo_inst/Equal.wbinnext [3]),
+	.D(\fifo_inst/Equal.wgraynext [3]),
 	.CLK(WrClk),
 	.CE(VCC),
 	.CLEAR(\fifo_inst/reset_w [1]),
@@ -1505,6 +1960,38 @@ DFFCE \fifo_inst/Equal.wptr_0_s0  (
 	.Q(\fifo_inst/Equal.wptr [0])
 );
 defparam \fifo_inst/Equal.wptr_0_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.wbin_6_s0  (
+	.D(\fifo_inst/Equal.wbinnext [6]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(\fifo_inst/Equal.wbin [6])
+);
+defparam \fifo_inst/Equal.wbin_6_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.wbin_5_s0  (
+	.D(\fifo_inst/Equal.wbinnext [5]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(\fifo_inst/Equal.wbin [5])
+);
+defparam \fifo_inst/Equal.wbin_5_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.wbin_4_s0  (
+	.D(\fifo_inst/Equal.wbinnext [4]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(\fifo_inst/Equal.wbin [4])
+);
+defparam \fifo_inst/Equal.wbin_4_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Equal.wbin_3_s0  (
+	.D(\fifo_inst/Equal.wbinnext [3]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(\fifo_inst/Equal.wbin [3])
+);
+defparam \fifo_inst/Equal.wbin_3_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Equal.wbin_2_s0  (
 	.D(\fifo_inst/Equal.wbinnext [2]),
 	.CLK(WrClk),
@@ -1545,6 +2032,38 @@ DFFCE \fifo_inst/Full_s0  (
 	.Q(Full)
 );
 defparam \fifo_inst/Full_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Wnum_7_s0  (
+	.D(\fifo_inst/wcnt_sub [7]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(Wnum[7])
+);
+defparam \fifo_inst/Wnum_7_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Wnum_6_s0  (
+	.D(\fifo_inst/wcnt_sub [6]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(Wnum[6])
+);
+defparam \fifo_inst/Wnum_6_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Wnum_5_s0  (
+	.D(\fifo_inst/wcnt_sub [5]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(Wnum[5])
+);
+defparam \fifo_inst/Wnum_5_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Wnum_4_s0  (
+	.D(\fifo_inst/wcnt_sub [4]),
+	.CLK(WrClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_w [1]),
+	.Q(Wnum[4])
+);
+defparam \fifo_inst/Wnum_4_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Wnum_3_s0  (
 	.D(\fifo_inst/wcnt_sub [3]),
 	.CLK(WrClk),
@@ -1577,6 +2096,38 @@ DFFCE \fifo_inst/Wnum_0_s0  (
 	.Q(Wnum[0])
 );
 defparam \fifo_inst/Wnum_0_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Rnum_7_s0  (
+	.D(\fifo_inst/rcnt_sub [7]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(Rnum[7])
+);
+defparam \fifo_inst/Rnum_7_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Rnum_6_s0  (
+	.D(\fifo_inst/rcnt_sub [6]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(Rnum[6])
+);
+defparam \fifo_inst/Rnum_6_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Rnum_5_s0  (
+	.D(\fifo_inst/rcnt_sub [5]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(Rnum[5])
+);
+defparam \fifo_inst/Rnum_5_s0 .INIT=1'b0;
+DFFCE \fifo_inst/Rnum_4_s0  (
+	.D(\fifo_inst/rcnt_sub [4]),
+	.CLK(RdClk),
+	.CE(VCC),
+	.CLEAR(\fifo_inst/reset_r [1]),
+	.Q(Rnum[4])
+);
+defparam \fifo_inst/Rnum_4_s0 .INIT=1'b0;
 DFFCE \fifo_inst/Rnum_3_s0  (
 	.D(\fifo_inst/rcnt_sub [3]),
 	.CLK(RdClk),
@@ -1617,1030 +2168,358 @@ DFFPE \fifo_inst/reset_r_1_s0  (
 	.Q(\fifo_inst/reset_r [1])
 );
 defparam \fifo_inst/reset_r_1_s0 .INIT=1'b1;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[0]_s0  (
-	.D(Data[0]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_203 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[0]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[0]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[1]_s0  (
-	.D(Data[1]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_203 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[1]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[1]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[2]_s0  (
-	.D(Data[2]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_203 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[2]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[2]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[3]_s0  (
-	.D(Data[3]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_203 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[3]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[3]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[4]_s0  (
-	.D(Data[4]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_203 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[4]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[4]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[5]_s0  (
-	.D(Data[5]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_203 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[5]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[5]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[6]_s0  (
-	.D(Data[6]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_203 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[6]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[6]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[7]_s0  (
-	.D(Data[7]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_203 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[7]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[7]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[8]_s0  (
-	.D(Data[8]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_203 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[8]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[8]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[9]_s0  (
-	.D(Data[9]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_203 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[9]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[9]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[10]_s0  (
-	.D(Data[10]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_203 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[10]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[10]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[11]_s0  (
-	.D(Data[11]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_203 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[11]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[11]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[12]_s0  (
-	.D(Data[12]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_203 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[12]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[12]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[13]_s0  (
-	.D(Data[13]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_203 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[13]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[13]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[14]_s0  (
-	.D(Data[14]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_203 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[14]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[14]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[15]_s0  (
-	.D(Data[15]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_203 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[15]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_0_G[15]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[0]_s0  (
-	.D(Data[0]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_205 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[0]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[0]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[1]_s0  (
-	.D(Data[1]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_205 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[1]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[1]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[2]_s0  (
-	.D(Data[2]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_205 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[2]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[2]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[3]_s0  (
-	.D(Data[3]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_205 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[3]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[3]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[4]_s0  (
-	.D(Data[4]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_205 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[4]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[4]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[5]_s0  (
-	.D(Data[5]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_205 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[5]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[5]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[6]_s0  (
-	.D(Data[6]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_205 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[6]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[6]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[7]_s0  (
-	.D(Data[7]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_205 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[7]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[7]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[8]_s0  (
-	.D(Data[8]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_205 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[8]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[8]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[9]_s0  (
-	.D(Data[9]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_205 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[9]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[9]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[10]_s0  (
-	.D(Data[10]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_205 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[10]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[10]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[11]_s0  (
-	.D(Data[11]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_205 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[11]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[11]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[12]_s0  (
-	.D(Data[12]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_205 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[12]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[12]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[13]_s0  (
-	.D(Data[13]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_205 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[13]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[13]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[14]_s0  (
-	.D(Data[14]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_205 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[14]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[14]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[15]_s0  (
-	.D(Data[15]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_205 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[15]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_1_G[15]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[0]_s0  (
-	.D(Data[0]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_207 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[0]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[0]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[1]_s0  (
-	.D(Data[1]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_207 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[1]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[1]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[2]_s0  (
-	.D(Data[2]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_207 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[2]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[2]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[3]_s0  (
-	.D(Data[3]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_207 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[3]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[3]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[4]_s0  (
-	.D(Data[4]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_207 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[4]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[4]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[5]_s0  (
-	.D(Data[5]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_207 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[5]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[5]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[6]_s0  (
-	.D(Data[6]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_207 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[6]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[6]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[7]_s0  (
-	.D(Data[7]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_207 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[7]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[7]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[8]_s0  (
-	.D(Data[8]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_207 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[8]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[8]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[9]_s0  (
-	.D(Data[9]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_207 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[9]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[9]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[10]_s0  (
-	.D(Data[10]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_207 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[10]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[10]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[11]_s0  (
-	.D(Data[11]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_207 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[11]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[11]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[12]_s0  (
-	.D(Data[12]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_207 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[12]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[12]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[13]_s0  (
-	.D(Data[13]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_207 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[13]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[13]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[14]_s0  (
-	.D(Data[14]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_207 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[14]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[14]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[15]_s0  (
-	.D(Data[15]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_207 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[15]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_2_G[15]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[0]_s0  (
-	.D(Data[0]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_209 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[0]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[0]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[1]_s0  (
-	.D(Data[1]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_209 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[1]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[1]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[2]_s0  (
-	.D(Data[2]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_209 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[2]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[2]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[3]_s0  (
-	.D(Data[3]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_209 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[3]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[3]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[4]_s0  (
-	.D(Data[4]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_209 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[4]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[4]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[5]_s0  (
-	.D(Data[5]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_209 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[5]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[5]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[6]_s0  (
-	.D(Data[6]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_209 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[6]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[6]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[7]_s0  (
-	.D(Data[7]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_209 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[7]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[7]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[8]_s0  (
-	.D(Data[8]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_209 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[8]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[8]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[9]_s0  (
-	.D(Data[9]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_209 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[9]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[9]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[10]_s0  (
-	.D(Data[10]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_209 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[10]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[10]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[11]_s0  (
-	.D(Data[11]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_209 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[11]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[11]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[12]_s0  (
-	.D(Data[12]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_209 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[12]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[12]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[13]_s0  (
-	.D(Data[13]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_209 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[13]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[13]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[14]_s0  (
-	.D(Data[14]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_209 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[14]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[14]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[15]_s0  (
-	.D(Data[15]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_209 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[15]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_3_G[15]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[0]_s0  (
-	.D(Data[0]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_211 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[0]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[0]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[1]_s0  (
-	.D(Data[1]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_211 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[1]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[1]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[2]_s0  (
-	.D(Data[2]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_211 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[2]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[2]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[3]_s0  (
-	.D(Data[3]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_211 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[3]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[3]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[4]_s0  (
-	.D(Data[4]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_211 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[4]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[4]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[5]_s0  (
-	.D(Data[5]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_211 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[5]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[5]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[6]_s0  (
-	.D(Data[6]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_211 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[6]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[6]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[7]_s0  (
-	.D(Data[7]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_211 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[7]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[7]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[8]_s0  (
-	.D(Data[8]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_211 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[8]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[8]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[9]_s0  (
-	.D(Data[9]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_211 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[9]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[9]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[10]_s0  (
-	.D(Data[10]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_211 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[10]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[10]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[11]_s0  (
-	.D(Data[11]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_211 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[11]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[11]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[12]_s0  (
-	.D(Data[12]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_211 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[12]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[12]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[13]_s0  (
-	.D(Data[13]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_211 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[13]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[13]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[14]_s0  (
-	.D(Data[14]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_211 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[14]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[14]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[15]_s0  (
-	.D(Data[15]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_211 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[15]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_4_G[15]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[0]_s0  (
-	.D(Data[0]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_213 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[0]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[0]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[1]_s0  (
-	.D(Data[1]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_213 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[1]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[1]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[2]_s0  (
-	.D(Data[2]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_213 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[2]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[2]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[3]_s0  (
-	.D(Data[3]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_213 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[3]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[3]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[4]_s0  (
-	.D(Data[4]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_213 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[4]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[4]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[5]_s0  (
-	.D(Data[5]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_213 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[5]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[5]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[6]_s0  (
-	.D(Data[6]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_213 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[6]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[6]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[7]_s0  (
-	.D(Data[7]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_213 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[7]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[7]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[8]_s0  (
-	.D(Data[8]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_213 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[8]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[8]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[9]_s0  (
-	.D(Data[9]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_213 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[9]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[9]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[10]_s0  (
-	.D(Data[10]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_213 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[10]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[10]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[11]_s0  (
-	.D(Data[11]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_213 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[11]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[11]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[12]_s0  (
-	.D(Data[12]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_213 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[12]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[12]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[13]_s0  (
-	.D(Data[13]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_213 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[13]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[13]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[14]_s0  (
-	.D(Data[14]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_213 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[14]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[14]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[15]_s0  (
-	.D(Data[15]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_213 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[15]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_5_G[15]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[0]_s0  (
-	.D(Data[0]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_215 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[0]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[0]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[1]_s0  (
-	.D(Data[1]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_215 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[1]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[1]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[2]_s0  (
-	.D(Data[2]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_215 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[2]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[2]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[3]_s0  (
-	.D(Data[3]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_215 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[3]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[3]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[4]_s0  (
-	.D(Data[4]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_215 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[4]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[4]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[5]_s0  (
-	.D(Data[5]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_215 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[5]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[5]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[6]_s0  (
-	.D(Data[6]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_215 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[6]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[6]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[7]_s0  (
-	.D(Data[7]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_215 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[7]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[7]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[8]_s0  (
-	.D(Data[8]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_215 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[8]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[8]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[9]_s0  (
-	.D(Data[9]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_215 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[9]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[9]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[10]_s0  (
-	.D(Data[10]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_215 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[10]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[10]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[11]_s0  (
-	.D(Data[11]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_215 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[11]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[11]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[12]_s0  (
-	.D(Data[12]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_215 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[12]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[12]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[13]_s0  (
-	.D(Data[13]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_215 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[13]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[13]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[14]_s0  (
-	.D(Data[14]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_215 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[14]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[14]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[15]_s0  (
-	.D(Data[15]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_215 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[15]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_6_G[15]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[0]_s0  (
-	.D(Data[0]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_217 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[0]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[0]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[1]_s0  (
-	.D(Data[1]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_217 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[1]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[1]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[2]_s0  (
-	.D(Data[2]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_217 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[2]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[2]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[3]_s0  (
-	.D(Data[3]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_217 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[3]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[3]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[4]_s0  (
-	.D(Data[4]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_217 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[4]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[4]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[5]_s0  (
-	.D(Data[5]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_217 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[5]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[5]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[6]_s0  (
-	.D(Data[6]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_217 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[6]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[6]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[7]_s0  (
-	.D(Data[7]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_217 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[7]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[7]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[8]_s0  (
-	.D(Data[8]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_217 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[8]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[8]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[9]_s0  (
-	.D(Data[9]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_217 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[9]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[9]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[10]_s0  (
-	.D(Data[10]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_217 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[10]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[10]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[11]_s0  (
-	.D(Data[11]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_217 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[11]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[11]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[12]_s0  (
-	.D(Data[12]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_217 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[12]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[12]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[13]_s0  (
-	.D(Data[13]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_217 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[13]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[13]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[14]_s0  (
-	.D(Data[14]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_217 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[14]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[14]_s0 .INIT=1'b0;
-DFFRE \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[15]_s0  (
-	.D(Data[15]),
-	.CLK(WrClk),
-	.CE(\fifo_inst/Equal.mem_217 ),
-	.RESET(GND),
-	.Q(\fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[15]_4 )
-);
-defparam \fifo_inst/Equal.mem_Equal.mem_RAMREG_7_G[15]_s0 .INIT=1'b0;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_0_0_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_291 ),
+	.DI({Data[3:0]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_165 , \fifo_inst/Equal.mem_164 , \fifo_inst/Equal.mem_163 , \fifo_inst/Equal.mem_162 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_0_0_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_0_0_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_0_0_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_0_0_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_0_1_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_291 ),
+	.DI({Data[7:4]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_169 , \fifo_inst/Equal.mem_168 , \fifo_inst/Equal.mem_167 , \fifo_inst/Equal.mem_166 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_0_1_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_0_1_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_0_1_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_0_1_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_0_2_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_291 ),
+	.DI({Data[11:8]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_173 , \fifo_inst/Equal.mem_172 , \fifo_inst/Equal.mem_171 , \fifo_inst/Equal.mem_170 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_0_2_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_0_2_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_0_2_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_0_2_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_0_3_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_291 ),
+	.DI({Data[15:12]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_177 , \fifo_inst/Equal.mem_176 , \fifo_inst/Equal.mem_175 , \fifo_inst/Equal.mem_174 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_0_3_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_0_3_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_0_3_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_0_3_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_1_0_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_293 ),
+	.DI({Data[3:0]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_181 , \fifo_inst/Equal.mem_180 , \fifo_inst/Equal.mem_179 , \fifo_inst/Equal.mem_178 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_1_0_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_1_0_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_1_0_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_1_0_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_1_1_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_293 ),
+	.DI({Data[7:4]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_185 , \fifo_inst/Equal.mem_184 , \fifo_inst/Equal.mem_183 , \fifo_inst/Equal.mem_182 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_1_1_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_1_1_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_1_1_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_1_1_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_1_2_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_293 ),
+	.DI({Data[11:8]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_189 , \fifo_inst/Equal.mem_188 , \fifo_inst/Equal.mem_187 , \fifo_inst/Equal.mem_186 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_1_2_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_1_2_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_1_2_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_1_2_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_1_3_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_293 ),
+	.DI({Data[15:12]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_193 , \fifo_inst/Equal.mem_192 , \fifo_inst/Equal.mem_191 , \fifo_inst/Equal.mem_190 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_1_3_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_1_3_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_1_3_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_1_3_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_2_0_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_295 ),
+	.DI({Data[3:0]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_197 , \fifo_inst/Equal.mem_196 , \fifo_inst/Equal.mem_195 , \fifo_inst/Equal.mem_194 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_2_0_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_2_0_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_2_0_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_2_0_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_2_1_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_295 ),
+	.DI({Data[7:4]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_201 , \fifo_inst/Equal.mem_200 , \fifo_inst/Equal.mem_199 , \fifo_inst/Equal.mem_198 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_2_1_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_2_1_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_2_1_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_2_1_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_2_2_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_295 ),
+	.DI({Data[11:8]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_205 , \fifo_inst/Equal.mem_204 , \fifo_inst/Equal.mem_203 , \fifo_inst/Equal.mem_202 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_2_2_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_2_2_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_2_2_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_2_2_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_2_3_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_295 ),
+	.DI({Data[15:12]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_209 , \fifo_inst/Equal.mem_208 , \fifo_inst/Equal.mem_207 , \fifo_inst/Equal.mem_206 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_2_3_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_2_3_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_2_3_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_2_3_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_3_0_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_297 ),
+	.DI({Data[3:0]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_213 , \fifo_inst/Equal.mem_212 , \fifo_inst/Equal.mem_211 , \fifo_inst/Equal.mem_210 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_3_0_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_3_0_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_3_0_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_3_0_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_3_1_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_297 ),
+	.DI({Data[7:4]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_217 , \fifo_inst/Equal.mem_216 , \fifo_inst/Equal.mem_215 , \fifo_inst/Equal.mem_214 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_3_1_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_3_1_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_3_1_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_3_1_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_3_2_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_297 ),
+	.DI({Data[11:8]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_221 , \fifo_inst/Equal.mem_220 , \fifo_inst/Equal.mem_219 , \fifo_inst/Equal.mem_218 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_3_2_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_3_2_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_3_2_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_3_2_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_3_3_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_297 ),
+	.DI({Data[15:12]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_225 , \fifo_inst/Equal.mem_224 , \fifo_inst/Equal.mem_223 , \fifo_inst/Equal.mem_222 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_3_3_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_3_3_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_3_3_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_3_3_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_4_0_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_299 ),
+	.DI({Data[3:0]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_229 , \fifo_inst/Equal.mem_228 , \fifo_inst/Equal.mem_227 , \fifo_inst/Equal.mem_226 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_4_0_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_4_0_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_4_0_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_4_0_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_4_1_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_299 ),
+	.DI({Data[7:4]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_233 , \fifo_inst/Equal.mem_232 , \fifo_inst/Equal.mem_231 , \fifo_inst/Equal.mem_230 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_4_1_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_4_1_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_4_1_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_4_1_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_4_2_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_299 ),
+	.DI({Data[11:8]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_237 , \fifo_inst/Equal.mem_236 , \fifo_inst/Equal.mem_235 , \fifo_inst/Equal.mem_234 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_4_2_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_4_2_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_4_2_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_4_2_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_4_3_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_299 ),
+	.DI({Data[15:12]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_241 , \fifo_inst/Equal.mem_240 , \fifo_inst/Equal.mem_239 , \fifo_inst/Equal.mem_238 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_4_3_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_4_3_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_4_3_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_4_3_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_5_0_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_301 ),
+	.DI({Data[3:0]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_245 , \fifo_inst/Equal.mem_244 , \fifo_inst/Equal.mem_243 , \fifo_inst/Equal.mem_242 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_5_0_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_5_0_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_5_0_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_5_0_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_5_1_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_301 ),
+	.DI({Data[7:4]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_249 , \fifo_inst/Equal.mem_248 , \fifo_inst/Equal.mem_247 , \fifo_inst/Equal.mem_246 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_5_1_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_5_1_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_5_1_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_5_1_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_5_2_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_301 ),
+	.DI({Data[11:8]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_253 , \fifo_inst/Equal.mem_252 , \fifo_inst/Equal.mem_251 , \fifo_inst/Equal.mem_250 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_5_2_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_5_2_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_5_2_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_5_2_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_5_3_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_301 ),
+	.DI({Data[15:12]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_257 , \fifo_inst/Equal.mem_256 , \fifo_inst/Equal.mem_255 , \fifo_inst/Equal.mem_254 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_5_3_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_5_3_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_5_3_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_5_3_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_6_0_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_303 ),
+	.DI({Data[3:0]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_261 , \fifo_inst/Equal.mem_260 , \fifo_inst/Equal.mem_259 , \fifo_inst/Equal.mem_258 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_6_0_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_6_0_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_6_0_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_6_0_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_6_1_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_303 ),
+	.DI({Data[7:4]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_265 , \fifo_inst/Equal.mem_264 , \fifo_inst/Equal.mem_263 , \fifo_inst/Equal.mem_262 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_6_1_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_6_1_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_6_1_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_6_1_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_6_2_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_303 ),
+	.DI({Data[11:8]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_269 , \fifo_inst/Equal.mem_268 , \fifo_inst/Equal.mem_267 , \fifo_inst/Equal.mem_266 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_6_2_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_6_2_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_6_2_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_6_2_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_6_3_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_303 ),
+	.DI({Data[15:12]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_273 , \fifo_inst/Equal.mem_272 , \fifo_inst/Equal.mem_271 , \fifo_inst/Equal.mem_270 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_6_3_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_6_3_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_6_3_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_6_3_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_7_0_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_305 ),
+	.DI({Data[3:0]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_277 , \fifo_inst/Equal.mem_276 , \fifo_inst/Equal.mem_275 , \fifo_inst/Equal.mem_274 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_7_0_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_7_0_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_7_0_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_7_0_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_7_1_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_305 ),
+	.DI({Data[7:4]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_281 , \fifo_inst/Equal.mem_280 , \fifo_inst/Equal.mem_279 , \fifo_inst/Equal.mem_278 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_7_1_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_7_1_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_7_1_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_7_1_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_7_2_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_305 ),
+	.DI({Data[11:8]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_285 , \fifo_inst/Equal.mem_284 , \fifo_inst/Equal.mem_283 , \fifo_inst/Equal.mem_282 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_7_2_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_7_2_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_7_2_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_7_2_s .INIT_3=16'h0000;
+RAM16SDP4 \fifo_inst/Equal.mem_Equal.mem_7_3_s  (
+	.CLK(WrClk),
+	.WRE(\fifo_inst/Equal.mem_305 ),
+	.DI({Data[15:12]}),
+	.WAD({\fifo_inst/Equal.wbin [3:0]}),
+	.RAD({\fifo_inst/rbin_num_next [3:0]}),
+	.DO({\fifo_inst/Equal.mem_289 , \fifo_inst/Equal.mem_288 , \fifo_inst/Equal.mem_287 , \fifo_inst/Equal.mem_286 }));
+defparam \fifo_inst/Equal.mem_Equal.mem_7_3_s .INIT_0=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_7_3_s .INIT_1=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_7_3_s .INIT_2=16'h0000;
+defparam \fifo_inst/Equal.mem_Equal.mem_7_3_s .INIT_3=16'h0000;
 ALU \fifo_inst/rcnt_sub_0_s  (
 	.I0(\fifo_inst/Equal.wcount_r [0]),
 	.I1(\fifo_inst/rbin_num [0]),
@@ -2669,14 +2548,50 @@ ALU \fifo_inst/rcnt_sub_2_s  (
 );
 defparam \fifo_inst/rcnt_sub_2_s .ALU_MODE=1;
 ALU \fifo_inst/rcnt_sub_3_s  (
-	.I0(\fifo_inst/n116_3 ),
-	.I1(GND),
+	.I0(\fifo_inst/Equal.wcount_r [3]),
+	.I1(\fifo_inst/rbin_num [3]),
 	.I3(GND),
 	.CIN(\fifo_inst/rcnt_sub_2_3 ),
-	.COUT(\fifo_inst/rcnt_sub_3_0_COUT ),
+	.COUT(\fifo_inst/rcnt_sub_3_3 ),
 	.SUM(\fifo_inst/rcnt_sub [3])
 );
 defparam \fifo_inst/rcnt_sub_3_s .ALU_MODE=1;
+ALU \fifo_inst/rcnt_sub_4_s  (
+	.I0(\fifo_inst/Equal.wcount_r [4]),
+	.I1(\fifo_inst/rbin_num [4]),
+	.I3(GND),
+	.CIN(\fifo_inst/rcnt_sub_3_3 ),
+	.COUT(\fifo_inst/rcnt_sub_4_3 ),
+	.SUM(\fifo_inst/rcnt_sub [4])
+);
+defparam \fifo_inst/rcnt_sub_4_s .ALU_MODE=1;
+ALU \fifo_inst/rcnt_sub_5_s  (
+	.I0(\fifo_inst/Equal.wcount_r [5]),
+	.I1(\fifo_inst/rbin_num [5]),
+	.I3(GND),
+	.CIN(\fifo_inst/rcnt_sub_4_3 ),
+	.COUT(\fifo_inst/rcnt_sub_5_3 ),
+	.SUM(\fifo_inst/rcnt_sub [5])
+);
+defparam \fifo_inst/rcnt_sub_5_s .ALU_MODE=1;
+ALU \fifo_inst/rcnt_sub_6_s  (
+	.I0(\fifo_inst/Equal.wcount_r [6]),
+	.I1(\fifo_inst/rbin_num [6]),
+	.I3(GND),
+	.CIN(\fifo_inst/rcnt_sub_5_3 ),
+	.COUT(\fifo_inst/rcnt_sub_6_3 ),
+	.SUM(\fifo_inst/rcnt_sub [6])
+);
+defparam \fifo_inst/rcnt_sub_6_s .ALU_MODE=1;
+ALU \fifo_inst/rcnt_sub_7_s  (
+	.I0(\fifo_inst/n140_3 ),
+	.I1(GND),
+	.I3(GND),
+	.CIN(\fifo_inst/rcnt_sub_6_3 ),
+	.COUT(\fifo_inst/rcnt_sub_7_0_COUT ),
+	.SUM(\fifo_inst/rcnt_sub [7])
+);
+defparam \fifo_inst/rcnt_sub_7_s .ALU_MODE=1;
 ALU \fifo_inst/wcnt_sub_0_s  (
 	.I0(\fifo_inst/Equal.wbin [0]),
 	.I1(\fifo_inst/Equal.rcount_w [0]),
@@ -2705,337 +2620,409 @@ ALU \fifo_inst/wcnt_sub_2_s  (
 );
 defparam \fifo_inst/wcnt_sub_2_s .ALU_MODE=1;
 ALU \fifo_inst/wcnt_sub_3_s  (
-	.I0(\fifo_inst/n150_3 ),
-	.I1(GND),
+	.I0(\fifo_inst/Equal.wbin [3]),
+	.I1(\fifo_inst/Equal.rcount_w [3]),
 	.I3(GND),
 	.CIN(\fifo_inst/wcnt_sub_2_3 ),
-	.COUT(\fifo_inst/wcnt_sub_3_0_COUT ),
+	.COUT(\fifo_inst/wcnt_sub_3_3 ),
 	.SUM(\fifo_inst/wcnt_sub [3])
 );
 defparam \fifo_inst/wcnt_sub_3_s .ALU_MODE=1;
-ALU \fifo_inst/n107_s0  (
+ALU \fifo_inst/wcnt_sub_4_s  (
+	.I0(\fifo_inst/Equal.wbin [4]),
+	.I1(\fifo_inst/Equal.rcount_w [4]),
+	.I3(GND),
+	.CIN(\fifo_inst/wcnt_sub_3_3 ),
+	.COUT(\fifo_inst/wcnt_sub_4_3 ),
+	.SUM(\fifo_inst/wcnt_sub [4])
+);
+defparam \fifo_inst/wcnt_sub_4_s .ALU_MODE=1;
+ALU \fifo_inst/wcnt_sub_5_s  (
+	.I0(\fifo_inst/Equal.wbin [5]),
+	.I1(\fifo_inst/Equal.rcount_w [5]),
+	.I3(GND),
+	.CIN(\fifo_inst/wcnt_sub_4_3 ),
+	.COUT(\fifo_inst/wcnt_sub_5_3 ),
+	.SUM(\fifo_inst/wcnt_sub [5])
+);
+defparam \fifo_inst/wcnt_sub_5_s .ALU_MODE=1;
+ALU \fifo_inst/wcnt_sub_6_s  (
+	.I0(\fifo_inst/Equal.wbin [6]),
+	.I1(\fifo_inst/Equal.rcount_w [6]),
+	.I3(GND),
+	.CIN(\fifo_inst/wcnt_sub_5_3 ),
+	.COUT(\fifo_inst/wcnt_sub_6_3 ),
+	.SUM(\fifo_inst/wcnt_sub [6])
+);
+defparam \fifo_inst/wcnt_sub_6_s .ALU_MODE=1;
+ALU \fifo_inst/wcnt_sub_7_s  (
+	.I0(\fifo_inst/n202_3 ),
+	.I1(GND),
+	.I3(GND),
+	.CIN(\fifo_inst/wcnt_sub_6_3 ),
+	.COUT(\fifo_inst/wcnt_sub_7_0_COUT ),
+	.SUM(\fifo_inst/wcnt_sub [7])
+);
+defparam \fifo_inst/wcnt_sub_7_s .ALU_MODE=1;
+ALU \fifo_inst/n123_s0  (
 	.I0(\fifo_inst/Equal.rgraynext [0]),
 	.I1(\fifo_inst/Equal.rq2_wptr [0]),
 	.I3(GND),
 	.CIN(GND),
-	.COUT(\fifo_inst/n107_3 ),
-	.SUM(\fifo_inst/n107_1_SUM )
+	.COUT(\fifo_inst/n123_3 ),
+	.SUM(\fifo_inst/n123_1_SUM )
 );
-defparam \fifo_inst/n107_s0 .ALU_MODE=3;
-ALU \fifo_inst/n108_s0  (
+defparam \fifo_inst/n123_s0 .ALU_MODE=3;
+ALU \fifo_inst/n124_s0  (
 	.I0(\fifo_inst/Equal.rgraynext [1]),
 	.I1(\fifo_inst/Equal.rq2_wptr [1]),
 	.I3(GND),
-	.CIN(\fifo_inst/n107_3 ),
-	.COUT(\fifo_inst/n108_3 ),
-	.SUM(\fifo_inst/n108_1_SUM )
+	.CIN(\fifo_inst/n123_3 ),
+	.COUT(\fifo_inst/n124_3 ),
+	.SUM(\fifo_inst/n124_1_SUM )
 );
-defparam \fifo_inst/n108_s0 .ALU_MODE=3;
-ALU \fifo_inst/n109_s0  (
+defparam \fifo_inst/n124_s0 .ALU_MODE=3;
+ALU \fifo_inst/n125_s0  (
 	.I0(\fifo_inst/Equal.rgraynext [2]),
 	.I1(\fifo_inst/Equal.rq2_wptr [2]),
 	.I3(GND),
-	.CIN(\fifo_inst/n108_3 ),
-	.COUT(\fifo_inst/n109_3 ),
-	.SUM(\fifo_inst/n109_1_SUM )
+	.CIN(\fifo_inst/n124_3 ),
+	.COUT(\fifo_inst/n125_3 ),
+	.SUM(\fifo_inst/n125_1_SUM )
 );
-defparam \fifo_inst/n109_s0 .ALU_MODE=3;
-ALU \fifo_inst/n110_s0  (
-	.I0(\fifo_inst/rbin_num_next [3]),
+defparam \fifo_inst/n125_s0 .ALU_MODE=3;
+ALU \fifo_inst/n126_s0  (
+	.I0(\fifo_inst/Equal.rgraynext [3]),
 	.I1(\fifo_inst/Equal.rq2_wptr [3]),
 	.I3(GND),
-	.CIN(\fifo_inst/n109_3 ),
-	.COUT(\fifo_inst/n110_3 ),
-	.SUM(\fifo_inst/n110_1_SUM )
+	.CIN(\fifo_inst/n125_3 ),
+	.COUT(\fifo_inst/n126_3 ),
+	.SUM(\fifo_inst/n126_1_SUM )
 );
-defparam \fifo_inst/n110_s0 .ALU_MODE=3;
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_0_G[0]_s1  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_3_G[2]_18 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_3_G[2]_20 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_3_G[2]_14 )
+defparam \fifo_inst/n126_s0 .ALU_MODE=3;
+ALU \fifo_inst/n127_s0  (
+	.I0(\fifo_inst/Equal.rgraynext [4]),
+	.I1(\fifo_inst/Equal.rq2_wptr [4]),
+	.I3(GND),
+	.CIN(\fifo_inst/n126_3 ),
+	.COUT(\fifo_inst/n127_3 ),
+	.SUM(\fifo_inst/n127_1_SUM )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_0_G[0]_s2  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_3_G[2]_22 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_3_G[2]_24 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_3_G[2]_16 )
+defparam \fifo_inst/n127_s0 .ALU_MODE=3;
+ALU \fifo_inst/n128_s0  (
+	.I0(\fifo_inst/Equal.rgraynext [5]),
+	.I1(\fifo_inst/Equal.rq2_wptr [5]),
+	.I3(GND),
+	.CIN(\fifo_inst/n127_3 ),
+	.COUT(\fifo_inst/n128_3 ),
+	.SUM(\fifo_inst/n128_1_SUM )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_7_G[0]_s1  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_10_G[2]_18 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_10_G[2]_20 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_10_G[2]_14 )
+defparam \fifo_inst/n128_s0 .ALU_MODE=3;
+ALU \fifo_inst/n129_s0  (
+	.I0(\fifo_inst/Equal.rgraynext [6]),
+	.I1(\fifo_inst/Equal.rq2_wptr [6]),
+	.I3(GND),
+	.CIN(\fifo_inst/n128_3 ),
+	.COUT(\fifo_inst/n129_3 ),
+	.SUM(\fifo_inst/n129_1_SUM )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_7_G[0]_s2  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_10_G[2]_22 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_10_G[2]_24 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_10_G[2]_16 )
+defparam \fifo_inst/n129_s0 .ALU_MODE=3;
+ALU \fifo_inst/n130_s0  (
+	.I0(\fifo_inst/rbin_num_next [7]),
+	.I1(\fifo_inst/Equal.rq2_wptr [7]),
+	.I3(GND),
+	.CIN(\fifo_inst/n129_3 ),
+	.COUT(\fifo_inst/n130_3 ),
+	.SUM(\fifo_inst/n130_1_SUM )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_14_G[0]_s1  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_17_G[2]_18 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_17_G[2]_20 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_17_G[2]_14 )
+defparam \fifo_inst/n130_s0 .ALU_MODE=3;
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_0_G[0]_s1  (
+	.I0(\fifo_inst/Equal.mem_DOL_3_G[2]_9 ),
+	.I1(\fifo_inst/Equal.mem_DOL_3_G[2]_10 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_3_G[2]_14 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_14_G[0]_s2  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_17_G[2]_22 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_17_G[2]_24 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_17_G[2]_16 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_0_G[0]_s2  (
+	.I0(\fifo_inst/Equal.mem_DOL_3_G[2]_11 ),
+	.I1(\fifo_inst/Equal.mem_DOL_3_G[2]_12 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_3_G[2]_16 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_21_G[0]_s1  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_24_G[2]_18 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_24_G[2]_20 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_24_G[2]_14 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_7_G[0]_s1  (
+	.I0(\fifo_inst/Equal.mem_DOL_10_G[2]_9 ),
+	.I1(\fifo_inst/Equal.mem_DOL_10_G[2]_10 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_10_G[2]_14 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_21_G[0]_s2  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_24_G[2]_22 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_24_G[2]_24 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_24_G[2]_16 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_7_G[0]_s2  (
+	.I0(\fifo_inst/Equal.mem_DOL_10_G[2]_11 ),
+	.I1(\fifo_inst/Equal.mem_DOL_10_G[2]_12 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_10_G[2]_16 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_28_G[0]_s1  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_31_G[2]_18 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_31_G[2]_20 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_31_G[2]_14 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_14_G[0]_s1  (
+	.I0(\fifo_inst/Equal.mem_DOL_17_G[2]_9 ),
+	.I1(\fifo_inst/Equal.mem_DOL_17_G[2]_10 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_17_G[2]_14 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_28_G[0]_s2  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_31_G[2]_22 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_31_G[2]_24 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_31_G[2]_16 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_14_G[0]_s2  (
+	.I0(\fifo_inst/Equal.mem_DOL_17_G[2]_11 ),
+	.I1(\fifo_inst/Equal.mem_DOL_17_G[2]_12 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_17_G[2]_16 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_35_G[0]_s1  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_38_G[2]_18 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_38_G[2]_20 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_38_G[2]_14 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_21_G[0]_s1  (
+	.I0(\fifo_inst/Equal.mem_DOL_24_G[2]_9 ),
+	.I1(\fifo_inst/Equal.mem_DOL_24_G[2]_10 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_24_G[2]_14 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_35_G[0]_s2  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_38_G[2]_22 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_38_G[2]_24 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_38_G[2]_16 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_21_G[0]_s2  (
+	.I0(\fifo_inst/Equal.mem_DOL_24_G[2]_11 ),
+	.I1(\fifo_inst/Equal.mem_DOL_24_G[2]_12 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_24_G[2]_16 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_42_G[0]_s1  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_45_G[2]_18 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_45_G[2]_20 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_45_G[2]_14 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_28_G[0]_s1  (
+	.I0(\fifo_inst/Equal.mem_DOL_31_G[2]_9 ),
+	.I1(\fifo_inst/Equal.mem_DOL_31_G[2]_10 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_31_G[2]_14 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_42_G[0]_s2  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_45_G[2]_22 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_45_G[2]_24 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_45_G[2]_16 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_28_G[0]_s2  (
+	.I0(\fifo_inst/Equal.mem_DOL_31_G[2]_11 ),
+	.I1(\fifo_inst/Equal.mem_DOL_31_G[2]_12 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_31_G[2]_16 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_49_G[0]_s1  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_52_G[2]_18 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_52_G[2]_20 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_52_G[2]_14 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_35_G[0]_s1  (
+	.I0(\fifo_inst/Equal.mem_DOL_38_G[2]_9 ),
+	.I1(\fifo_inst/Equal.mem_DOL_38_G[2]_10 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_38_G[2]_14 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_49_G[0]_s2  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_52_G[2]_22 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_52_G[2]_24 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_52_G[2]_16 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_35_G[0]_s2  (
+	.I0(\fifo_inst/Equal.mem_DOL_38_G[2]_11 ),
+	.I1(\fifo_inst/Equal.mem_DOL_38_G[2]_12 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_38_G[2]_16 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_56_G[0]_s1  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_59_G[2]_18 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_59_G[2]_20 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_59_G[2]_14 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_42_G[0]_s1  (
+	.I0(\fifo_inst/Equal.mem_DOL_45_G[2]_9 ),
+	.I1(\fifo_inst/Equal.mem_DOL_45_G[2]_10 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_45_G[2]_14 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_56_G[0]_s2  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_59_G[2]_22 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_59_G[2]_24 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_59_G[2]_16 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_42_G[0]_s2  (
+	.I0(\fifo_inst/Equal.mem_DOL_45_G[2]_11 ),
+	.I1(\fifo_inst/Equal.mem_DOL_45_G[2]_12 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_45_G[2]_16 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_63_G[0]_s1  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_66_G[2]_18 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_66_G[2]_20 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_66_G[2]_14 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_49_G[0]_s1  (
+	.I0(\fifo_inst/Equal.mem_DOL_52_G[2]_9 ),
+	.I1(\fifo_inst/Equal.mem_DOL_52_G[2]_10 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_52_G[2]_14 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_63_G[0]_s2  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_66_G[2]_22 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_66_G[2]_24 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_66_G[2]_16 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_49_G[0]_s2  (
+	.I0(\fifo_inst/Equal.mem_DOL_52_G[2]_11 ),
+	.I1(\fifo_inst/Equal.mem_DOL_52_G[2]_12 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_52_G[2]_16 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_70_G[0]_s1  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_73_G[2]_18 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_73_G[2]_20 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_73_G[2]_14 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_56_G[0]_s1  (
+	.I0(\fifo_inst/Equal.mem_DOL_59_G[2]_9 ),
+	.I1(\fifo_inst/Equal.mem_DOL_59_G[2]_10 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_59_G[2]_14 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_70_G[0]_s2  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_73_G[2]_22 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_73_G[2]_24 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_73_G[2]_16 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_56_G[0]_s2  (
+	.I0(\fifo_inst/Equal.mem_DOL_59_G[2]_11 ),
+	.I1(\fifo_inst/Equal.mem_DOL_59_G[2]_12 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_59_G[2]_16 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_77_G[0]_s1  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_80_G[2]_18 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_80_G[2]_20 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_80_G[2]_14 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_63_G[0]_s1  (
+	.I0(\fifo_inst/Equal.mem_DOL_66_G[2]_9 ),
+	.I1(\fifo_inst/Equal.mem_DOL_66_G[2]_10 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_66_G[2]_14 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_77_G[0]_s2  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_80_G[2]_22 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_80_G[2]_24 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_80_G[2]_16 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_63_G[0]_s2  (
+	.I0(\fifo_inst/Equal.mem_DOL_66_G[2]_11 ),
+	.I1(\fifo_inst/Equal.mem_DOL_66_G[2]_12 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_66_G[2]_16 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_84_G[0]_s1  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_87_G[2]_18 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_87_G[2]_20 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_87_G[2]_14 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_70_G[0]_s1  (
+	.I0(\fifo_inst/Equal.mem_DOL_73_G[2]_9 ),
+	.I1(\fifo_inst/Equal.mem_DOL_73_G[2]_10 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_73_G[2]_14 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_84_G[0]_s2  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_87_G[2]_22 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_87_G[2]_24 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_87_G[2]_16 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_70_G[0]_s2  (
+	.I0(\fifo_inst/Equal.mem_DOL_73_G[2]_11 ),
+	.I1(\fifo_inst/Equal.mem_DOL_73_G[2]_12 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_73_G[2]_16 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_91_G[0]_s1  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_94_G[2]_18 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_94_G[2]_20 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_94_G[2]_14 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_77_G[0]_s1  (
+	.I0(\fifo_inst/Equal.mem_DOL_80_G[2]_9 ),
+	.I1(\fifo_inst/Equal.mem_DOL_80_G[2]_10 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_80_G[2]_14 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_91_G[0]_s2  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_94_G[2]_22 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_94_G[2]_24 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_94_G[2]_16 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_77_G[0]_s2  (
+	.I0(\fifo_inst/Equal.mem_DOL_80_G[2]_11 ),
+	.I1(\fifo_inst/Equal.mem_DOL_80_G[2]_12 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_80_G[2]_16 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_98_G[0]_s1  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_101_G[2]_18 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_101_G[2]_20 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_101_G[2]_14 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_84_G[0]_s1  (
+	.I0(\fifo_inst/Equal.mem_DOL_87_G[2]_9 ),
+	.I1(\fifo_inst/Equal.mem_DOL_87_G[2]_10 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_87_G[2]_14 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_98_G[0]_s2  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_101_G[2]_22 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_101_G[2]_24 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_101_G[2]_16 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_84_G[0]_s2  (
+	.I0(\fifo_inst/Equal.mem_DOL_87_G[2]_11 ),
+	.I1(\fifo_inst/Equal.mem_DOL_87_G[2]_12 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_87_G[2]_16 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_105_G[0]_s1  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_108_G[2]_18 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_108_G[2]_20 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_108_G[2]_14 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_91_G[0]_s1  (
+	.I0(\fifo_inst/Equal.mem_DOL_94_G[2]_9 ),
+	.I1(\fifo_inst/Equal.mem_DOL_94_G[2]_10 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_94_G[2]_14 )
 );
-MUX2_LUT5 \fifo_inst/Equal.mem_RAMOUT_105_G[0]_s2  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_108_G[2]_22 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_108_G[2]_24 ),
-	.S0(\fifo_inst/rbin_num_next [1]),
-	.O(\fifo_inst/Equal.mem_RAMOUT_108_G[2]_16 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_91_G[0]_s2  (
+	.I0(\fifo_inst/Equal.mem_DOL_94_G[2]_11 ),
+	.I1(\fifo_inst/Equal.mem_DOL_94_G[2]_12 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_94_G[2]_16 )
 );
-MUX2_LUT6 \fifo_inst/Equal.mem_RAMOUT_0_G[0]_s0  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_3_G[2]_14 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_3_G[2]_16 ),
-	.S0(\fifo_inst/rbin_num_next_0_10 ),
-	.O(\fifo_inst/Equal.mem_RAMOUT_0_G[0]_4 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_98_G[0]_s1  (
+	.I0(\fifo_inst/Equal.mem_DOL_101_G[2]_9 ),
+	.I1(\fifo_inst/Equal.mem_DOL_101_G[2]_10 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_101_G[2]_14 )
 );
-MUX2_LUT6 \fifo_inst/Equal.mem_RAMOUT_7_G[0]_s0  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_10_G[2]_14 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_10_G[2]_16 ),
-	.S0(\fifo_inst/rbin_num_next_0_10 ),
-	.O(\fifo_inst/Equal.mem_RAMOUT_7_G[0]_4 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_98_G[0]_s2  (
+	.I0(\fifo_inst/Equal.mem_DOL_101_G[2]_11 ),
+	.I1(\fifo_inst/Equal.mem_DOL_101_G[2]_12 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_101_G[2]_16 )
 );
-MUX2_LUT6 \fifo_inst/Equal.mem_RAMOUT_14_G[0]_s0  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_17_G[2]_14 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_17_G[2]_16 ),
-	.S0(\fifo_inst/rbin_num_next_0_10 ),
-	.O(\fifo_inst/Equal.mem_RAMOUT_14_G[0]_4 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_105_G[0]_s1  (
+	.I0(\fifo_inst/Equal.mem_DOL_108_G[2]_9 ),
+	.I1(\fifo_inst/Equal.mem_DOL_108_G[2]_10 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_108_G[2]_14 )
 );
-MUX2_LUT6 \fifo_inst/Equal.mem_RAMOUT_21_G[0]_s0  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_24_G[2]_14 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_24_G[2]_16 ),
-	.S0(\fifo_inst/rbin_num_next_0_10 ),
-	.O(\fifo_inst/Equal.mem_RAMOUT_21_G[0]_4 )
+MUX2_LUT5 \fifo_inst/Equal.mem_DOL_105_G[0]_s2  (
+	.I0(\fifo_inst/Equal.mem_DOL_108_G[2]_11 ),
+	.I1(\fifo_inst/Equal.mem_DOL_108_G[2]_12 ),
+	.S0(\fifo_inst/rbin_num_next [5]),
+	.O(\fifo_inst/Equal.mem_DOL_108_G[2]_16 )
 );
-MUX2_LUT6 \fifo_inst/Equal.mem_RAMOUT_28_G[0]_s0  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_31_G[2]_14 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_31_G[2]_16 ),
-	.S0(\fifo_inst/rbin_num_next_0_10 ),
-	.O(\fifo_inst/Equal.mem_RAMOUT_28_G[0]_4 )
+MUX2_LUT6 \fifo_inst/Equal.mem_DOL_0_G[0]_s0  (
+	.I0(\fifo_inst/Equal.mem_DOL_3_G[2]_14 ),
+	.I1(\fifo_inst/Equal.mem_DOL_3_G[2]_16 ),
+	.S0(\fifo_inst/rbin_num_next [4]),
+	.O(\fifo_inst/Equal.mem_DOL_0_G[0]_4 )
 );
-MUX2_LUT6 \fifo_inst/Equal.mem_RAMOUT_35_G[0]_s0  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_38_G[2]_14 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_38_G[2]_16 ),
-	.S0(\fifo_inst/rbin_num_next_0_10 ),
-	.O(\fifo_inst/Equal.mem_RAMOUT_35_G[0]_4 )
+MUX2_LUT6 \fifo_inst/Equal.mem_DOL_7_G[0]_s0  (
+	.I0(\fifo_inst/Equal.mem_DOL_10_G[2]_14 ),
+	.I1(\fifo_inst/Equal.mem_DOL_10_G[2]_16 ),
+	.S0(\fifo_inst/rbin_num_next [4]),
+	.O(\fifo_inst/Equal.mem_DOL_7_G[0]_4 )
 );
-MUX2_LUT6 \fifo_inst/Equal.mem_RAMOUT_42_G[0]_s0  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_45_G[2]_14 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_45_G[2]_16 ),
-	.S0(\fifo_inst/rbin_num_next_0_10 ),
-	.O(\fifo_inst/Equal.mem_RAMOUT_42_G[0]_4 )
+MUX2_LUT6 \fifo_inst/Equal.mem_DOL_14_G[0]_s0  (
+	.I0(\fifo_inst/Equal.mem_DOL_17_G[2]_14 ),
+	.I1(\fifo_inst/Equal.mem_DOL_17_G[2]_16 ),
+	.S0(\fifo_inst/rbin_num_next [4]),
+	.O(\fifo_inst/Equal.mem_DOL_14_G[0]_4 )
 );
-MUX2_LUT6 \fifo_inst/Equal.mem_RAMOUT_49_G[0]_s0  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_52_G[2]_14 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_52_G[2]_16 ),
-	.S0(\fifo_inst/rbin_num_next_0_10 ),
-	.O(\fifo_inst/Equal.mem_RAMOUT_49_G[0]_4 )
+MUX2_LUT6 \fifo_inst/Equal.mem_DOL_21_G[0]_s0  (
+	.I0(\fifo_inst/Equal.mem_DOL_24_G[2]_14 ),
+	.I1(\fifo_inst/Equal.mem_DOL_24_G[2]_16 ),
+	.S0(\fifo_inst/rbin_num_next [4]),
+	.O(\fifo_inst/Equal.mem_DOL_21_G[0]_4 )
 );
-MUX2_LUT6 \fifo_inst/Equal.mem_RAMOUT_56_G[0]_s0  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_59_G[2]_14 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_59_G[2]_16 ),
-	.S0(\fifo_inst/rbin_num_next_0_10 ),
-	.O(\fifo_inst/Equal.mem_RAMOUT_56_G[0]_4 )
+MUX2_LUT6 \fifo_inst/Equal.mem_DOL_28_G[0]_s0  (
+	.I0(\fifo_inst/Equal.mem_DOL_31_G[2]_14 ),
+	.I1(\fifo_inst/Equal.mem_DOL_31_G[2]_16 ),
+	.S0(\fifo_inst/rbin_num_next [4]),
+	.O(\fifo_inst/Equal.mem_DOL_28_G[0]_4 )
 );
-MUX2_LUT6 \fifo_inst/Equal.mem_RAMOUT_63_G[0]_s0  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_66_G[2]_14 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_66_G[2]_16 ),
-	.S0(\fifo_inst/rbin_num_next_0_10 ),
-	.O(\fifo_inst/Equal.mem_RAMOUT_63_G[0]_4 )
+MUX2_LUT6 \fifo_inst/Equal.mem_DOL_35_G[0]_s0  (
+	.I0(\fifo_inst/Equal.mem_DOL_38_G[2]_14 ),
+	.I1(\fifo_inst/Equal.mem_DOL_38_G[2]_16 ),
+	.S0(\fifo_inst/rbin_num_next [4]),
+	.O(\fifo_inst/Equal.mem_DOL_35_G[0]_4 )
 );
-MUX2_LUT6 \fifo_inst/Equal.mem_RAMOUT_70_G[0]_s0  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_73_G[2]_14 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_73_G[2]_16 ),
-	.S0(\fifo_inst/rbin_num_next_0_10 ),
-	.O(\fifo_inst/Equal.mem_RAMOUT_70_G[0]_4 )
+MUX2_LUT6 \fifo_inst/Equal.mem_DOL_42_G[0]_s0  (
+	.I0(\fifo_inst/Equal.mem_DOL_45_G[2]_14 ),
+	.I1(\fifo_inst/Equal.mem_DOL_45_G[2]_16 ),
+	.S0(\fifo_inst/rbin_num_next [4]),
+	.O(\fifo_inst/Equal.mem_DOL_42_G[0]_4 )
 );
-MUX2_LUT6 \fifo_inst/Equal.mem_RAMOUT_77_G[0]_s0  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_80_G[2]_14 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_80_G[2]_16 ),
-	.S0(\fifo_inst/rbin_num_next_0_10 ),
-	.O(\fifo_inst/Equal.mem_RAMOUT_77_G[0]_4 )
+MUX2_LUT6 \fifo_inst/Equal.mem_DOL_49_G[0]_s0  (
+	.I0(\fifo_inst/Equal.mem_DOL_52_G[2]_14 ),
+	.I1(\fifo_inst/Equal.mem_DOL_52_G[2]_16 ),
+	.S0(\fifo_inst/rbin_num_next [4]),
+	.O(\fifo_inst/Equal.mem_DOL_49_G[0]_4 )
 );
-MUX2_LUT6 \fifo_inst/Equal.mem_RAMOUT_84_G[0]_s0  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_87_G[2]_14 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_87_G[2]_16 ),
-	.S0(\fifo_inst/rbin_num_next_0_10 ),
-	.O(\fifo_inst/Equal.mem_RAMOUT_84_G[0]_4 )
+MUX2_LUT6 \fifo_inst/Equal.mem_DOL_56_G[0]_s0  (
+	.I0(\fifo_inst/Equal.mem_DOL_59_G[2]_14 ),
+	.I1(\fifo_inst/Equal.mem_DOL_59_G[2]_16 ),
+	.S0(\fifo_inst/rbin_num_next [4]),
+	.O(\fifo_inst/Equal.mem_DOL_56_G[0]_4 )
 );
-MUX2_LUT6 \fifo_inst/Equal.mem_RAMOUT_91_G[0]_s0  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_94_G[2]_14 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_94_G[2]_16 ),
-	.S0(\fifo_inst/rbin_num_next_0_10 ),
-	.O(\fifo_inst/Equal.mem_RAMOUT_91_G[0]_4 )
+MUX2_LUT6 \fifo_inst/Equal.mem_DOL_63_G[0]_s0  (
+	.I0(\fifo_inst/Equal.mem_DOL_66_G[2]_14 ),
+	.I1(\fifo_inst/Equal.mem_DOL_66_G[2]_16 ),
+	.S0(\fifo_inst/rbin_num_next [4]),
+	.O(\fifo_inst/Equal.mem_DOL_63_G[0]_4 )
 );
-MUX2_LUT6 \fifo_inst/Equal.mem_RAMOUT_98_G[0]_s0  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_101_G[2]_14 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_101_G[2]_16 ),
-	.S0(\fifo_inst/rbin_num_next_0_10 ),
-	.O(\fifo_inst/Equal.mem_RAMOUT_98_G[0]_4 )
+MUX2_LUT6 \fifo_inst/Equal.mem_DOL_70_G[0]_s0  (
+	.I0(\fifo_inst/Equal.mem_DOL_73_G[2]_14 ),
+	.I1(\fifo_inst/Equal.mem_DOL_73_G[2]_16 ),
+	.S0(\fifo_inst/rbin_num_next [4]),
+	.O(\fifo_inst/Equal.mem_DOL_70_G[0]_4 )
 );
-MUX2_LUT6 \fifo_inst/Equal.mem_RAMOUT_105_G[0]_s0  (
-	.I0(\fifo_inst/Equal.mem_RAMOUT_108_G[2]_14 ),
-	.I1(\fifo_inst/Equal.mem_RAMOUT_108_G[2]_16 ),
-	.S0(\fifo_inst/rbin_num_next_0_10 ),
-	.O(\fifo_inst/Equal.mem_RAMOUT_105_G[0]_4 )
+MUX2_LUT6 \fifo_inst/Equal.mem_DOL_77_G[0]_s0  (
+	.I0(\fifo_inst/Equal.mem_DOL_80_G[2]_14 ),
+	.I1(\fifo_inst/Equal.mem_DOL_80_G[2]_16 ),
+	.S0(\fifo_inst/rbin_num_next [4]),
+	.O(\fifo_inst/Equal.mem_DOL_77_G[0]_4 )
+);
+MUX2_LUT6 \fifo_inst/Equal.mem_DOL_84_G[0]_s0  (
+	.I0(\fifo_inst/Equal.mem_DOL_87_G[2]_14 ),
+	.I1(\fifo_inst/Equal.mem_DOL_87_G[2]_16 ),
+	.S0(\fifo_inst/rbin_num_next [4]),
+	.O(\fifo_inst/Equal.mem_DOL_84_G[0]_4 )
+);
+MUX2_LUT6 \fifo_inst/Equal.mem_DOL_91_G[0]_s0  (
+	.I0(\fifo_inst/Equal.mem_DOL_94_G[2]_14 ),
+	.I1(\fifo_inst/Equal.mem_DOL_94_G[2]_16 ),
+	.S0(\fifo_inst/rbin_num_next [4]),
+	.O(\fifo_inst/Equal.mem_DOL_91_G[0]_4 )
+);
+MUX2_LUT6 \fifo_inst/Equal.mem_DOL_98_G[0]_s0  (
+	.I0(\fifo_inst/Equal.mem_DOL_101_G[2]_14 ),
+	.I1(\fifo_inst/Equal.mem_DOL_101_G[2]_16 ),
+	.S0(\fifo_inst/rbin_num_next [4]),
+	.O(\fifo_inst/Equal.mem_DOL_98_G[0]_4 )
+);
+MUX2_LUT6 \fifo_inst/Equal.mem_DOL_105_G[0]_s0  (
+	.I0(\fifo_inst/Equal.mem_DOL_108_G[2]_14 ),
+	.I1(\fifo_inst/Equal.mem_DOL_108_G[2]_16 ),
+	.S0(\fifo_inst/rbin_num_next [4]),
+	.O(\fifo_inst/Equal.mem_DOL_105_G[0]_4 )
 );
 INV \fifo_inst/n4_s2  (
 	.I(RdClk),
@@ -3046,7 +3033,7 @@ INV \fifo_inst/n9_s2  (
 	.O(\fifo_inst/n9_6 )
 );
 LUT1 \fifo_inst/rempty_val_s1  (
-	.I0(\fifo_inst/n110_3 ),
+	.I0(\fifo_inst/n130_3 ),
 	.F(\fifo_inst/rempty_val_5 )
 );
 defparam \fifo_inst/rempty_val_s1 .INIT=2'h1;

@@ -22,32 +22,29 @@ module ethernet_io
 
 );
 
-logic length_buffer_RdEn;
-logic no_frames;
-logic [15:0] frame_length;
-
-
 
 
 ethernet_packet_if ethernet_packet_0();
-
-adc_data_frame_creator adc_data_frame_creator (
+adc_data_frame_creator u_adc_data_frame_creator (
 	.rstn(rstn),			// input
 	.clk_50m(clk_50m),		// input
 
 	.adc_dclk(adc_dclk),	// input
 	.adc_d(adc_d),			// input
 
-	// .frame_data(tx_mac_data),				// output [7:0]
-	// .frame_RdClk(tx_mac_clk),				// input
-	// .frame_RdEn(tx_mac_ready),				// input
+	.ethernet_packet(ethernet_packet_0)	// producer
+);
 
-	// .frame_length(frame_length),			// output [15:0]
-	// .frame_length_RdClk(tx_mac_clk),		// input
-	// .frame_length_RdEn(length_buffer_RdEn),	// input
-	// .no_frames(no_frames)					// output
+arp_if arp();
+ethernet_packet_if ethernet_packet_1();
+arp_response_frame_creator u_arp_response_frame_creator(
+	.rstn(rstn),	// input
+	.clk(clk_50m),	// input
 
-	.ethernet_packet(ethernet_packet_0)
+	.arp(arp),			// consumer
+
+	.ethernet_packet(ethernet_packet_1) // producer
+
 );
 
 
@@ -68,17 +65,8 @@ ethernet_io_FSM u_ethernet_io_FSM (
 	.tx_mac_valid(tx_mac_valid),	// output
 	.tx_mac_last(tx_mac_last),		// output
 
-
-
-	// .length_buffer_RdEn    (length_buffer_RdEn),	// output
-	// .packets_none          (no_frames),				// input
-	// .packet_length         (frame_length),			// input [15:0]
-	// .tx_mac_ready          (tx_mac_ready),			// input
-	// .tx_mac_clk            (tx_mac_clk),			// input
-
-	.ethernet_packet_0(ethernet_packet_0)
-
-
+	.ethernet_packet_0(ethernet_packet_0),	// consumer
+	.ethernet_packet_1(ethernet_packet_1)	// consumer
 );
 
 
@@ -87,13 +75,15 @@ logic [7:0] rx_mac_data;
 logic rx_mac_valid, rx_mac_last, rx_mac_error;
 
 ethernet_rx u_ethernet_rx (
-	.clk_50m(clk_50m),
 	.rstn(rstn),
+	.clk(clk_50m),
 	.rx_mac_clk(rx_mac_clk),
 	.rx_mac_data(rx_mac_data),
 	.rx_mac_valid(rx_mac_valid),
 	.rx_mac_last(rx_mac_last),
-	.rx_mac_error(rx_mac_error)
+	.rx_mac_error(rx_mac_error),
+	
+	.arp(arp)
 );
 
 
@@ -112,7 +102,8 @@ logic gtx_clk;
         .clkin      (gtx_clk) //input clkin
     );
 //--------Copy end-------------------
-
+logic [26:0] rx_statistics_vector;
+logic rx_statistics_valid;
 // Note: RGMII input delay is set to 0ns
 //--------Copy here to design--------
 	Triple_Speed_Ethernet_MAC_Top your_instance_name(
@@ -137,8 +128,8 @@ logic gtx_clk;
 		.rx_mac_data            (rx_mac_data), //output [7:0] rx_mac_data
 		.rx_mac_last            (rx_mac_last), //output rx_mac_last
 		.rx_mac_error           (rx_mac_error), //output rx_mac_error
-		.rx_statistics_valid    (), //output rx_statistics_valid
-		.rx_statistics_vector   (), //output [26:0] rx_statistics_vector
+		.rx_statistics_valid    (rx_statistics_valid), //output rx_statistics_valid
+		.rx_statistics_vector   (rx_statistics_vector), //output [26:0] rx_statistics_vector
 
 		.tx_mac_clk             (tx_mac_clk), //output tx_mac_clk
 		.tx_mac_valid           (tx_mac_valid), //input tx_mac_valid

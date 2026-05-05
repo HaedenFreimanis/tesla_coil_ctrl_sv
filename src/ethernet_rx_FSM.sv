@@ -73,7 +73,7 @@ always_ff @(posedge rx_mac_clk or negedge rstn_rx_mac_clk_domain) begin
             end 
             RECEIVE_FRAME: begin
                 if (rx_mac_valid) begin
-                    rx_byte_counter <= rx_byte_counter + 1;
+                    rx_byte_counter <= rx_byte_counter + 13'd1;
                 end
             end
             ABORT_FRAME: begin

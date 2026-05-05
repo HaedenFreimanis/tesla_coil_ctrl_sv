@@ -13,7 +13,8 @@ module ethernet_io_FSM
 	// Could still keep it an array and manually write out array[0], array[1], ... but I do this so I remember I need to modify this when changing amount of consumer.
 	// To add more consumers, modify the first always_comb block, and the MUX_PACKET case in always_ff block
 	// 0 is highest priority
-	ethernet_packet_if.consumer ethernet_packet_0
+	ethernet_packet_if.consumer ethernet_packet_0,
+	ethernet_packet_if.consumer ethernet_packet_1
 );
 
 logic rstn_tx_mac_clk_domain;
@@ -30,31 +31,40 @@ logic length_buffer_RdEn;
 logic [15:0] packet_length;
 
 always_comb begin
-	frame_length_Empty = '0;
-
-	if (ethernet_packet_0.frame_length_Empty) begin
-		frame_length_Empty = '1;
+	frame_length_Empty = '1;
+	if (!ethernet_packet_0.frame_length_Empty) begin
+		frame_length_Empty = '0;
+	end
+	if (!ethernet_packet_1.frame_length_Empty) begin
+		frame_length_Empty = '0;
 	end
 
 
 	ethernet_packet_0.frame_RdClk 			= tx_mac_clk;
 	ethernet_packet_0.frame_length_RdClk 	= tx_mac_clk;
+	ethernet_packet_1.frame_RdClk 			= tx_mac_clk;
+	ethernet_packet_1.frame_length_RdClk 	= tx_mac_clk;
 
-
-	case(selected_packet)
-		16'd0: begin
-			tx_mac_data 	= ethernet_packet_0.frame_data;
-			packet_length 	= ethernet_packet_0.frame_length;
-			ethernet_packet_0.frame_RdEn 		= tx_mac_ready;
-			ethernet_packet_0.frame_length_RdEn = length_buffer_RdEn;
-		end
-		default: begin
-			tx_mac_data 	= '0;
-			packet_length 	= '0;
-			ethernet_packet_0.frame_RdEn 		= '0;
-			ethernet_packet_0.frame_length_RdEn = '0;
-		end 
-	endcase
+	tx_mac_data 	= '0;
+	packet_length 	= '0;
+	if(selected_packet == 16'd1) begin
+		tx_mac_data 	= ethernet_packet_1.frame_data;
+		packet_length 	= ethernet_packet_1.frame_length;
+		ethernet_packet_1.frame_RdEn 		= tx_mac_ready;
+		ethernet_packet_1.frame_length_RdEn = length_buffer_RdEn;
+	end else begin
+		ethernet_packet_1.frame_RdEn 		= '0;
+		ethernet_packet_1.frame_length_RdEn = '0;
+	end
+	if(selected_packet == 16'd0) begin
+		tx_mac_data 	= ethernet_packet_0.frame_data;
+		packet_length 	= ethernet_packet_0.frame_length;
+		ethernet_packet_0.frame_RdEn 		= tx_mac_ready;
+		ethernet_packet_0.frame_length_RdEn = length_buffer_RdEn;
+	end else begin
+		ethernet_packet_0.frame_RdEn 		= '0;
+		ethernet_packet_0.frame_length_RdEn = '0;
+	end
 end
 
 
@@ -137,7 +147,10 @@ always_ff @(posedge tx_mac_clk or negedge rstn_tx_mac_clk_domain) begin
 			end
 			MUX_PACKET: begin
 				// Highest priority packet is the last if statement.
-				if (ethernet_packet_0.frame_length_Empty) begin
+				if (!ethernet_packet_1.frame_length_Empty) begin
+						selected_packet <= 16'd1;
+				end
+				if (!ethernet_packet_0.frame_length_Empty) begin
 						selected_packet <= 16'd0;
 				end
 
