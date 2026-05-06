@@ -10,61 +10,52 @@ module ethernet_io_FSM
 	output 	logic			tx_mac_last,
 
 	// Doing this instead of a parameterized array because system verilog cannot unroll a for loop with interface_array[i].
-	// Could still keep it an array and manually write out array[0], array[1], ... but I do this so I remember I need to modify this when changing amount of consumer.
-	// To add more consumers, modify the first always_comb block, and the MUX_PACKET case in always_ff block
-	// 0 is highest priority
-	ethernet_packet_if.consumer ethernet_packet_0,
-	ethernet_packet_if.consumer ethernet_packet_1
+	// So I know the module has to be manually modified to change consumer amount.
+	ethernet_packet_if.consumer ethernet_packets[2]
 );
 
-logic rstn_tx_mac_clk_domain;
-Reset_Bridge u_Reset_Bridge_ethTx (
+logic rstn_tx_mac_clk;
+Reset_Bridge u_Reset_Bridge(
 	.external_rstn(rstn),
 	.clock        (tx_mac_clk),
-	.internal_rstn(rstn_tx_mac_clk_domain)
+	.internal_rstn(rstn_tx_mac_clk)
 );
 
-logic [15:0] selected_packet;
+logic [7:0] selected_packet;
 
 logic frame_length_Empty;
 logic length_buffer_RdEn;
 logic [15:0] packet_length;
 
 always_comb begin
-	frame_length_Empty = '1;
-	if (!ethernet_packet_0.frame_length_Empty) begin
-		frame_length_Empty = '0;
-	end
-	if (!ethernet_packet_1.frame_length_Empty) begin
-		frame_length_Empty = '0;
-	end
+	frame_length_Empty = 	ethernet_packets[0].frame_length_Empty & 
+							ethernet_packets[1].frame_length_Empty;
 
-
-	ethernet_packet_0.frame_RdClk 			= tx_mac_clk;
-	ethernet_packet_0.frame_length_RdClk 	= tx_mac_clk;
-	ethernet_packet_1.frame_RdClk 			= tx_mac_clk;
-	ethernet_packet_1.frame_length_RdClk 	= tx_mac_clk;
+	ethernet_packets[0].RdClk 		= tx_mac_clk;
+	ethernet_packets[0].rstn_RdClk 	= rstn_tx_mac_clk;
+	ethernet_packets[1].RdClk 		= tx_mac_clk;
+	ethernet_packets[1].rstn_RdClk 	= rstn_tx_mac_clk;
 
 	tx_mac_data 	= '0;
 	packet_length 	= '0;
-	if(selected_packet == 16'd1) begin
-		tx_mac_data 	= ethernet_packet_1.frame_data;
-		packet_length 	= ethernet_packet_1.frame_length;
-		ethernet_packet_1.frame_RdEn 		= tx_mac_ready;
-		ethernet_packet_1.frame_length_RdEn = length_buffer_RdEn;
-	end else begin
-		ethernet_packet_1.frame_RdEn 		= '0;
-		ethernet_packet_1.frame_length_RdEn = '0;
-	end
-	if(selected_packet == 16'd0) begin
-		tx_mac_data 	= ethernet_packet_0.frame_data;
-		packet_length 	= ethernet_packet_0.frame_length;
-		ethernet_packet_0.frame_RdEn 		= tx_mac_ready;
-		ethernet_packet_0.frame_length_RdEn = length_buffer_RdEn;
-	end else begin
-		ethernet_packet_0.frame_RdEn 		= '0;
-		ethernet_packet_0.frame_length_RdEn = '0;
-	end
+	ethernet_packets[0].frame_RdEn 			= '0;
+	ethernet_packets[0].frame_length_RdEn 	= '0;
+	ethernet_packets[1].frame_RdEn 			= '0;
+	ethernet_packets[1].frame_length_RdEn 	= '0;
+	unique case (selected_packet)
+		8'd0: begin
+			tx_mac_data 	= ethernet_packets[0].frame_data;
+			packet_length 	= ethernet_packets[0].frame_length;
+			ethernet_packets[0].frame_RdEn 			= tx_mac_ready;
+			ethernet_packets[0].frame_length_RdEn 	= length_buffer_RdEn;
+		end
+		8'd1: begin
+			tx_mac_data 	= ethernet_packets[1].frame_data;
+			packet_length 	= ethernet_packets[1].frame_length;
+			ethernet_packets[1].frame_RdEn 			= tx_mac_ready;
+			ethernet_packets[1].frame_length_RdEn 	= length_buffer_RdEn;
+		end
+	endcase
 end
 
 
@@ -83,8 +74,8 @@ typedef enum  {
 
 state_e state, next;
 
-always_ff @(posedge tx_mac_clk or negedge rstn_tx_mac_clk_domain) begin
-	if (!rstn_tx_mac_clk_domain)	state <= IDLE;
+always_ff @(posedge tx_mac_clk or negedge rstn_tx_mac_clk) begin
+	if (!rstn_tx_mac_clk)	state <= IDLE;
 	else							state <= next;
 end
 
@@ -124,8 +115,8 @@ always_comb begin
 	endcase
 end
 
-always_ff @(posedge tx_mac_clk or negedge rstn_tx_mac_clk_domain) begin
-	if (!rstn_tx_mac_clk_domain) begin
+always_ff @(posedge tx_mac_clk or negedge rstn_tx_mac_clk) begin
+	if (!rstn_tx_mac_clk) begin
 		// Set outputs to default
 		selected_packet <= '0;
 
@@ -147,13 +138,12 @@ always_ff @(posedge tx_mac_clk or negedge rstn_tx_mac_clk_domain) begin
 			end
 			MUX_PACKET: begin
 				// Highest priority packet is the last if statement.
-				if (!ethernet_packet_1.frame_length_Empty) begin
-						selected_packet <= 16'd1;
+				if (!ethernet_packets[0].frame_length_Empty) begin
+					selected_packet <= 8'd0;
 				end
-				if (!ethernet_packet_0.frame_length_Empty) begin
-						selected_packet <= 16'd0;
+				if (!ethernet_packets[1].frame_length_Empty) begin
+					selected_packet <= 8'd1;
 				end
-
 			end
 			PREPARE_TO_SEND: begin
 				bytes_to_send <= packet_length;

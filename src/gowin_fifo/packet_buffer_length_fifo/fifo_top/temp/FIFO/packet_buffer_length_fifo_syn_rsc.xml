@@ -1,2 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Module name="packet_buffer_length_fifo" Register="100" Alu="24" Lut="142" Ssram="32" T_Register="100(100)" T_Alu="24(24)" T_Lut="142(142)" T_Ssram="32(32)"/>
+<Module name="packet_buffer_length_fifo" Register="84" Alu="23" Lut="70" Bsram="1" T_Register="84(84)" T_Alu="23(23)" T_Lut="70(70)" T_Bsram="1(1)"/>

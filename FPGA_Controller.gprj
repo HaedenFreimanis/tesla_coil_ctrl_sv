@@ -24,6 +24,8 @@
         <File path="src/gowin_fifo/ethernet_rx_buffer_position_length_fifo/fifo_top/ethernet_rx_buffer_position_length_fifo.v" type="file.verilog" enable="1"/>
         <File path="src/gowin_fifo/packet_buffer_fifo/fifo_top/packet_buffer_fifo.v" type="file.verilog" enable="1"/>
         <File path="src/gowin_fifo/packet_buffer_length_fifo/fifo_top/packet_buffer_length_fifo.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_fifo/skid_buffers/skid_fifo_16bit/fifo_top/skid_fifo_16bit.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_fifo/skid_buffers/skid_fifo_8bit/fifo_top/skid_fifo_8bit.v" type="file.verilog" enable="1"/>
         <File path="src/gowin_memory/ethernet_rx_packetBuffer/gowin_sdpb/sdpb_ethernet_rx_packetBuffer.v" type="file.verilog" enable="1"/>
         <File path="src/gowin_pll/gowin_PLL_main/gowin_pll/gowin_pll_main.v" type="file.verilog" enable="1"/>
         <File path="src/gowin_pll/gowin_PLL_main/gowin_pll/gowin_pll_main_mod.v" type="file.verilog" enable="1"/>

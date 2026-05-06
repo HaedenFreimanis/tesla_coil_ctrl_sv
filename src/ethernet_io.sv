@@ -23,7 +23,7 @@ module ethernet_io
 
 
 
-ethernet_packet_if ethernet_packet_0();
+ethernet_packet_if ethernet_packets[2]();
 adc_data_frame_creator u_adc_data_frame_creator (
 	.rstn(rstn),			// input
 	.clk(clk_50m),			// input
@@ -31,18 +31,17 @@ adc_data_frame_creator u_adc_data_frame_creator (
 	.adc_dclk(adc_dclk),	// input
 	.adc_d(adc_d),			// input
 
-	.ethernet_packet(ethernet_packet_0)	// producer
+	.ethernet_packet(ethernet_packets[0])	// producer
 );
 
 arp_if arp();
-ethernet_packet_if ethernet_packet_1();
 arp_response_frame_creator u_arp_response_frame_creator(
 	.rstn(rstn),	// input
 	.clk(clk_50m),	// input
 
 	.arp(arp),			// consumer
 
-	.ethernet_packet(ethernet_packet_1) // producer
+	.ethernet_packet(ethernet_packets[1]) // producer
 
 );
 
@@ -64,8 +63,7 @@ ethernet_io_FSM u_ethernet_io_FSM (
 	.tx_mac_valid(tx_mac_valid),	// output
 	.tx_mac_last(tx_mac_last),		// output
 
-	.ethernet_packet_0(ethernet_packet_0),	// consumer
-	.ethernet_packet_1(ethernet_packet_1)	// consumer
+	.ethernet_packets(ethernet_packets)	// consumer
 );
 
 
