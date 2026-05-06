@@ -44,6 +44,8 @@ module top (
 );
 
 logic clk;
+logic gtx_clk;
+logic packet_consolidation_clk;
 logic locked;
 //--------Copy here to design--------
     Gowin_PLL_main u_PLL_main(
@@ -51,6 +53,8 @@ logic locked;
         .init_clk(clk_50m), //input     50m
         .clkout0(clk),      //output    50m
         .clkout1(PHY_CLK),  //output    25m
+        .clkout2(gtx_clk),  //output    125m
+        .clkout3(packet_consolidation_clk),  //output    125m
         .lock(locked)       //output
 );
 //--------Copy end-------------------
@@ -100,8 +104,10 @@ assign rstn = user_button1_debounced & locked;
 
 
 ethernet_io u_ethernet_io (
-    .clk_50m(clk),
     .rstn(rstn),
+    .clk(clk),
+    .gtx_clk(gtx_clk),
+    .packet_consolidation_clk(packet_consolidation_clk),
     
     .rgmii_txc(RGMII_TXC),
     .rgmii_txd(RGMII_TXD),

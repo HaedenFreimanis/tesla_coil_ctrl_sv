@@ -34,8 +34,6 @@
         <File path="src/gowin_memory/ethernet_rx_packetBuffer/gowin_sdpb/sdpb_ethernet_rx_packetBuffer.v" type="file.verilog" enable="1"/>
         <File path="src/gowin_pll/gowin_PLL_main/gowin_pll/gowin_pll_main.v" type="file.verilog" enable="1"/>
         <File path="src/gowin_pll/gowin_PLL_main/gowin_pll/gowin_pll_main_mod.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_pll_eth/gowin_pll_eth.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_pll_eth/gowin_pll_eth_mod.v" type="file.verilog" enable="1"/>
         <File path="src/interfaces.sv" type="file.verilog" enable="1"/>
         <File path="src/pll_init.v" type="file.verilog" enable="1"/>
         <File path="src/riscv_ae350_soc/riscv_ae350_soc.v" type="file.verilog" enable="1"/>

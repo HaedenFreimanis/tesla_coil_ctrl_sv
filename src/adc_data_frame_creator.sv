@@ -328,17 +328,20 @@ logic buffer_Empty_2;
 //--------Copy end-------------------
 
 logic [5:0] skid_Wnum_1;
+logic [5:0] skid_Wnum_1_reg;
 logic skid_WrEn_1;
 logic [1:0] delay_pipe_1;
 assign buffer_RdEn_1 = (!buffer_Empty_1 & 
-						skid_Wnum_1 < 6'd16);
+						skid_Wnum_1_reg < 6'd16);
 assign skid_WrEn_1 = delay_pipe_1[1];	
 
 always_ff @(posedge ethernet_packet.RdClk or negedge ethernet_packet.rstn_RdClk) begin
 	if (!ethernet_packet.rstn_RdClk) begin
 		delay_pipe_1 <= '0;
+		skid_Wnum_1_reg <= '0;
 	end else begin
 		delay_pipe_1 <= {delay_pipe_1[0], buffer_RdEn_1};
+		skid_Wnum_1_reg <= skid_Wnum_1;
 	end
 end
 
@@ -361,17 +364,20 @@ end
 //--------Copy end-------------------
 
 logic [5:0] skid_Wnum_2;
+logic [5:0] skid_Wnum_2_reg;
 logic skid_WrEn_2;
 logic [1:0] delay_pipe_2;
 assign buffer_RdEn_2 = (!buffer_Empty_2 & 
-						skid_Wnum_2 < 6'd16);
+						skid_Wnum_2_reg < 6'd16);
 assign skid_WrEn_2 = delay_pipe_2[1];	
 
 always_ff @(posedge ethernet_packet.RdClk or negedge ethernet_packet.rstn_RdClk) begin
 	if (!ethernet_packet.rstn_RdClk) begin
 		delay_pipe_2 <= '0;
+		skid_Wnum_2_reg <= '0;
 	end else begin
 		delay_pipe_2 <= {delay_pipe_2[0], buffer_RdEn_2};
+		skid_Wnum_2_reg <= skid_Wnum_2;
 	end
 end
 

@@ -5,21 +5,21 @@
 //Part Number: GW5AST-LV138PG484AC1/I0
 //Device: GW5AST-138
 //Device Version: B
-//Created Time: Tue May  5 16:01:13 2026
+//Created Time: Wed May  6 01:14:05 2026
 
-module Gowin_PLL_main_MOD (lock, clkout0, clkout1, clkin, reset, icpsel, lpfres, lpfcap);
+module Gowin_PLL_main_MOD (lock, clkout0, clkout1, clkout2, clkout3, clkin, reset, icpsel, lpfres, lpfcap);
 
 output lock;
 output clkout0;
 output clkout1;
+output clkout2;
+output clkout3;
 input clkin;
 input reset;
 input [5:0] icpsel;
 input [2:0] lpfres;
 input [1:0] lpfcap;
 
-wire clkout2;
-wire clkout3;
 wire clkout4;
 wire clkout5;
 wire clkout6;
@@ -84,20 +84,20 @@ PLL PLL_inst (
 defparam PLL_inst.FCLKIN = "50";
 defparam PLL_inst.IDIV_SEL = 1;
 defparam PLL_inst.FBDIV_SEL = 1;
-defparam PLL_inst.ODIV0_SEL = 13;
-defparam PLL_inst.ODIV1_SEL = 26;
-defparam PLL_inst.ODIV2_SEL = 8;
-defparam PLL_inst.ODIV3_SEL = 8;
+defparam PLL_inst.ODIV0_SEL = 15;
+defparam PLL_inst.ODIV1_SEL = 30;
+defparam PLL_inst.ODIV2_SEL = 6;
+defparam PLL_inst.ODIV3_SEL = 6;
 defparam PLL_inst.ODIV4_SEL = 8;
 defparam PLL_inst.ODIV5_SEL = 8;
 defparam PLL_inst.ODIV6_SEL = 8;
-defparam PLL_inst.MDIV_SEL = 13;
+defparam PLL_inst.MDIV_SEL = 15;
 defparam PLL_inst.MDIV_FRAC_SEL = 0;
 defparam PLL_inst.ODIV0_FRAC_SEL = 0;
 defparam PLL_inst.CLKOUT0_EN = "TRUE";
 defparam PLL_inst.CLKOUT1_EN = "TRUE";
-defparam PLL_inst.CLKOUT2_EN = "FALSE";
-defparam PLL_inst.CLKOUT3_EN = "FALSE";
+defparam PLL_inst.CLKOUT2_EN = "TRUE";
+defparam PLL_inst.CLKOUT3_EN = "TRUE";
 defparam PLL_inst.CLKOUT4_EN = "FALSE";
 defparam PLL_inst.CLKOUT5_EN = "FALSE";
 defparam PLL_inst.CLKOUT6_EN = "FALSE";

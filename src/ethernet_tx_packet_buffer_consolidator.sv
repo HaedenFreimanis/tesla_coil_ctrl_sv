@@ -1,8 +1,22 @@
 module ethernet_tx_packet_buffer_consolidator
 (   
+	input logic rstn, clk,
     ethernet_packet_if.consumer packets_in[2],
     ethernet_packet_if.producer packet_out
 );
+
+logic rstn_clk;
+Reset_Bridge u_Reset_Bridge(
+	.external_rstn(rstn),
+	.clock        (clk),
+	.internal_rstn(rstn_clk)
+);
+
+// Going to have to do some pipelining.
+// I think remove the skid buffers from the frame ceators.
+// Pipeline the frame_length_empty probably.
+// The read enables coming out of here absoluetly need to be pipelined
+// (pipeline packets_in[x].frame/length RdEn)
 
 
 logic all_frame_length_Empty;
@@ -20,10 +34,10 @@ always_comb begin
     all_frame_length_Empty =    packets_in[0].frame_length_Empty & 
 							    packets_in[1].frame_length_Empty;
 
-    packets_in[0].RdClk 		= packet_out.RdClk;
-	packets_in[0].rstn_RdClk 	= packet_out.rstn_RdClk;
-	packets_in[1].RdClk 		= packet_out.RdClk;
-	packets_in[1].rstn_RdClk 	= packet_out.rstn_RdClk;
+    packets_in[0].RdClk 		= clk;
+	packets_in[0].rstn_RdClk 	= rstn_clk;
+	packets_in[1].RdClk 		= clk;
+	packets_in[1].rstn_RdClk 	= rstn_clk;
 
     frame_data      = '0;
 	frame_length    = '0;
@@ -64,9 +78,9 @@ typedef enum {
 
 state_e state, next;
 
-always_ff @(posedge packet_out.RdClk or negedge packet_out.rstn_RdClk) begin
-    if (!packet_out.rstn_RdClk) state <= WAIT_FOR_PACKET;
-    else                        state <= next;
+always_ff @(posedge clk or negedge rstn_clk) begin
+    if (!rstn_clk) 	state <= WAIT_FOR_PACKET;
+    else         	state <= next;
 end
 
 logic [15:0] bytes_to_transfer;
@@ -109,8 +123,8 @@ logic [15:0] out_frame_length;
 logic out_frame_length_WrEn;
 
 
-always_ff @(posedge packet_out.RdClk or negedge packet_out.rstn_RdClk) begin
-    if (!packet_out.rstn_RdClk) begin
+always_ff @(posedge clk or negedge rstn_clk) begin
+    if (!rstn_clk) begin
         out_frame_data          <= '0;
         out_frame_WrEn          <= '0;
         out_frame_length        <= '0;
@@ -193,16 +207,20 @@ logic buffer_Empty_1;
 //--------Copy here to design--------
 	// Depth 4096, width 8, Output Register, Standard FIFO
 	// Store packets.
-	packet_buffer_fifo_sc u_packet_buffer_fifo_sc(
-		.Reset(~packet_out.rstn_RdClk), //input Reset
-		.Clk(packet_out.RdClk), //input Clk
+	packet_buffer_fifo u_packet_buffer_fifo(
+		.Reset(rstn), //input Reset
 
 		.Data(out_frame_data), //input [7:0] Data
 		.Wnum(out_frame_WrNum), //output [12:0] Wnum
+		.WrClk(clk), //input WrClk
 		.WrEn(out_frame_WrEn), //input WrEn
 
+
 		.Q(buffer_data_1), //output [7:0] Q
+		.Rnum(), //output [12:0] Rnum
+		.RdClk(packet_out.RdClk), //input RdClk
 		.RdEn(buffer_RdEn_1), //input RdEn
+
 
 		.Empty(buffer_Empty_1), //output Empty
 		.Full() //output Full
@@ -215,16 +233,20 @@ logic buffer_Empty_2;
 //--------Copy here to design--------
 	// Depth 128, width 16, Output Register, Standard FIFO
 	// Store length of each packet.
-	packet_buffer_length_fifo_sc u_packet_buffer_length_fifo_sc(
-		.Reset(~packet_out.rstn_RdClk), //input Reset
-		.Clk(packet_out.RdClk), //input Clk
+	packet_buffer_length_fifo u_packet_buffer_length_fifo(
+		.Reset(rstn), //input Reset
 
 		.Data(out_frame_length), //input [15:0] Data
-		.Wnum(), //output [7:0] Wnum
+		.Wnum(), //output [3:0] Wnum
+		.WrClk(clk), //input WrClk
 		.WrEn(out_frame_length_WrEn), //input WrEn
 
+
 		.Q(buffer_data_2), //output [15:0] Q
+		.Rnum(), //output [7:0] Rnum
+		.RdClk(packet_out.RdClk), //input RdClk
 		.RdEn(buffer_RdEn_2), //input RdEn
+
 
 		.Empty(buffer_Empty_2), //output Empty
 		.Full() //output Full
@@ -232,17 +254,20 @@ logic buffer_Empty_2;
 //--------Copy end-------------------
 
 logic [5:0] skid_Wnum_1;
+logic [5:0] skid_Wnum_1_reg;
 logic skid_WrEn_1;
 logic [1:0] delay_pipe_1;
 assign buffer_RdEn_1 = (!buffer_Empty_1 & 
-						skid_Wnum_1 < 6'd16);
+						skid_Wnum_1_reg < 6'd16);
 assign skid_WrEn_1 = delay_pipe_1[1];	
 
 always_ff @(posedge packet_out.RdClk or negedge packet_out.rstn_RdClk) begin
 	if (!packet_out.rstn_RdClk) begin
 		delay_pipe_1 <= '0;
+		skid_Wnum_1_reg <= '0;
 	end else begin
 		delay_pipe_1 <= {delay_pipe_1[0], buffer_RdEn_1};
+		skid_Wnum_1_reg <= skid_Wnum_1;
 	end
 end
 
@@ -265,17 +290,20 @@ end
 //--------Copy end-------------------
 
 logic [5:0] skid_Wnum_2;
+logic [5:0] skid_Wnum_2_reg;
 logic skid_WrEn_2;
 logic [1:0] delay_pipe_2;
 assign buffer_RdEn_2 = (!buffer_Empty_2 & 
-						skid_Wnum_2 < 6'd16);
+						skid_Wnum_2_reg < 6'd16);
 assign skid_WrEn_2 = delay_pipe_2[1];	
 
 always_ff @(posedge packet_out.RdClk or negedge packet_out.rstn_RdClk) begin
 	if (!packet_out.rstn_RdClk) begin
 		delay_pipe_2 <= '0;
+		skid_Wnum_2_reg <= '0;
 	end else begin
 		delay_pipe_2 <= {delay_pipe_2[0], buffer_RdEn_2};
+		skid_Wnum_2_reg <= skid_Wnum_2;
 	end
 end
 

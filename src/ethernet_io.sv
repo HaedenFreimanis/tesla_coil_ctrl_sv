@@ -1,8 +1,11 @@
 module ethernet_io 
 	import ethernet_frame_types_pkg::*;
 (
-    input   logic       clk_50m,
-    input   logic       rstn,
+	input   logic       rstn,
+    input   logic       clk,		// Generic Clock
+	input	logic		gtx_clk,	// 125 MHz
+	input	logic		packet_consolidation_clk,	// Ideally 125 MHz, separated from gtx_clk for timing reasons
+    
 
     output  logic       rgmii_txc,
     output  logic [3:0] rgmii_txd,
@@ -26,7 +29,7 @@ module ethernet_io
 ethernet_packet_if ethernet_packets[2]();
 adc_data_frame_creator u_adc_data_frame_creator (
 	.rstn(rstn),			// input
-	.clk(clk_50m),			// input
+	.clk(clk),			// input
 
 	.adc_dclk(adc_dclk),	// input
 	.adc_d(adc_d),			// input
@@ -37,7 +40,7 @@ adc_data_frame_creator u_adc_data_frame_creator (
 arp_if arp();
 arp_response_frame_creator u_arp_response_frame_creator(
 	.rstn(rstn),	// input
-	.clk(clk_50m),	// input
+	.clk(clk),	// input
 
 	.arp(arp),			// consumer
 
@@ -56,6 +59,8 @@ logic tx_mac_last;
 
 ethernet_packet_if consolodated_packet();
 ethernet_tx_packet_buffer_consolidator u_ethernet_tx_packet_buffer_consolidator(
+	.rstn(rstn),
+	.clk(packet_consolidation_clk),
 	.packets_in(ethernet_packets),
 	.packet_out(consolodated_packet)
 );
@@ -84,7 +89,7 @@ logic rx_mac_valid, rx_mac_last, rx_mac_error;
 
 // ethernet_rx u_ethernet_rx (
 // 	.rstn(rstn),
-// 	.clk(clk_50m),
+// 	.clk(clk),
 // 	.rx_mac_clk(rx_mac_clk),
 // 	.rx_mac_data(rx_mac_data),
 // 	.rx_mac_valid(rx_mac_valid),
@@ -97,26 +102,15 @@ logic rx_mac_valid, rx_mac_last, rx_mac_error;
 
 // logic [7:0] PROBE_HERE;
 //--------Copy here to design--------
-
 	// Gowin_DDR u_Gowin_DDR(
 	// 	.din(rgmii_rxd), //input [3:0] din
 	// 	.clk(rgmii_rxc), //input clk
 	// 	.q(PROBE_HERE) //output [7:0] q
 	// );
-
 //--------Copy end-------------------
 
 
 
-
-logic gtx_clk;
-//--------Copy here to design--------
-    Gowin_PLL_Eth u_Gowin_PLL_Eth(
-        .clkin      (clk_50m), //input  clkin 50 MHz
-        .init_clk   (clk_50m), //input  init_clk 50 MHz
-        .clkout0    (gtx_clk) //output  clkout0 125 MHz
-    );
-//--------Copy end-------------------
 
 //--------Copy here to design--------
     Gowin_DLLDLY RGMII_TXC_DLLDLY (
@@ -174,7 +168,7 @@ logic gtx_clk;
 		.tx_pause_val           (16'b0), //input [15:0] tx_pause_val
 		.tx_pause_source_addr   (48'b0), //input [47:0] tx_pause_source_addr
 
-		.clk                    (clk_50m), //input clk
+		.clk                    (clk), //input clk
 
 		.miim_phyad             ('0), //input [4:0] miim_phyad
 		.miim_regad             ('0), //input [4:0] miim_regad
