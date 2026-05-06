@@ -19,7 +19,6 @@ module ethernet_io
 
     input   logic       adc_dclk,
     input   logic [7:0] adc_d
-
 );
 
 
@@ -27,7 +26,7 @@ module ethernet_io
 ethernet_packet_if ethernet_packet_0();
 adc_data_frame_creator u_adc_data_frame_creator (
 	.rstn(rstn),			// input
-	.clk_50m(clk_50m),		// input
+	.clk(clk_50m),			// input
 
 	.adc_dclk(adc_dclk),	// input
 	.adc_d(adc_d),			// input
@@ -74,17 +73,31 @@ logic rx_mac_clk;
 logic [7:0] rx_mac_data;
 logic rx_mac_valid, rx_mac_last, rx_mac_error;
 
-ethernet_rx u_ethernet_rx (
-	.rstn(rstn),
-	.clk(clk_50m),
-	.rx_mac_clk(rx_mac_clk),
-	.rx_mac_data(rx_mac_data),
-	.rx_mac_valid(rx_mac_valid),
-	.rx_mac_last(rx_mac_last),
-	.rx_mac_error(rx_mac_error),
+// ethernet_rx u_ethernet_rx (
+// 	.rstn(rstn),
+// 	.clk(clk_50m),
+// 	.rx_mac_clk(rx_mac_clk),
+// 	.rx_mac_data(rx_mac_data),
+// 	.rx_mac_valid(rx_mac_valid),
+// 	.rx_mac_last(rx_mac_last),
+// 	.rx_mac_error(rx_mac_error),
 	
-	.arp(arp)
-);
+// 	.arp(arp)
+// );
+
+
+// logic [7:0] PROBE_HERE;
+//--------Copy here to design--------
+
+	// Gowin_DDR u_Gowin_DDR(
+	// 	.din(rgmii_rxd), //input [3:0] din
+	// 	.clk(rgmii_rxc), //input clk
+	// 	.q(PROBE_HERE) //output [7:0] q
+	// );
+
+//--------Copy end-------------------
+
+
 
 
 logic gtx_clk;
@@ -102,9 +115,7 @@ logic gtx_clk;
         .clkin      (gtx_clk) //input clkin
     );
 //--------Copy end-------------------
-logic [26:0] rx_statistics_vector;
-logic rx_statistics_valid;
-// Note: RGMII input delay is set to 0ns
+
 //--------Copy here to design--------
 	Triple_Speed_Ethernet_MAC_Top your_instance_name(
 		.gtx_clk                (gtx_clk), //input gtx_clk 125 MHz
@@ -128,8 +139,8 @@ logic rx_statistics_valid;
 		.rx_mac_data            (rx_mac_data), //output [7:0] rx_mac_data
 		.rx_mac_last            (rx_mac_last), //output rx_mac_last
 		.rx_mac_error           (rx_mac_error), //output rx_mac_error
-		.rx_statistics_valid    (rx_statistics_valid), //output rx_statistics_valid
-		.rx_statistics_vector   (rx_statistics_vector), //output [26:0] rx_statistics_vector
+		.rx_statistics_valid    (), //output rx_statistics_valid
+		.rx_statistics_vector   (), //output [26:0] rx_statistics_vector
 
 		.tx_mac_clk             (tx_mac_clk), //output tx_mac_clk
 		.tx_mac_valid           (tx_mac_valid), //input tx_mac_valid

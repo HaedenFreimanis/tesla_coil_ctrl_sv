@@ -2,12 +2,40 @@ module adc_data_frame_creator
     import ethernet_frame_types_pkg::*;
 	import ethernet_parameters_pkg::*;
 (
-    input logic rstn, clk_50m,
+    input logic rstn, clk,
     input logic adc_dclk,
     input logic [7:0] adc_d,
 
 	ethernet_packet_if.producer ethernet_packet
 );
+
+// logic [12:0] num_adc_sample;
+// logic [7:0] adc_sample;
+// logic adc_sample_RdEn;
+// //--------Copy here to design--------
+// 	// Depth 4096, width 8, no output register, first-word-fall-through
+// 	adc_fifo u_adc_fifo(
+// 		.Reset(~rstn), //input Reset
+
+// 		.Data(adc_d), //input [7:0] Data
+// 		.WrClk(adc_dclk), //input WrClk
+// 		.WrEn(1'b1), //input WrEn
+
+// 		.Q(adc_sample), //output [7:0] Q
+// 		.RdClk(clk), //input RdClk
+// 		.RdEn(adc_sample_RdEn), //input RdEn
+// 		.Rnum(num_adc_sample), //output [12:0] Rnum
+		
+// 		.Empty(), //output Empty
+// 		.Full() //output Full
+// 	);
+// //--------Copy end-------------------
+
+// TANG 138k version.
+logic [7:0] counter;
+always_ff @(posedge clk) begin
+	counter <= counter + 8'd1;
+end
 
 logic [12:0] num_adc_sample;
 logic [7:0] adc_sample;
@@ -17,12 +45,12 @@ logic adc_sample_RdEn;
 	adc_fifo u_adc_fifo(
 		.Reset(~rstn), //input Reset
 
-		.Data(adc_d), //input [7:0] Data
-		.WrClk(adc_dclk), //input WrClk
-		.WrEn(1'b1), //input WrEn
+		.Data(counter), //input [7:0] Data
+		.WrClk(clk), //input WrClk
+		.WrEn(counter[1]), //input WrEn
 
 		.Q(adc_sample), //output [7:0] Q
-		.RdClk(clk_50m), //input RdClk
+		.RdClk(clk), //input RdClk
 		.RdEn(adc_sample_RdEn), //input RdEn
 		.Rnum(num_adc_sample), //output [12:0] Rnum
 		
@@ -30,6 +58,10 @@ logic adc_sample_RdEn;
 		.Full() //output Full
 	);
 //--------Copy end-------------------
+
+
+
+
 
 
 
@@ -51,7 +83,7 @@ typedef enum {
 
 state_e state, next;
 
-always_ff @(posedge clk_50m or negedge rstn) begin
+always_ff @(posedge clk or negedge rstn) begin
 	if (!rstn) 	state <= IDLE;
 	else		state <= next;
 end
@@ -110,7 +142,7 @@ eth_hdr_t eth_hdr;
 ipv4_hdr_t ipv4_hdr;
 udp_hdr_t udp_hdr;
 
-always_ff @(posedge clk_50m or negedge rstn) begin
+always_ff @(posedge clk or negedge rstn) begin
 	if (!rstn) begin
 		//eth_hdr.dest_mac <= 48'hFF_FF_FF_FF_FF_FF; // Broadcast
 		eth_hdr.dest_mac <= 48'hD8_BB_C1_CC_34_53;
@@ -252,7 +284,7 @@ end
 
 		.Data(adc_pB_data_write), //input [7:0] Data
 		.Wnum(adc_pB_occupancy), //output [12:0] Wnum
-		.WrClk(clk_50m), //input WrClk
+		.WrClk(clk), //input WrClk
 		.WrEn(adc_pB_WrEn), //input WrEn
 
 
@@ -275,7 +307,7 @@ end
 
 		.Data(packet_length_write), //input [15:0] Data
 		.Wnum(), //output [3:0] Wnum
-		.WrClk(clk_50m), //input WrClk
+		.WrClk(clk), //input WrClk
 		.WrEn(packet_length_WrEn), //input WrEn
 
 

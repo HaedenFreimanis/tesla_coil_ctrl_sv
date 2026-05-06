@@ -11,5 +11,5 @@ DISABLE_IO_INSERTION=true
 Interface=RGMII
 LANG=0
 MIIM_Clock_Divider=20
-RGMII_Input_Delay=0
+RGMII_Input_Delay=100
 Synthesis_tool=GowinSynthesis

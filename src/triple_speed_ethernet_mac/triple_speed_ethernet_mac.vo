@@ -2,7 +2,7 @@
 //All rights reserved.
 //File Title: Post-PnR Verilog Simulation Model file
 //Tool Version: V1.9.12 (64-bit)
-//Created Time: Mon May  4 15:48:05 2026
+//Created Time: Tue May  5 14:57:04 2026
 
 `timescale 100 ps/100 ps
 module Triple_Speed_Ethernet_MAC_Top(
@@ -2468,7 +2468,7 @@ IODELAY \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[0].IODELAY_inst_rxd
 	.DO(\u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/rgmii_rxd_delay [0]),
 	.DF(\u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[0].IODELAY_inst_rxd_1_DF )
 );
-defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[0].IODELAY_inst_rxd .C_STATIC_DLY=0;
+defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[0].IODELAY_inst_rxd .C_STATIC_DLY=100;
 defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[0].IODELAY_inst_rxd .DYN_DLY_EN="FALSE";
 defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[0].IODELAY_inst_rxd .ADAPT_EN="FALSE";
 IODELAY \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[1].IODELAY_inst_rxd  (
@@ -2479,7 +2479,7 @@ IODELAY \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[1].IODELAY_inst_rxd
 	.DO(\u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/rgmii_rxd_delay [1]),
 	.DF(\u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[1].IODELAY_inst_rxd_1_DF )
 );
-defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[1].IODELAY_inst_rxd .C_STATIC_DLY=0;
+defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[1].IODELAY_inst_rxd .C_STATIC_DLY=100;
 defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[1].IODELAY_inst_rxd .DYN_DLY_EN="FALSE";
 defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[1].IODELAY_inst_rxd .ADAPT_EN="FALSE";
 IODELAY \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[2].IODELAY_inst_rxd  (
@@ -2490,7 +2490,7 @@ IODELAY \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[2].IODELAY_inst_rxd
 	.DO(\u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/rgmii_rxd_delay [2]),
 	.DF(\u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[2].IODELAY_inst_rxd_1_DF )
 );
-defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[2].IODELAY_inst_rxd .C_STATIC_DLY=0;
+defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[2].IODELAY_inst_rxd .C_STATIC_DLY=100;
 defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[2].IODELAY_inst_rxd .DYN_DLY_EN="FALSE";
 defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[2].IODELAY_inst_rxd .ADAPT_EN="FALSE";
 IODELAY \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[3].IODELAY_inst_rxd  (
@@ -2501,7 +2501,7 @@ IODELAY \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[3].IODELAY_inst_rxd
 	.DO(\u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/rgmii_rxd_delay [3]),
 	.DF(\u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[3].IODELAY_inst_rxd_1_DF )
 );
-defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[3].IODELAY_inst_rxd .C_STATIC_DLY=0;
+defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[3].IODELAY_inst_rxd .C_STATIC_DLY=100;
 defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[3].IODELAY_inst_rxd .DYN_DLY_EN="FALSE";
 defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[3].IODELAY_inst_rxd .ADAPT_EN="FALSE";
 IODELAY \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/IODELAY_inst_ctl  (
@@ -2512,7 +2512,7 @@ IODELAY \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/IODELAY_inst_ctl  (
 	.DO(\u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/rgmii_rx_ctl_delay ),
 	.DF(\u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/IODELAY_inst_ctl_1_DF )
 );
-defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/IODELAY_inst_ctl .C_STATIC_DLY=0;
+defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/IODELAY_inst_ctl .C_STATIC_DLY=100;
 defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/IODELAY_inst_ctl .DYN_DLY_EN="FALSE";
 defparam \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/IODELAY_inst_ctl .ADAPT_EN="FALSE";
 IDDR \u_triple_speed_mac/u_mac_rx_if_block/u_rgmii_rx_if/[0].U_IDDR_rxd  (

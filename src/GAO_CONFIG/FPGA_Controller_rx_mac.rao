@@ -2,7 +2,7 @@
 <GAO_CONFIG>
     <Version>3.0</Version>
     <Mode>Lite</Mode>
-    <AoCore_Lite index="0" sample_clock="u_ethernet_io/rx_mac_clk" trig_type="0" capture_amount="16384" implemention="0" input_register_enabled="1" capture_init_data_enabled="1" module_name="top">
+    <AoCore_Lite index="0" sample_clock="u_ethernet_io/rx_mac_clk" trig_type="0" capture_amount="32768" implemention="0" input_register_enabled="0" capture_init_data_enabled="0" module_name="top">
         <SignalList>
             <Bus capture_enable="true" name="u_ethernet_io/rx_mac_data[7:0]">
                 <Signal>u_ethernet_io/rx_mac_data[7]</Signal>
@@ -17,37 +17,7 @@
             <Signal capture_enable="true">u_ethernet_io/rx_mac_valid</Signal>
             <Signal capture_enable="true">u_ethernet_io/rx_mac_last</Signal>
             <Signal capture_enable="true">u_ethernet_io/rx_mac_error</Signal>
-            <Bus capture_enable="true" name="u_ethernet_io/rx_statistics_vector[26:0]">
-                <Signal>u_ethernet_io/rx_statistics_vector[26]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[25]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[24]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[23]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[22]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[21]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[20]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[19]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[18]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[17]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[16]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[15]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[14]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[13]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[12]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[11]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[10]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[9]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[8]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[7]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[6]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[5]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[4]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[3]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[2]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[1]</Signal>
-                <Signal>u_ethernet_io/rx_statistics_vector[0]</Signal>
-            </Bus>
-            <Signal capture_enable="true">u_ethernet_io/rx_statistics_valid</Signal>
         </SignalList>
     </AoCore_Lite>
-    <GAO_ID>1000101010011010</GAO_ID>
+    <GAO_ID>1001001111000100</GAO_ID>
 </GAO_CONFIG>

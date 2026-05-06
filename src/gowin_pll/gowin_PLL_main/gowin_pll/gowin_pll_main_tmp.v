@@ -8,14 +8,11 @@
 
 //Change the instance name and port connections to the signal names
 //--------Copy here to design--------
-    Gowin_PLL_AE350 your_instance_name(
+    Gowin_PLL_main your_instance_name(
         .clkin(clkin), //input  clkin
         .init_clk(init_clk), //input  init_clk
         .clkout0(clkout0), //output  clkout0
         .clkout1(clkout1), //output  clkout1
-        .clkout2(clkout2), //output  clkout2
-        .clkout3(clkout3), //output  clkout3
-        .clkout4(clkout4), //output  clkout4
         .lock(lock) //output  lock
 );
 

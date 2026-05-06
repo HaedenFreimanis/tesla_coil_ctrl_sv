@@ -1,11 +1,8 @@
-module Gowin_PLL_AE350(
+module Gowin_PLL_main(
     clkin,
     init_clk,
     clkout0,
     clkout1,
-    clkout2,
-    clkout3,
-    clkout4,
     lock
 );
 
@@ -14,9 +11,6 @@ input clkin;
 input init_clk;
 output clkout0;
 output clkout1;
-output clkout2;
-output clkout3;
-output clkout4;
 output lock;
 wire [5:0] icpsel;
 wire [2:0] lpfres;
@@ -24,11 +18,8 @@ wire pll_lock;
 wire pll_rst;
 
 
-    Gowin_PLL_AE350_MOD u_pll(
+    Gowin_PLL_main_MOD u_pll(
         .clkout1(clkout1),
-        .clkout2(clkout2),
-        .clkout3(clkout3),
-        .clkout4(clkout4),
         .clkout0(clkout0),
         .lock(pll_lock),
         .clkin(clkin),
