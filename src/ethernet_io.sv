@@ -46,12 +46,19 @@ arp_response_frame_creator u_arp_response_frame_creator(
 );
 
 
+
 logic [7:0] tx_mac_data;
 logic tx_mac_clk;
 logic tx_mac_ready;
 
 logic tx_mac_valid;
 logic tx_mac_last;	
+
+ethernet_packet_if consolodated_packet();
+ethernet_tx_packet_buffer_consolidator u_ethernet_tx_packet_buffer_consolidator(
+	.packets_in(ethernet_packets),
+	.packet_out(consolodated_packet)
+);
 
 ethernet_io_FSM u_ethernet_io_FSM (
 	.rstn(rstn),
@@ -63,8 +70,12 @@ ethernet_io_FSM u_ethernet_io_FSM (
 	.tx_mac_valid(tx_mac_valid),	// output
 	.tx_mac_last(tx_mac_last),		// output
 
-	.ethernet_packets(ethernet_packets)	// consumer
+	.packet_in(consolodated_packet)	//consumer
 );
+
+
+
+
 
 
 logic rx_mac_clk;
