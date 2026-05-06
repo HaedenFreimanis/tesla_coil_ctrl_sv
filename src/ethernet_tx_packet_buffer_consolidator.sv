@@ -31,7 +31,7 @@ always_comb begin
 	packets_in[0].frame_length_RdEn 	= '0;
 	packets_in[1].frame_RdEn 			= '0;
 	packets_in[1].frame_length_RdEn 	= '0;
-	unique case (selected_packet)
+	unique case(selected_packet)
 		8'd0: begin
 			frame_data 	                    = packets_in[0].frame_data;
 			frame_length 	                = packets_in[0].frame_length;
@@ -193,20 +193,16 @@ logic buffer_Empty_1;
 //--------Copy here to design--------
 	// Depth 4096, width 8, Output Register, Standard FIFO
 	// Store packets.
-	packet_buffer_fifo u_packet_buffer_fifo(
+	packet_buffer_fifo_sc u_packet_buffer_fifo_sc(
 		.Reset(~packet_out.rstn_RdClk), //input Reset
+		.Clk(packet_out.RdClk), //input Clk
 
 		.Data(out_frame_data), //input [7:0] Data
 		.Wnum(out_frame_WrNum), //output [12:0] Wnum
-		.WrClk(packet_out.RdClk), //input WrClk
 		.WrEn(out_frame_WrEn), //input WrEn
 
-
 		.Q(buffer_data_1), //output [7:0] Q
-		.Rnum(), //output [12:0] Rnum
-		.RdClk(packet_out.RdClk), //input RdClk
 		.RdEn(buffer_RdEn_1), //input RdEn
-
 
 		.Empty(buffer_Empty_1), //output Empty
 		.Full() //output Full
@@ -219,20 +215,16 @@ logic buffer_Empty_2;
 //--------Copy here to design--------
 	// Depth 128, width 16, Output Register, Standard FIFO
 	// Store length of each packet.
-	packet_buffer_length_fifo u_packet_buffer_length_fifo(
+	packet_buffer_length_fifo_sc u_packet_buffer_length_fifo_sc(
 		.Reset(~packet_out.rstn_RdClk), //input Reset
+		.Clk(packet_out.RdClk), //input Clk
 
 		.Data(out_frame_length), //input [15:0] Data
-		.Wnum(), //output [3:0] Wnum
-		.WrClk(packet_out.RdClk), //input WrClk
+		.Wnum(), //output [7:0] Wnum
 		.WrEn(out_frame_length_WrEn), //input WrEn
 
-
 		.Q(buffer_data_2), //output [15:0] Q
-		.Rnum(), //output [7:0] Rnum
-		.RdClk(packet_out.RdClk), //input RdClk
 		.RdEn(buffer_RdEn_2), //input RdEn
-
 
 		.Empty(buffer_Empty_2), //output Empty
 		.Full() //output Full
@@ -256,20 +248,16 @@ end
 
 //--------Copy here to design--------
 	// Depth 32, Width 8, No Output Register, First-Word-Fall-Through
-	skid_fifo_8bit u_skid_fifo_packet(
+	skid_fifo_sc_8bit u_skid_fifo_sc_packet(
 		.Reset(~packet_out.rstn_RdClk), //input Reset
+		.Clk(packet_out.RdClk), //input Clk
 
 		.Data(buffer_data_1), //input [7:0] Data
 		.Wnum(skid_Wnum_1), //output [5:0] Wnum
-		.WrClk(packet_out.RdClk), //input WrClk
 		.WrEn(skid_WrEn_1), //input WrEn
 
-
 		.Q(packet_out.frame_data), //output [7:0] Q
-		.Rnum(), //output [5:0] Rnum
-		.RdClk(packet_out.RdClk), //input RdClk
 		.RdEn(packet_out.frame_RdEn), //input RdEn
-
 
 		.Empty(), //output Empty
 		.Full() //output Full
@@ -293,20 +281,16 @@ end
 
 //--------Copy here to design--------
 	// Depth 32, Width 16, No Output Register, First-Word-Fall-Through
-	skid_fifo_16bit u_skid_fifo_packet_length(
+	skid_fifo_sc_16bit u_skid_fifo_sc_packet_length(
 		.Reset(~packet_out.rstn_RdClk), //input Reset
+		.Clk(packet_out.RdClk), //input Clk
 
 		.Data(buffer_data_2), //input [15:0] Data
 		.Wnum(skid_Wnum_2), //output [5:0] Wnum
-		.WrClk(packet_out.RdClk), //input WrClk
 		.WrEn(skid_WrEn_2), //input WrEn
 
-
 		.Q(packet_out.frame_length), //output [15:0] Q
-		.Rnum(), //output [5:0] Rnum
-		.RdClk(packet_out.RdClk), //input RdClk
 		.RdEn(packet_out.frame_length_RdEn), //input RdEn
-
 
 		.Empty(packet_out.frame_length_Empty), //output Empty
 		.Full() //output Full

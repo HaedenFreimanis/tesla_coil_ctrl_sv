@@ -344,20 +344,16 @@ end
 
 //--------Copy here to design--------
 	// Depth 32, Width 8, No Output Register, First-Word-Fall-Through
-	skid_fifo_8bit u_skid_fifo_packet(
+	skid_fifo_sc_8bit u_skid_fifo_sc_packet(
 		.Reset(~rstn), //input Reset
+		.Clk(ethernet_packet.RdClk), //input Clk
 
 		.Data(buffer_data_1), //input [7:0] Data
 		.Wnum(skid_Wnum_1), //output [5:0] Wnum
-		.WrClk(ethernet_packet.RdClk), //input WrClk
 		.WrEn(skid_WrEn_1), //input WrEn
 
-
 		.Q(ethernet_packet.frame_data), //output [7:0] Q
-		.Rnum(), //output [5:0] Rnum
-		.RdClk(ethernet_packet.RdClk), //input RdClk
 		.RdEn(ethernet_packet.frame_RdEn), //input RdEn
-
 
 		.Empty(), //output Empty
 		.Full() //output Full
@@ -381,20 +377,16 @@ end
 
 //--------Copy here to design--------
 	// Depth 32, Width 16, No Output Register, First-Word-Fall-Through
-	skid_fifo_16bit u_skid_fifo_packet_length(
+	skid_fifo_sc_16bit u_skid_fifo_sc_packet_length(
 		.Reset(~rstn), //input Reset
+		.Clk(ethernet_packet.RdClk), //input Clk
 
 		.Data(buffer_data_2), //input [15:0] Data
 		.Wnum(skid_Wnum_2), //output [5:0] Wnum
-		.WrClk(ethernet_packet.RdClk), //input WrClk
 		.WrEn(skid_WrEn_2), //input WrEn
 
-
 		.Q(ethernet_packet.frame_length), //output [15:0] Q
-		.Rnum(), //output [5:0] Rnum
-		.RdClk(ethernet_packet.RdClk), //input RdClk
 		.RdEn(ethernet_packet.frame_length_RdEn), //input RdEn
-
 
 		.Empty(ethernet_packet.frame_length_Empty), //output Empty
 		.Full() //output Full
