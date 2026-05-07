@@ -12,58 +12,61 @@ Reset_Bridge u_Reset_Bridge(
 	.internal_rstn(rstn_clk)
 );
 
+assign packets_in[0].RdClk 		= clk;
+assign packets_in[0].rstn_RdClk	= rstn_clk;
+assign packets_in[1].RdClk 		= clk;
+assign packets_in[1].rstn_RdClk = rstn_clk;
+
 // Going to have to do some pipelining.
 // I think remove the skid buffers from the frame ceators.
 // Pipeline the frame_length_empty probably.
 // The read enables coming out of here absoluetly need to be pipelined
 // (pipeline packets_in[x].frame/length RdEn)
 
+logic [7:0] 	selected_packet;
+logic [1:0] 	frame_length_Empty;
 
-logic all_frame_length_Empty;
+logic [7:0] 	frame_data;
+logic 			frame_RdEn;
+logic [15:0]	frame_length;
+logic 			frame_length_RdEn;
+always_ff @(posedge clk or negedge rstn_clk) begin
+	if (!rstn_clk) begin
+		frame_length_Empty 				<= '1;
+		frame_data 						<= '0;
+		frame_length 					<= '0;
+		packets_in[0].frame_RdEn 		<= '0;
+		packets_in[0].frame_length_RdEn <= '0;
+		packets_in[1].frame_RdEn 		<= '0;
+		packets_in[1].frame_length_RdEn <= '0;
+	end else begin
+		frame_length_Empty <= {	packets_in[1].frame_length_Empty,
+								packets_in[0].frame_length_Empty};
 
-logic [7:0] selected_packet;
-
-logic [7:0] frame_data;
-logic frame_RdEn;
-
-logic [15:0] frame_length;
-logic frame_length_RdEn;
-
-
-always_comb begin
-    all_frame_length_Empty =    packets_in[0].frame_length_Empty & 
-							    packets_in[1].frame_length_Empty;
-
-    packets_in[0].RdClk 		= clk;
-	packets_in[0].rstn_RdClk 	= rstn_clk;
-	packets_in[1].RdClk 		= clk;
-	packets_in[1].rstn_RdClk 	= rstn_clk;
-
-    frame_data      = '0;
-	frame_length    = '0;
-	packets_in[0].frame_RdEn 			= '0;
-	packets_in[0].frame_length_RdEn 	= '0;
-	packets_in[1].frame_RdEn 			= '0;
-	packets_in[1].frame_length_RdEn 	= '0;
-	unique case(selected_packet)
-		8'd0: begin
-			frame_data 	                    = packets_in[0].frame_data;
-			frame_length 	                = packets_in[0].frame_length;
-			packets_in[0].frame_RdEn 		= frame_RdEn;
-			packets_in[0].frame_length_RdEn = frame_length_RdEn;
-		end
-		8'd1: begin
-			frame_data                      = packets_in[1].frame_data;
-			frame_length 	                = packets_in[1].frame_length;
-			packets_in[1].frame_RdEn 		= frame_RdEn;
-			packets_in[1].frame_length_RdEn = frame_length_RdEn;
-		end
-		default: begin
-		end
-	endcase
-
+		frame_data 						<= '0;
+		frame_length 					<= '0;
+		packets_in[0].frame_RdEn 		<= '0;
+		packets_in[0].frame_length_RdEn <= '0;
+		packets_in[1].frame_RdEn 		<= '0;
+		packets_in[1].frame_length_RdEn <= '0;
+		unique case(selected_packet)
+			8'd0: begin
+				frame_data 	                    <= packets_in[0].frame_data;
+				frame_length 	                <= packets_in[0].frame_length;
+				packets_in[0].frame_RdEn 		<= frame_RdEn;
+				packets_in[0].frame_length_RdEn <= frame_length_RdEn;
+			end
+			8'd1: begin
+				frame_data                      <= packets_in[1].frame_data;
+				frame_length 	                <= packets_in[1].frame_length;
+				packets_in[1].frame_RdEn 		<= frame_RdEn;
+				packets_in[1].frame_length_RdEn <= frame_length_RdEn;
+			end
+			default: begin
+			end
+		endcase
+	end
 end
-
 
 
 typedef enum {
@@ -84,8 +87,14 @@ always_ff @(posedge clk or negedge rstn_clk) begin
 end
 
 logic [15:0] bytes_to_transfer;
-logic [12:0] out_frame_WrNum;
+logic [12:0] out_frame_WrNum_reg;
 
+logic [4:0] frame_data_valid;
+logic [4:0] frame_length_valid;
+
+logic all_frame_length_Empty;
+assign all_frame_length_Empty = frame_length_Empty[0] &
+								frame_length_Empty[1];
 always_comb begin
     case(state)
         WAIT_FOR_PACKET: begin
@@ -96,15 +105,17 @@ always_comb begin
                                             	next = GET_BYTES_TO_TRANSFER;
         end
         GET_BYTES_TO_TRANSFER: begin
-                                            	next = WAIT_FOR_ROOM;
+			if (frame_length_valid[4])			next = WAIT_FOR_ROOM;
+			else								next = GET_BYTES_TO_TRANSFER; //@ loopback
         end
 		WAIT_FOR_ROOM: begin
-			if ((13'd4096 - out_frame_WrNum) > 
+			if ((13'd4096 - out_frame_WrNum_reg) > 
 				bytes_to_transfer + 16'd64)		next = TRANSFER_FRAME;
 			else								next = WAIT_FOR_ROOM;	//@ loopback
 		end
         TRANSFER_FRAME: begin
-            if (bytes_to_transfer == 16'd1) 	next = FINISH_FRAME;
+            if (!frame_data_valid[4] && 
+				bytes_to_transfer == 16'd0) 	next = FINISH_FRAME;
             else                            	next = TRANSFER_FRAME;  //@ loopback
         end
         FINISH_FRAME: begin
@@ -113,7 +124,6 @@ always_comb begin
         default: next = XXX;
     endcase
 end
-
 
 
 logic [7:0] out_frame_data;
@@ -134,6 +144,9 @@ always_ff @(posedge clk or negedge rstn_clk) begin
 
 		selected_packet			<= '0;
         bytes_to_transfer       <= '0;
+
+		frame_data_valid 		<= '0;
+		frame_length_valid		<= '0;
     end else begin
         out_frame_data          <= '0;
         out_frame_WrEn          <= '0;
@@ -141,42 +154,51 @@ always_ff @(posedge clk or negedge rstn_clk) begin
         out_frame_length_WrEn   <= '0;
         frame_length_RdEn       <= '0;
         frame_RdEn              <= '0;
+
+		frame_data_valid[4:1] 	<= frame_data_valid[3:0];
+		frame_data_valid[0] 	<= '0;
+		frame_length_valid[4:1]	<= frame_length_valid[3:0];
+		frame_length_valid[0]	<= '0;
         case(next)
             WAIT_FOR_PACKET: begin
                 bytes_to_transfer       <= '0;
             end 
             SELECT_FRAME: begin
+				frame_length_RdEn 		<= '1;
+				frame_length_valid[0] 	<= '1;
                 // Highest priority packet is the last if statement.
-				if (!packets_in[0].frame_length_Empty) begin
+				if (!frame_length_Empty[0]) begin
 					selected_packet <= 8'd0;
 				end
-				if (!packets_in[1].frame_length_Empty) begin
+				if (!frame_length_Empty[1]) begin
 					selected_packet <= 8'd1;
 				end
             end
             GET_BYTES_TO_TRANSFER: begin
-                bytes_to_transfer <= frame_length;
-
-                frame_RdEn <= '1;
             end
 			WAIT_FOR_ROOM: begin
+				if (frame_length_valid[4]) bytes_to_transfer <= frame_length;
             end
             TRANSFER_FRAME: begin
-                bytes_to_transfer <= bytes_to_transfer - 16'd1;
+				if (bytes_to_transfer > 0) begin
+					frame_RdEn <= '1;
+					frame_data_valid[0] <= '1;
+					bytes_to_transfer <= bytes_to_transfer - 16'd1;
+				end
 
-                out_frame_data <= frame_data;
-                out_frame_WrEn <= '1;
+				if (frame_data_valid[4]) begin
+					out_frame_data <= frame_data;
+					out_frame_WrEn <= '1;
+				end
 
-                frame_RdEn <= '1;
+				// if (!frame_data_valid[4] && bytes_to_transfer == 16'd0) begin
+				// 	out_frame_length <= frame_length;
+				// 	out_frame_length_WrEn <= '1;
+				// end
             end
             FINISH_FRAME: begin
-                out_frame_data <= frame_data;
-                out_frame_WrEn <= '1;
-
                 out_frame_length <= frame_length;
                 out_frame_length_WrEn <= '1;
-
-                frame_length_RdEn <= '1;
             end
             default: begin
                 out_frame_data          <= 'x;
@@ -188,6 +210,9 @@ always_ff @(posedge clk or negedge rstn_clk) begin
 
 				selected_packet			<= 'x;	
                 bytes_to_transfer       <= 'x;
+
+				frame_data_valid 		<= 'x;
+				frame_length_valid		<= 'x;
             end
         endcase
     end
@@ -197,7 +222,11 @@ end
 
 
 
-
+logic [12:0] out_frame_WrNum;
+always_ff @(posedge clk or negedge rstn_clk) begin
+	if (!rstn_clk) 	out_frame_WrNum_reg <= 13'd4096;
+	else			out_frame_WrNum_reg <= out_frame_WrNum;
+end
 
 
 
@@ -208,7 +237,7 @@ logic buffer_Empty_1;
 	// Depth 4096, width 8, Output Register, Standard FIFO
 	// Store packets.
 	packet_buffer_fifo u_packet_buffer_fifo(
-		.Reset(rstn), //input Reset
+		.Reset(~rstn), //input Reset
 
 		.Data(out_frame_data), //input [7:0] Data
 		.Wnum(out_frame_WrNum), //output [12:0] Wnum
@@ -234,7 +263,7 @@ logic buffer_Empty_2;
 	// Depth 128, width 16, Output Register, Standard FIFO
 	// Store length of each packet.
 	packet_buffer_length_fifo u_packet_buffer_length_fifo(
-		.Reset(rstn), //input Reset
+		.Reset(~rstn), //input Reset
 
 		.Data(out_frame_length), //input [15:0] Data
 		.Wnum(), //output [3:0] Wnum
@@ -257,7 +286,7 @@ logic [5:0] skid_Wnum_1;
 logic [5:0] skid_Wnum_1_reg;
 logic skid_WrEn_1;
 logic [1:0] delay_pipe_1;
-assign buffer_RdEn_1 = (!buffer_Empty_1 & 
+assign buffer_RdEn_1 = (!buffer_Empty_1 & // This is terrible. Needs pipeline on Wnum and empty
 						skid_Wnum_1_reg < 6'd16);
 assign skid_WrEn_1 = delay_pipe_1[1];	
 
@@ -293,7 +322,7 @@ logic [5:0] skid_Wnum_2;
 logic [5:0] skid_Wnum_2_reg;
 logic skid_WrEn_2;
 logic [1:0] delay_pipe_2;
-assign buffer_RdEn_2 = (!buffer_Empty_2 & 
+assign buffer_RdEn_2 = (!buffer_Empty_2 & // This is terrible. Needs pipeline on Wnum and empty
 						skid_Wnum_2_reg < 6'd16);
 assign skid_WrEn_2 = delay_pipe_2[1];	
 

@@ -23,6 +23,7 @@ typedef enum {
     RECEIVE_FRAME,
     ABORT_FRAME,
     FINISH_FRAME,
+    WRITE_METADATA,
     XXX
 } state_e;
 
@@ -52,8 +53,11 @@ always_comb begin
             else                                                next = ABORT_FRAME;         //@ loopback
         end
         FINISH_FRAME: begin
-                                                                next = IDLE;
+                                                                next = WRITE_METADATA;
         end
+        WRITE_METADATA: begin
+                                                                next = IDLE;
+        end         
         default: next = XXX;
     endcase
 end
@@ -79,6 +83,9 @@ always_ff @(posedge rx_mac_clk or negedge rstn_rx_mac_clk_domain) begin
             ABORT_FRAME: begin
             end
             FINISH_FRAME: begin
+                rx_byte_counter <= rx_byte_counter + 13'd1;
+            end
+            WRITE_METADATA: begin
                 rx_metadata_valid <= '1;
                 rx_frame_metadata <= {rx_write_pointer, rx_byte_counter};
                 rx_write_pointer <= rx_write_pointer + rx_byte_counter;

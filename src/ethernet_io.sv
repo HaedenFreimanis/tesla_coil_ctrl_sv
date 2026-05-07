@@ -87,17 +87,17 @@ logic rx_mac_clk;
 logic [7:0] rx_mac_data;
 logic rx_mac_valid, rx_mac_last, rx_mac_error;
 
-// ethernet_rx u_ethernet_rx (
-// 	.rstn(rstn),
-// 	.clk(clk),
-// 	.rx_mac_clk(rx_mac_clk),
-// 	.rx_mac_data(rx_mac_data),
-// 	.rx_mac_valid(rx_mac_valid),
-// 	.rx_mac_last(rx_mac_last),
-// 	.rx_mac_error(rx_mac_error),
+ethernet_rx u_ethernet_rx (
+	.rstn(rstn),
+	.clk(clk),
+	.rx_mac_clk(rx_mac_clk),
+	.rx_mac_data(rx_mac_data),
+	.rx_mac_valid(rx_mac_valid),
+	.rx_mac_last(rx_mac_last),
+	.rx_mac_error(rx_mac_error),
 	
-// 	.arp(arp)
-// );
+	.arp(arp)
+);
 
 
 // logic [7:0] PROBE_HERE;
@@ -111,12 +111,13 @@ logic rx_mac_valid, rx_mac_last, rx_mac_error;
 
 
 
-
+// Tang 138k Version:
+assign rgmii_txc = gtx_clk;
 //--------Copy here to design--------
-    Gowin_DLLDLY RGMII_TXC_DLLDLY (
-        .clkout     (rgmii_txc), //output clkout
-        .clkin      (gtx_clk) //input clkin
-    );
+    // Gowin_DLLDLY RGMII_TXC_DLLDLY (
+    //     .clkout     (rgmii_txc), //output clkout
+    //     .clkin      (gtx_clk) //input clkin
+    // );
 //--------Copy end-------------------
 
 //--------Copy here to design--------

@@ -32,7 +32,7 @@ module adc_data_frame_creator
 // //--------Copy end-------------------
 
 // TANG 138k version.
-logic [7:0] counter;
+logic [8:0] counter;
 always_ff @(posedge clk) begin
 	counter <= counter + 8'd1;
 end
@@ -45,9 +45,9 @@ logic adc_sample_RdEn;
 	adc_fifo u_adc_fifo(
 		.Reset(~rstn), //input Reset
 
-		.Data(counter), //input [7:0] Data
+		.Data(counter[8:1]), //input [7:0] Data
 		.WrClk(clk), //input WrClk
-		.WrEn(counter[1]), //input WrEn
+		.WrEn(counter[0]), //input WrEn
 
 		.Q(adc_sample), //output [7:0] Q
 		.RdClk(clk), //input RdClk
@@ -275,9 +275,6 @@ end
 
 
 
-logic [7:0] buffer_data_1;
-logic buffer_RdEn_1;
-logic buffer_Empty_1;
 //--------Copy here to design--------
 	// Depth 4096, width 8, Output Register, Standard FIFO
 	// Store packets.
@@ -290,20 +287,17 @@ logic buffer_Empty_1;
 		.WrEn(adc_pB_WrEn), //input WrEn
 
 
-		.Q(buffer_data_1), //output [7:0] Q
+		.Q(ethernet_packet.frame_data), //output [7:0] Q
 		.Rnum(), //output [12:0] Rnum
 		.RdClk(ethernet_packet.RdClk), //input RdClk
-		.RdEn(buffer_RdEn_1), //input RdEn
+		.RdEn(ethernet_packet.frame_RdEn), //input RdEn
 
 
-		.Empty(buffer_Empty_1), //output Empty
+		.Empty(), //output Empty
 		.Full() //output Full
 	);
 //--------Copy end-------------------
 
-logic [15:0] buffer_data_2;
-logic buffer_RdEn_2;
-logic buffer_Empty_2;
 //--------Copy here to design--------
 	// Depth 128, width 16, Output Register, Standard FIFO
 	// Store length of each packet.
@@ -316,93 +310,15 @@ logic buffer_Empty_2;
 		.WrEn(packet_length_WrEn), //input WrEn
 
 
-		.Q(buffer_data_2), //output [15:0] Q
+		.Q(ethernet_packet.frame_length), //output [15:0] Q
 		.Rnum(), //output [7:0] Rnum
 		.RdClk(ethernet_packet.RdClk), //input RdClk
-		.RdEn(buffer_RdEn_2), //input RdEn
-
-
-		.Empty(buffer_Empty_2), //output Empty
-		.Full() //output Full
-	);
-//--------Copy end-------------------
-
-logic [5:0] skid_Wnum_1;
-logic [5:0] skid_Wnum_1_reg;
-logic skid_WrEn_1;
-logic [1:0] delay_pipe_1;
-assign buffer_RdEn_1 = (!buffer_Empty_1 & 
-						skid_Wnum_1_reg < 6'd16);
-assign skid_WrEn_1 = delay_pipe_1[1];	
-
-always_ff @(posedge ethernet_packet.RdClk or negedge ethernet_packet.rstn_RdClk) begin
-	if (!ethernet_packet.rstn_RdClk) begin
-		delay_pipe_1 <= '0;
-		skid_Wnum_1_reg <= '0;
-	end else begin
-		delay_pipe_1 <= {delay_pipe_1[0], buffer_RdEn_1};
-		skid_Wnum_1_reg <= skid_Wnum_1;
-	end
-end
-
-//--------Copy here to design--------
-	// Depth 32, Width 8, No Output Register, First-Word-Fall-Through
-	skid_fifo_sc_8bit u_skid_fifo_sc_packet(
-		.Reset(~rstn), //input Reset
-		.Clk(ethernet_packet.RdClk), //input Clk
-
-		.Data(buffer_data_1), //input [7:0] Data
-		.Wnum(skid_Wnum_1), //output [5:0] Wnum
-		.WrEn(skid_WrEn_1), //input WrEn
-
-		.Q(ethernet_packet.frame_data), //output [7:0] Q
-		.RdEn(ethernet_packet.frame_RdEn), //input RdEn
-
-		.Empty(), //output Empty
-		.Full() //output Full
-	);
-//--------Copy end-------------------
-
-logic [5:0] skid_Wnum_2;
-logic [5:0] skid_Wnum_2_reg;
-logic skid_WrEn_2;
-logic [1:0] delay_pipe_2;
-assign buffer_RdEn_2 = (!buffer_Empty_2 & 
-						skid_Wnum_2_reg < 6'd16);
-assign skid_WrEn_2 = delay_pipe_2[1];	
-
-always_ff @(posedge ethernet_packet.RdClk or negedge ethernet_packet.rstn_RdClk) begin
-	if (!ethernet_packet.rstn_RdClk) begin
-		delay_pipe_2 <= '0;
-		skid_Wnum_2_reg <= '0;
-	end else begin
-		delay_pipe_2 <= {delay_pipe_2[0], buffer_RdEn_2};
-		skid_Wnum_2_reg <= skid_Wnum_2;
-	end
-end
-
-//--------Copy here to design--------
-	// Depth 32, Width 16, No Output Register, First-Word-Fall-Through
-	skid_fifo_sc_16bit u_skid_fifo_sc_packet_length(
-		.Reset(~rstn), //input Reset
-		.Clk(ethernet_packet.RdClk), //input Clk
-
-		.Data(buffer_data_2), //input [15:0] Data
-		.Wnum(skid_Wnum_2), //output [5:0] Wnum
-		.WrEn(skid_WrEn_2), //input WrEn
-
-		.Q(ethernet_packet.frame_length), //output [15:0] Q
 		.RdEn(ethernet_packet.frame_length_RdEn), //input RdEn
+
 
 		.Empty(ethernet_packet.frame_length_Empty), //output Empty
 		.Full() //output Full
 	);
 //--------Copy end-------------------
-
-
-
-
-
-
 
 endmodule

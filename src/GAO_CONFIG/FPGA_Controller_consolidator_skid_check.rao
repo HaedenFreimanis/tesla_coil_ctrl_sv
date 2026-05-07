@@ -1,0 +1,84 @@
+<?xml version="1" encoding="UTF-8"?>
+<GAO_CONFIG>
+    <Version>3.0</Version>
+    <Mode>Lite</Mode>
+    <AoCore_Lite index="0" sample_clock="u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/packet_out_RdClk" trig_type="0" capture_amount="4096" implemention="0" input_register_enabled="1" capture_init_data_enabled="0" module_name="top">
+        <SignalList>
+            <Bus capture_enable="true" name="u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_1[7:0]">
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_1[7]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_1[6]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_1[5]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_1[4]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_1[3]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_1[2]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_1[1]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_1[0]</Signal>
+            </Bus>
+            <Signal capture_enable="true">u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_RdEn_1</Signal>
+            <Signal capture_enable="true">u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_Empty_1</Signal>
+            <Bus capture_enable="true" name="u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_1[5:0]">
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_1[5]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_1[4]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_1[3]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_1[2]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_1[1]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_1[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_1_reg[5:0]">
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_1_reg[5]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_1_reg[4]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_1_reg[3]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_1_reg[2]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_1_reg[1]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_1_reg[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/delay_pipe_1[1:0]">
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/delay_pipe_1[1]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/delay_pipe_1[0]</Signal>
+            </Bus>
+            <Signal capture_enable="true">u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_WrEn_1</Signal>
+            <Bus capture_enable="true" name="u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[15:0]">
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[15]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[14]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[13]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[12]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[11]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[10]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[9]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[8]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[7]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[6]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[5]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[4]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[3]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[2]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[1]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_data_2[0]</Signal>
+            </Bus>
+            <Signal capture_enable="true">u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_RdEn_2</Signal>
+            <Signal capture_enable="true">u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/buffer_Empty_2</Signal>
+            <Bus capture_enable="true" name="u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_2[5:0]">
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_2[5]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_2[4]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_2[3]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_2[2]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_2[1]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_2[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_2_reg[5:0]">
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_2_reg[5]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_2_reg[4]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_2_reg[3]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_2_reg[2]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_2_reg[1]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_Wnum_2_reg[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/delay_pipe_2[1:0]">
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/delay_pipe_2[1]</Signal>
+                <Signal>u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/delay_pipe_2[0]</Signal>
+            </Bus>
+            <Signal capture_enable="true">u_ethernet_io/u_ethernet_tx_packet_buffer_consolidator/skid_WrEn_2</Signal>
+        </SignalList>
+    </AoCore_Lite>
+    <GAO_ID>0010101100011110</GAO_ID>
+</GAO_CONFIG>
