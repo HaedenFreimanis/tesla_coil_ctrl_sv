@@ -16,12 +16,12 @@
         <File path="src/ethernet_io_FSM.sv" type="file.verilog" enable="1"/>
         <File path="src/ethernet_parameters_pkg.sv" type="file.verilog" enable="1"/>
         <File path="src/ethernet_rx.sv" type="file.verilog" enable="1"/>
-        <File path="src/ethernet_rx_FSM.sv" type="file.verilog" enable="1"/>
         <File path="src/ethernet_tx_packet_buffer_consolidator.sv" type="file.verilog" enable="1"/>
         <File path="src/gowin_ddr/gowin_ddr/gowin_ddr.v" type="file.verilog" enable="1"/>
         <File path="src/gowin_dlldly/gowin_dlldly.v" type="file.verilog" enable="1"/>
         <File path="src/gowin_fifo/adc_fifo/adc_fifo.v" type="file.verilog" enable="1"/>
         <File path="src/gowin_fifo/cdc_fifo/cdc_fifo_16bit/fifo_top/cdc_fifo_16bit.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_fifo/cdc_fifo/cdc_fifo_80bit/fifo_top/cdc_fifo_80bit.v" type="file.verilog" enable="1"/>
         <File path="src/gowin_fifo/ethernet_rx_buffer_position_length_fifo/fifo_top/ethernet_rx_buffer_position_length_fifo.v" type="file.verilog" enable="1"/>
         <File path="src/gowin_fifo/packet_buffer_fifo/fifo_top/packet_buffer_fifo.v" type="file.verilog" enable="1"/>
         <File path="src/gowin_fifo/packet_buffer_fifo_sc/fifo_sc_top/packet_buffer_fifo_sc.v" type="file.verilog" enable="1"/>

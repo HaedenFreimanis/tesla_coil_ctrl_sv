@@ -10,10 +10,37 @@ module arp_response_frame_creator
 );
 
 
+arp_if arp_sync();
+assign arp_sync.clk 				= clk;
+assign arp_sync.rstn 				= rstn;
+assign arp_sync.arp_reply_requested = '0;
+
+logic arp_cdc_empty;
+logic arp_cdc_RdEn;
+//--------Copy here to design--------
+	// Width 80, Depth 2, Output Register, First-Word-Fall-Through
+	cdc_fifo_80bit your_instance_name(
+		.Reset(~rstn), //input Reset
+
+		.Data({arp.sender_hardware_address, arp.sender_protocol_address}), //input [79:0] Data
+		.WrClk(arp.clk), //input WrClk
+		.WrEn(arp.arp_reply_requested), //input WrEn
+
+		.Q({arp_sync.sender_hardware_address, arp_sync.sender_protocol_address}), //output [79:0] Q
+		.RdClk(clk), //input RdClk
+		.RdEn(arp_cdc_RdEn), //input RdEn
+
+		.Empty(arp_cdc_empty), //output Empty
+		.Full() //output Full
+	);
+
+//--------Copy end-------------------
+
 typedef enum {
 	IDLE,
 	WAIT_FOR_ARP_REQUEST,
     GET_ARP_REQUEST_INFO,
+	WAIT_FOR_ARP_VALID,
 	SEND_ARP_REPLY,
     FINALIZE_ARP_REPLY,
 	XXX
@@ -42,11 +69,14 @@ always_comb begin
 			                                next = WAIT_FOR_ARP_REQUEST;
 		end
 		WAIT_FOR_ARP_REQUEST: begin
-            if (arp.arp_reply_requested &&
+            if (!arp_cdc_empty 	&&
                 packet_occupancy < 4032)    next = GET_ARP_REQUEST_INFO;
             else                            next = WAIT_FOR_ARP_REQUEST;    //@ loopback
 		end
         GET_ARP_REQUEST_INFO: begin
+                                            next = WAIT_FOR_ARP_VALID;
+        end
+		WAIT_FOR_ARP_VALID: begin
                                             next = SEND_ARP_REPLY;
         end
 		SEND_ARP_REPLY: begin
@@ -64,6 +94,8 @@ ethernet_frame_arp_t ethernet_frame;
 
 always_ff @(posedge clk or negedge rstn) begin
 	if (!rstn) begin
+		arp_cdc_RdEn <= '0;
+
         ethernet_frame <= '0;
         packet_write <= '0;
         packet_WrEn <= '0;
@@ -71,7 +103,8 @@ always_ff @(posedge clk or negedge rstn) begin
         packet_length_WrEn <= '0;
         byte_idx <= 8'd59; // 60 byte packets (FCS handled by MAC)
 	end else begin
-		// Set all outputs to default.
+		arp_cdc_RdEn <= '0;
+
         ethernet_frame.eth_hdr.dest_mac <= 48'hD8_BB_C1_CC_34_53;
         ethernet_frame.eth_hdr.src_mac <= SOURCE_MAC;
         ethernet_frame.eth_hdr.ethertype <= 16'h08_06;
@@ -95,10 +128,13 @@ always_ff @(posedge clk or negedge rstn) begin
                 ethernet_frame.arp_packet.target_protocol_address <= '0;
 			end
             GET_ARP_REQUEST_INFO: begin
-                ethernet_frame.arp_packet.target_hardware_address <= arp.sender_hardware_address;
-                ethernet_frame.arp_packet.target_protocol_address <= arp.sender_protocol_address;
-                byte_idx <= 8'd59;
+				arp_cdc_RdEn <= '1;
             end
+			WAIT_FOR_ARP_VALID: begin
+				ethernet_frame.arp_packet.target_hardware_address <= arp_sync.sender_hardware_address;
+                ethernet_frame.arp_packet.target_protocol_address <= arp_sync.sender_protocol_address;
+                byte_idx <= 8'd59;
+			end
 			SEND_ARP_REPLY: begin
                 packet_write <= ethernet_frame[byte_idx*8 +: 8];
                 packet_WrEn <= '1;
