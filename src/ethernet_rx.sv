@@ -66,35 +66,40 @@ always_comb begin
     endcase 
 end
 
-logic [15:0] byte_idx;
+//logic [15:0] byte_idx;
 
 logic [479:0] header_reg; // Stores first 60 bytes of ethernet frame (mac does not ouput FCS)
+logic [59:0] header_reg_fill_mask;
 ethernet_frame_arp_t header_reg_arp;
 assign header_reg_arp = ethernet_frame_arp_t'(header_reg);
 
 
 always_ff @(posedge rx_mac_clk or negedge rstn_rx_mac_clk) begin
     if (!rstn_rx_mac_clk) begin
-        byte_idx  <= '0;
-        header_reg  <= '0;
+        //byte_idx                <= '0;
+        header_reg              <= '0;
+        header_reg_fill_mask    <= '0;
 
-        arp.arp_reply_requested <= '0;
+        arp.arp_reply_requested     <= '0;
         arp.sender_hardware_address <= '0;
         arp.sender_protocol_address <= '0;
     end else begin
-        arp.arp_reply_requested <= '0;
+        arp.arp_reply_requested     <= '0;
         arp.sender_hardware_address <= '0;
         arp.sender_protocol_address <= '0;
         case (next)
             WAIT_FRAME: begin
-                byte_idx <= '0;
-                header_reg <= '0;
+                //byte_idx                <= '0;
+                header_reg              <= '0;
+                header_reg_fill_mask    <= '0;
             end
             READ_FRAME, LAST_FRAME: begin
-                if (rx_mac_valid) byte_idx <= byte_idx + 16'd1;
-
-                if(rx_mac_valid && byte_idx < 60) begin
-                    header_reg <= {header_reg[471:0], rx_mac_data};
+                if (rx_mac_valid) begin
+                    //byte_idx <= byte_idx + 16'd1;
+                    header_reg_fill_mask <= {header_reg_fill_mask[58:0], 1'b1};
+                    if (!header_reg_fill_mask[59]) begin
+                        header_reg <= {header_reg[471:0], rx_mac_data};
+                    end
                 end
             end
             VALID_FRAME: begin
@@ -115,8 +120,13 @@ always_ff @(posedge rx_mac_clk or negedge rstn_rx_mac_clk) begin
             ERROR_FRAME: begin
             end
             default: begin
-                byte_idx <= 'x;
-                header_reg <= 'x;
+                // byte_idx                <= 'x;
+                header_reg              <= 'x;
+                header_reg_fill_mask    <= 'x;
+
+                arp.arp_reply_requested     <= 'x;
+                arp.sender_hardware_address <= 'x;
+                arp.sender_protocol_address <= 'x;
             end
         endcase
     end

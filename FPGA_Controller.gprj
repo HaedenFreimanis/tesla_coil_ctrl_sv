@@ -47,7 +47,7 @@
         <File path="src/GAO_CONFIG/FPGA_Controller_RGMII_RX_DDR.rao" type="file.gao" enable="0"/>
         <File path="src/GAO_CONFIG/FPGA_Controller_adc_packet_FSM.rao" type="file.gao" enable="0"/>
         <File path="src/GAO_CONFIG/FPGA_Controller_consolidator_skid_check.rao" type="file.gao" enable="0"/>
-        <File path="src/GAO_CONFIG/FPGA_Controller_rx.rao" type="file.gao" enable="1"/>
+        <File path="src/GAO_CONFIG/FPGA_Controller_rx.rao" type="file.gao" enable="0"/>
         <File path="src/GAO_CONFIG/FPGA_Controller_rx_mac.rao" type="file.gao" enable="0"/>
         <File path="src/GAO_CONFIG/FPGA_Controller_tx_consolidator.rao" type="file.gao" enable="0"/>
         <File path="src/GAO_CONFIG/FPGA_Controller_tx_mac.rao" type="file.gao" enable="0"/>
