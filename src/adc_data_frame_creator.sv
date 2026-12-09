@@ -1,6 +1,9 @@
 module adc_data_frame_creator
     import ethernet_frame_types_pkg::*;
 	import ethernet_parameters_pkg::*;
+#(
+	parameter bit PCB = 1'b0	// 0 = dock (fake ADC ramp), 1 = PCB (real ADC)
+)
 (
     input logic rstn, clk,
     input logic adc_dclk,
@@ -9,55 +12,54 @@ module adc_data_frame_creator
 	ethernet_packet_if.producer ethernet_packet
 );
 
-// logic [12:0] num_adc_sample;
-// logic [7:0] adc_sample;
-// logic adc_sample_RdEn;
-// //--------Copy here to design--------
-// 	// Depth 4096, width 8, no output register, first-word-fall-through
-// 	adc_fifo u_adc_fifo(
-// 		.Reset(~rstn), //input Reset
-
-// 		.Data(adc_d), //input [7:0] Data
-// 		.WrClk(adc_dclk), //input WrClk
-// 		.WrEn(1'b1), //input WrEn
-
-// 		.Q(adc_sample), //output [7:0] Q
-// 		.RdClk(clk), //input RdClk
-// 		.RdEn(adc_sample_RdEn), //input RdEn
-// 		.Rnum(num_adc_sample), //output [12:0] Rnum
-		
-// 		.Empty(), //output Empty
-// 		.Full() //output Full
-// 	);
-// //--------Copy end-------------------
-
-// TANG 138k version.
-logic [8:0] counter;
-always_ff @(posedge clk) begin
-	counter <= counter + 8'd1;
-end
-
 logic [12:0] num_adc_sample;
 logic [7:0] adc_sample;
 logic adc_sample_RdEn;
-//--------Copy here to design--------
-	// Depth 4096, width 8, no output register, first-word-fall-through
-	adc_fifo u_adc_fifo(
-		.Reset(~rstn), //input Reset
 
-		.Data(counter[8:1]), //input [7:0] Data
-		.WrClk(clk), //input WrClk
-		.WrEn(counter[0]), //input WrEn
+generate
+	if (PCB) begin : g_adc_real
+		// Real ADC3908S025: 8 bits every adc_dclk (25 MS/s).
+		// Depth 4096, width 8, no output register, first-word-fall-through
+		adc_fifo u_adc_fifo(
+			.Reset(~rstn), //input Reset
 
-		.Q(adc_sample), //output [7:0] Q
-		.RdClk(clk), //input RdClk
-		.RdEn(adc_sample_RdEn), //input RdEn
-		.Rnum(num_adc_sample), //output [12:0] Rnum
-		
-		.Empty(), //output Empty
-		.Full() //output Full
-	);
-//--------Copy end-------------------
+			.Data(adc_d), //input [7:0] Data
+			.WrClk(adc_dclk), //input WrClk
+			.WrEn(1'b1), //input WrEn
+
+			.Q(adc_sample), //output [7:0] Q
+			.RdClk(clk), //input RdClk
+			.RdEn(adc_sample_RdEn), //input RdEn
+			.Rnum(num_adc_sample), //output [12:0] Rnum
+
+			.Empty(), //output Empty
+			.Full() //output Full
+		);
+	end else begin : g_adc_fake
+		// Dock: fake 8-bit ramp written every other clk (50 MHz / 2 = 25 MS/s, same rate as the real ADC).
+		logic [8:0] counter;
+		always_ff @(posedge clk) begin
+			counter <= counter + 9'd1;
+		end
+
+		// Depth 4096, width 8, no output register, first-word-fall-through
+		adc_fifo u_adc_fifo(
+			.Reset(~rstn), //input Reset
+
+			.Data(counter[8:1]), //input [7:0] Data
+			.WrClk(clk), //input WrClk
+			.WrEn(counter[0]), //input WrEn
+
+			.Q(adc_sample), //output [7:0] Q
+			.RdClk(clk), //input RdClk
+			.RdEn(adc_sample_RdEn), //input RdEn
+			.Rnum(num_adc_sample), //output [12:0] Rnum
+
+			.Empty(), //output Empty
+			.Full() //output Full
+		);
+	end
+endgenerate
 
 
 

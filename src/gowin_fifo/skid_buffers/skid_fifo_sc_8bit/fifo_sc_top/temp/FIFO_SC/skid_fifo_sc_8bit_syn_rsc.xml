@@ -1,2 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Module name="skid_fifo_sc_8bit" Register="28" Alu="12" Lut="33" Ssram="4" T_Register="28(28)" T_Alu="12(12)" T_Lut="33(33)" T_Ssram="4(4)"/>
+<Module name="skid_fifo_sc_8bit" Register="284" Alu="12" Lut="189" T_Register="284(284)" T_Alu="12(12)" T_Lut="189(189)"/>

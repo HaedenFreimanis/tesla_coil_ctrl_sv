@@ -105,7 +105,7 @@ always_ff @(posedge clk or negedge rstn) begin
 	end else begin
 		arp_cdc_RdEn <= '0;
 
-        ethernet_frame.eth_hdr.dest_mac <= 48'hD8_BB_C1_CC_34_53;
+        // dest_mac is not set here: it is the requester's MAC, latched in WAIT_FOR_ARP_VALID.
         ethernet_frame.eth_hdr.src_mac <= SOURCE_MAC;
         ethernet_frame.eth_hdr.ethertype <= 16'h08_06;
         ethernet_frame.arp_packet.hardware_type <= 16'd1;
@@ -124,6 +124,7 @@ always_ff @(posedge clk or negedge rstn) begin
 			IDLE: begin
 			end
 			WAIT_FOR_ARP_REQUEST: begin
+                ethernet_frame.eth_hdr.dest_mac <= '0;
                 ethernet_frame.arp_packet.target_hardware_address <= '0;
                 ethernet_frame.arp_packet.target_protocol_address <= '0;
 			end
@@ -131,6 +132,7 @@ always_ff @(posedge clk or negedge rstn) begin
 				arp_cdc_RdEn <= '1;
             end
 			WAIT_FOR_ARP_VALID: begin
+                ethernet_frame.eth_hdr.dest_mac <= arp_sync.sender_hardware_address;
 				ethernet_frame.arp_packet.target_hardware_address <= arp_sync.sender_hardware_address;
                 ethernet_frame.arp_packet.target_protocol_address <= arp_sync.sender_protocol_address;
                 byte_idx <= 8'd59;

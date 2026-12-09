@@ -37,11 +37,14 @@
         <File path="src/interfaces.sv" type="file.verilog" enable="1"/>
         <File path="src/pll_init.v" type="file.verilog" enable="1"/>
         <File path="src/riscv_ae350_soc/riscv_ae350_soc.v" type="file.verilog" enable="1"/>
-        <File path="src/top.sv" type="file.verilog" enable="1"/>
+        <File path="src/tesla_coil_core.sv" type="file.verilog" enable="1"/>
+        <File path="src/top_dock.sv" type="file.verilog" enable="0"/>
+        <File path="src/top_pcb.sv" type="file.verilog" enable="1"/>
         <File path="src/triple_speed_ethernet_mac/triple_speed_ethernet_mac.v" type="file.verilog" enable="1"/>
-        <File path="src/constraints.cst" type="file.cst" enable="0"/>
-        <File path="src/tang_138k_dock.cst" type="file.cst" enable="1"/>
-        <File path="src/timing.sdc" type="file.sdc" enable="1"/>
+        <File path="src/constraints.cst" type="file.cst" enable="1"/>
+        <File path="src/tang_138k_dock.cst" type="file.cst" enable="0"/>
+        <File path="src/timing.sdc" type="file.sdc" enable="0"/>
+        <File path="src/timing_pcb.sdc" type="file.sdc" enable="1"/>
         <File path="src/GAO_CONFIG/FPGA_Controller _rx_write.rao" type="file.gao" enable="0"/>
         <File path="src/GAO_CONFIG/FPGA_Controller_RGMII_RX.rao" type="file.gao" enable="0"/>
         <File path="src/GAO_CONFIG/FPGA_Controller_RGMII_RX_DDR.rao" type="file.gao" enable="0"/>

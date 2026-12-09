@@ -1,11 +1,13 @@
-//Copyright (C)2014-2025 Gowin Semiconductor Corporation.
+//Copyright (C)2014-2026 Gowin Semiconductor Corporation.
 //All rights reserved.
 //File Title: Template file for instantiation
-//Tool Version: V1.9.12 (64-bit)
-//Part Number: GW5AST-LV138PG484AC1/I0
+//Tool Version: V1.9.12.04 (64-bit)(89079)
+//IP Version: 1.1
 //Device: GW5AST-138
 //Device Version: B
-//Created Time: Wed May  6 01:56:57 2026
+//Part Number: GW5AST-LV138PG484AC1/I0
+//Device-Package: GW5AST-138B-PBGA484A
+//Created Time: Tue Dec  8 17:08:18 2026
 
 //Change the instance name and port connections to the signal names
 //--------Copy here to design--------

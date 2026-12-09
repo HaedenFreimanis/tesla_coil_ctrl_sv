@@ -1,5 +1,5 @@
 `define module_name skid_fifo_sc_8bit
 `define getname(oriName,tmodule_name) \~oriName.tmodule_name 
-`define DSR_BASED
+`define LUT_BASED
 `define FWFT
 `define Count_W

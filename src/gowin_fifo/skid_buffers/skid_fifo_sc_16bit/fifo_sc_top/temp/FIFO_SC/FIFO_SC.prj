@@ -4,15 +4,16 @@
     <Version>beta</Version>
     <Device id="GW5AST-138B" package="PBGA484A" speed="1" partNumber="GW5AST-LV138PG484AC1/I0"/>
     <FileList>
-        <File path="C:/Users/Haeden Freimanis/Desktop/RiscV/FPGA_Controller/src/gowin_fifo/skid_buffers/skid_fifo_sc_16bit/fifo_sc_top/temp/FIFO_SC/fifo_sc_define.v" type="verilog"/>
-        <File path="C:/Users/Haeden Freimanis/Desktop/RiscV/FPGA_Controller/src/gowin_fifo/skid_buffers/skid_fifo_sc_16bit/fifo_sc_top/temp/FIFO_SC/fifo_sc_parameter.v" type="verilog"/>
-        <File path="C:/Gowin/Gowin_V1.9.12_x64/IDE/ipcore/FIFO_SC/data/edc_sc.v" type="verilog"/>
-        <File path="C:/Gowin/Gowin_V1.9.12_x64/IDE/ipcore/FIFO_SC/data/fifo_sc.v" type="verilog"/>
-        <File path="C:/Gowin/Gowin_V1.9.12_x64/IDE/ipcore/FIFO_SC/data/fifo_sc_top.v" type="verilog"/>
+        <File path="C:/Projects/Tesla_Coil/tesla_coil_ctrl_sv/src/gowin_fifo/skid_buffers/skid_fifo_sc_16bit/fifo_sc_top/temp/FIFO_SC/fifo_sc_define.v" type="verilog"/>
+        <File path="C:/Projects/Tesla_Coil/tesla_coil_ctrl_sv/src/gowin_fifo/skid_buffers/skid_fifo_sc_16bit/fifo_sc_top/temp/FIFO_SC/fifo_sc_parameter.v" type="verilog"/>
+        <File path="C:/Gowin/Gowin_V1.9.12.04_x64/IDE/ipcore/FIFO_SC/data/edc_sc.v" type="verilog"/>
+        <File path="C:/Gowin/Gowin_V1.9.12.04_x64/IDE/ipcore/FIFO_SC/data/fifo_sc.v" type="verilog"/>
+        <File path="C:/Gowin/Gowin_V1.9.12.04_x64/IDE/ipcore/FIFO_SC/data/fifo_sc_top.v" type="verilog"/>
     </FileList>
     <OptionList>
         <Option type="disable_insert_pad" value="1"/>
-        <Option type="enable_dsrm" value="1"/>
+        <Option type="enable_dsrm" value="0"/>
+        <Option type="ip_version" value="1.1"/>
         <Option type="output_file" value="skid_fifo_sc_16bit.vg"/>
         <Option type="output_template" value="skid_fifo_sc_16bit_tmp.v"/>
         <Option type="ram_balance" value="1"/>

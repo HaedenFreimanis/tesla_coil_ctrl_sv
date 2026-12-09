@@ -1,5 +1,8 @@
 module ethernet_io 
 	import ethernet_frame_types_pkg::*;
+#(
+	parameter bit PCB = 1'b0	// 0 = Tang 138K dock, 1 = FPGA_ControllerV2 PCB
+)
 (
 	input   logic       rstn,
     input   logic       clk,		// Generic Clock
@@ -27,7 +30,9 @@ module ethernet_io
 
 
 ethernet_packet_if ethernet_packets[2]();
-adc_data_frame_creator u_adc_data_frame_creator (
+adc_data_frame_creator #(
+	.PCB(PCB)
+) u_adc_data_frame_creator (
 	.rstn(rstn),			// input
 	.clk(clk),			// input
 
@@ -84,6 +89,7 @@ ethernet_io_FSM u_ethernet_io_FSM (
 
 
 logic rx_mac_clk;
+logic mdio_in, mdio_out, mdio_oen;
 logic [7:0] rx_mac_data;
 logic rx_mac_valid, rx_mac_last, rx_mac_error;
 
@@ -111,14 +117,17 @@ ethernet_rx u_ethernet_rx (
 
 
 
-// Tang 138k Version:
-assign rgmii_txc = gtx_clk;
-//--------Copy here to design--------
-    // Gowin_DLLDLY RGMII_TXC_DLLDLY (
-    //     .clkout     (rgmii_txc), //output clkout
-    //     .clkin      (gtx_clk) //input clkin
-    // );
-//--------Copy end-------------------
+// RGMII TXC: the PCB's PHY needs TXC delayed relative to the data; the dock's does not.
+generate
+	if (PCB) begin : g_txc_pcb
+		Gowin_DLLDLY RGMII_TXC_DLLDLY (
+			.clkout     (rgmii_txc), //output clkout
+			.clkin      (gtx_clk) //input clkin
+		);
+	end else begin : g_txc_dock
+		assign rgmii_txc = gtx_clk;
+	end
+endgenerate
 
 //--------Copy here to design--------
 	Triple_Speed_Ethernet_MAC_Top your_instance_name(
