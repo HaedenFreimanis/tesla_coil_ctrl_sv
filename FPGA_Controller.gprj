@@ -5,54 +5,35 @@
     <Version>5</Version>
     <Device name="GW5AST-138B" pn="GW5AST-LV138PG484AC1/I0">gw5ast138b-011</Device>
     <FileList>
-        <File path="src/Clock Domain Crossing/cdc_3ff.sv" type="file.verilog" enable="1"/>
-        <File path="src/Reset_Bridge.sv" type="file.verilog" enable="1"/>
-        <File path="src/adc_data_frame_creator.sv" type="file.verilog" enable="1"/>
-        <File path="src/arp_response_frame_creator.sv" type="file.verilog" enable="1"/>
-        <File path="src/cdc.v" type="file.verilog" enable="1"/>
-        <File path="src/debounce.v" type="file.verilog" enable="1"/>
-        <File path="src/ethernet_frame_types_pkg.sv" type="file.verilog" enable="1"/>
-        <File path="src/ethernet_io.sv" type="file.verilog" enable="1"/>
-        <File path="src/ethernet_io_FSM.sv" type="file.verilog" enable="1"/>
-        <File path="src/ethernet_parameters_pkg.sv" type="file.verilog" enable="1"/>
-        <File path="src/ethernet_rx.sv" type="file.verilog" enable="1"/>
-        <File path="src/ethernet_tx_packet_buffer_consolidator.sv" type="file.verilog" enable="1"/>
-        <File path="src/gowin_ddr/gowin_ddr/gowin_ddr.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_dlldly/gowin_dlldly.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_fifo/adc_fifo/adc_fifo.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_fifo/cdc_fifo/cdc_fifo_16bit/fifo_top/cdc_fifo_16bit.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_fifo/cdc_fifo/cdc_fifo_80bit/fifo_top/cdc_fifo_80bit.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_fifo/ethernet_rx_buffer_position_length_fifo/fifo_top/ethernet_rx_buffer_position_length_fifo.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_fifo/packet_buffer_fifo/fifo_top/packet_buffer_fifo.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_fifo/packet_buffer_fifo_sc/fifo_sc_top/packet_buffer_fifo_sc.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_fifo/packet_buffer_length_fifo/fifo_top/packet_buffer_length_fifo.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_fifo/packet_buffer_length_fifo_sc/fifo_sc_top/packet_buffer_length_fifo_sc.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_fifo/skid_buffers/skid_fifo_16bit/fifo_top/skid_fifo_16bit.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_fifo/skid_buffers/skid_fifo_8bit/fifo_top/skid_fifo_8bit.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_fifo/skid_buffers/skid_fifo_sc_16bit/fifo_sc_top/skid_fifo_sc_16bit.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_fifo/skid_buffers/skid_fifo_sc_8bit/fifo_sc_top/skid_fifo_sc_8bit.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_memory/ethernet_rx_packetBuffer/gowin_sdpb/sdpb_ethernet_rx_packetBuffer.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_pll/gowin_PLL_main/gowin_pll/gowin_pll_main.v" type="file.verilog" enable="1"/>
-        <File path="src/gowin_pll/gowin_PLL_main/gowin_pll/gowin_pll_main_mod.v" type="file.verilog" enable="1"/>
-        <File path="src/interfaces.sv" type="file.verilog" enable="1"/>
-        <File path="src/pll_init.v" type="file.verilog" enable="1"/>
-        <File path="src/riscv_ae350_soc/riscv_ae350_soc.v" type="file.verilog" enable="1"/>
-        <File path="src/tesla_coil_core.sv" type="file.verilog" enable="1"/>
-        <File path="src/top_dock.sv" type="file.verilog" enable="0"/>
-        <File path="src/top_pcb.sv" type="file.verilog" enable="1"/>
-        <File path="src/triple_speed_ethernet_mac/triple_speed_ethernet_mac.v" type="file.verilog" enable="1"/>
-        <File path="src/constraints.cst" type="file.cst" enable="1"/>
-        <File path="src/tang_138k_dock.cst" type="file.cst" enable="0"/>
-        <File path="src/timing.sdc" type="file.sdc" enable="0"/>
-        <File path="src/timing_pcb.sdc" type="file.sdc" enable="1"/>
-        <File path="src/GAO_CONFIG/FPGA_Controller _rx_write.rao" type="file.gao" enable="0"/>
-        <File path="src/GAO_CONFIG/FPGA_Controller_RGMII_RX.rao" type="file.gao" enable="0"/>
-        <File path="src/GAO_CONFIG/FPGA_Controller_RGMII_RX_DDR.rao" type="file.gao" enable="0"/>
-        <File path="src/GAO_CONFIG/FPGA_Controller_adc_packet_FSM.rao" type="file.gao" enable="0"/>
-        <File path="src/GAO_CONFIG/FPGA_Controller_consolidator_skid_check.rao" type="file.gao" enable="0"/>
-        <File path="src/GAO_CONFIG/FPGA_Controller_rx.rao" type="file.gao" enable="0"/>
-        <File path="src/GAO_CONFIG/FPGA_Controller_rx_mac.rao" type="file.gao" enable="0"/>
-        <File path="src/GAO_CONFIG/FPGA_Controller_tx_consolidator.rao" type="file.gao" enable="0"/>
-        <File path="src/GAO_CONFIG/FPGA_Controller_tx_mac.rao" type="file.gao" enable="0"/>
+        <File path="src/ethernet/ethernet_frame_types_pkg.sv" type="file.verilog" enable="1"/>
+        <File path="src/ethernet/ethernet_parameters_pkg.sv" type="file.verilog" enable="1"/>
+        <File path="src/ethernet/ethernet_io.sv" type="file.verilog" enable="1"/>
+        <File path="src/ethernet/rx/rx_manager.sv" type="file.verilog" enable="1"/>
+        <File path="src/ethernet/tx/tx_adc_data.sv" type="file.verilog" enable="1"/>
+        <File path="src/ethernet/tx/tx_arp_response.sv" type="file.verilog" enable="1"/>
+        <File path="src/ethernet/tx/tx_manager.sv" type="file.verilog" enable="1"/>
+        <File path="src/ip/gowin_dlldly/gowin_dlldly.v" type="file.verilog" enable="1"/>
+        <File path="src/ip/gowin_fifo/adc_fifo/adc_fifo.v" type="file.verilog" enable="1"/>
+        <File path="src/ip/gowin_fifo/packet_buffer_fifo/fifo_top/packet_buffer_fifo.v" type="file.verilog" enable="1"/>
+        <File path="src/ip/gowin_fifo/rx_arp_event_fifo/rx_arp_event_fifo.v" type="file.verilog" enable="1"/>
+        <File path="src/ip/gowin_pll/gowin_PLL_main/gowin_pll/gowin_pll_main.v" type="file.verilog" enable="1"/>
+        <File path="src/ip/gowin_pll/gowin_PLL_main/gowin_pll/gowin_pll_main_mod.v" type="file.verilog" enable="1"/>
+        <File path="src/ip/gowin_pll/pll_init.v" type="file.verilog" enable="1"/>
+        <File path="src/ip/riscv_ae350_soc/riscv_ae350_soc.v" type="file.verilog" enable="1"/>
+        <File path="src/ip/triple_speed_ethernet_mac/triple_speed_ethernet_mac.v" type="file.verilog" enable="1"/>
+        <File path="src/reset/reset_conditioner.sv" type="file.verilog" enable="1"/>
+        <File path="src/reset/reset_sync.sv" type="file.verilog" enable="1"/>
+        <File path="src/reset/reset_sync_async.sv" type="file.verilog" enable="1"/>
+        <File path="src/top/tesla_coil_core.sv" type="file.verilog" enable="1"/>
+        <File path="src/top/top_dock.sv" type="file.verilog" enable="0"/>
+        <File path="src/top/top_pcb.sv" type="file.verilog" enable="1"/>
+        <File path="src/util/axis_packet_arbiter.sv" type="file.verilog" enable="1"/>
+        <File path="src/util/fifo_reg_to_fwft.sv" type="file.verilog" enable="1"/>
+        <File path="src/util/gray_counter.sv" type="file.verilog" enable="1"/>
+        <File path="src/util/gray_to_bin.sv" type="file.verilog" enable="1"/>
+        <File path="constraints/pcb.cst" type="file.cst" enable="1"/>
+        <File path="constraints/dock.cst" type="file.cst" enable="0"/>
+        <File path="constraints/pcb.sdc" type="file.sdc" enable="1"/>
+        <File path="constraints/dock.sdc" type="file.sdc" enable="0"/>
     </FileList>
 </Project>

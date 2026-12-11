@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<Module name="ethernet_rx_buffer_position_length_fifo" Register="68" Alu="8" Lut="53" Bsram="1" T_Register="68(68)" T_Alu="8(8)" T_Lut="53(53)" T_Bsram="1(1)"/>
